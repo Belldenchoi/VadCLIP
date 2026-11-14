@@ -102,6 +102,37 @@ python -u experiments/cnn_l1_branch/evaluate.py \
 Nếu chuyển máy, có thể ghi đè `--gt-path`, `--gt-segment-path`, `--gt-label-path`
 trong lệnh evaluate. Không cần bật lại các cờ CNN hoặc L1 khi evaluate.
 
+## Kiểm tra accuracy của riêng CNN trên tập training
+
+Chấm một checkpoint cố định bằng `model.eval()` và inference-only. Dùng chính
+`process_feat` của training, toàn bộ Normal/Abnormal views trong CSV, không
+shuffle và **không bỏ batch cuối**. Không dùng test/frame GT, không chạy C/A
+hoặc text head, không cập nhật trọng số và không train lại.
+
+```python
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/evaluate_train.py \
+  --checkpoint outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/current.pt \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --batch-size 64
+```
+
+`current.pt` là trọng số cuối epoch trước khi reload best, phù hợp để chấm CNN
+cuối training. Đổi thành `best.pt` để chấm checkpoint chọn theo test AUC1 của C.
+`last.pt` trong run có evaluate lưu model **sau reload best**, nên epoch metadata
+của last không đồng nghĩa trọng số CNN cuối epoch đó.
+
+In accuracy tổng, accuracy Normal/Abnormal, balanced accuracy, precision/recall/F1
+Abnormal, CE trung bình và ma trận nhầm lẫn (hàng=nhãn thật, cột=dự đoán;
+thứ tự Normal, Abnormal). Các metric phần trăm nằm trong 0–100.
+JSON mặc định là `current.cnn_train_metrics.json` cạnh checkpoint; có thể đổi
+bằng `--output-path`. Một mẫu là một feature crop/flip view trong CSV, không
+phải một frame hoặc một video gốc duy nhất. Nếu CSV có 16.100 view, đánh giá
+đủ 16.100, thay vì 16.000 view/epoch của các batch cân bằng/drop-last khi train.
+
+`cnn_video_accuracy` trong log train là trung bình batch trong khi model đang
+được cập nhật. Nó khác phép chấm cố định trên toàn training này.
+
 ## Policy, log và checkpoint
 
 Giữ lịch evaluate và policy của reference đang dùng: zero-based batch index

@@ -177,16 +177,18 @@ class EngineTests(unittest.TestCase):
 
     def test_cli_help_is_independent_and_documented_commands_parse(self):
         parser = training_parser()
-        for script in ('train.py', 'evaluate.py'):
+        for script in ('train.py', 'evaluate.py', 'evaluate_train.py'):
             result = subprocess.run([sys.executable, '-B', str(ROOT / 'experiments/cnn_l1_branch' / script), '--help'],
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertNotIn('--finetune-margin', result.stdout)
         from experiments.cnn_l1_branch.evaluate import build_parser
+        from experiments.cnn_l1_branch.evaluate_train import build_parser as training_eval_parser
+        parsers = {'train.py': parser, 'evaluate.py': build_parser(), 'evaluate_train.py': training_eval_parser()}
         doc = (ROOT / 'experiments/cnn_l1_branch/README.md').read_text(encoding='utf-8')
         for block in doc.split('```python')[1:]:
             command = shlex.split(block.split('```', 1)[0].replace('\\\n', ' ').split('&&', 1)[1])
-            target = parser if command[2].endswith('train.py') else build_parser()
+            target = parsers[Path(command[2]).name]
             target.parse_args(command[3:])
 
 
