@@ -83,6 +83,23 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(float(video_margin), 1.)
         self.assertEqual(float(temporal_margin.max()), 4.)
 
+    def test_removing_all_channels_has_exactly_constant_bias_despite_roundoff(self):
+        rng = np.random.default_rng(15)
+        pooled = rng.normal(size=(290, 256)).astype(np.float32)
+        delta = rng.normal(size=256).astype(np.float32)
+        labels = np.r_[np.zeros(150), np.ones(140)]
+        bias = .137
+        result = channel_ablation(pooled, delta, bias, labels, [256], repeats=20)
+        row = result['channel_counts'][0]
+        expected = binary_metrics(labels, np.full(len(labels), bias))
+        self.assertEqual(row['zero_top_abs_delta'], expected)
+        self.assertEqual(expected['roc_auc_percent'], 50.)
+        self.assertAlmostEqual(expected['average_precision_percent'], 140 / 290 * 100)
+        for metric in ('roc_auc_percent', 'average_precision_percent', 'accuracy_percent'):
+            self.assertEqual(row['zero_random'][metric], {'mean': expected[metric], 'std': 0.})
+            self.assertEqual(row['keep_random'][metric], {'mean': result['full_cnn'][metric], 'std': 0.})
+        self.assertEqual(row['keep_top_abs_delta'], result['full_cnn'])
+
     def test_within_video_auc_exposes_a_context_only_classifier(self):
         # It recognizes anomalous videos, but its constant score cannot locate an event.
         labels = np.array([1, 1, 0])

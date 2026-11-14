@@ -75,27 +75,43 @@ def channel_ablation(pooled, delta, bias, labels, keep_counts, repeats=20, seed=
         raise ValueError('Invalid pooled features, delta weights, channel counts, or repeat count')
     # This is the L1 target, not a ranking fitted using test labels or test accuracy.
     ranking = np.argsort(-np.abs(delta), kind='stable')
-    contributions = pooled * delta
+    contributions = np.ascontiguousarray(pooled * delta)
     full_margin = contributions.sum(1) + float(bias)
+
+    def masked_margin(mask):
+        # Zero channels before summation, preserving the full model's reduction order.
+        return np.where(mask, contributions, 0.).sum(1) + float(bias)
+
     rng = np.random.default_rng(seed)
     results = []
     for count in sorted({min(k, len(delta)) for k in keep_counts} | {len(delta)}):
-        chosen = ranking[:count]
-        kept = contributions[:, chosen].sum(1)
+        chosen = np.zeros(len(delta), dtype=bool)
+        chosen[ranking[:count]] = True
+        # Sum the retained channels directly. Subtracting two rounded sums can
+        # create tiny sample-dependent residuals; AUC ranks even those residuals.
+        kept_margin = masked_margin(chosen)
+        removed_margin = masked_margin(~chosen)
         random_keep, random_drop = [], []
         for _ in range(repeats):
-            indices = rng.choice(len(delta), count, replace=False)
-            random_part = contributions[:, indices].sum(1)
-            random_keep.append(binary_metrics(labels, random_part + bias))
-            random_drop.append(binary_metrics(labels, full_margin - random_part))
+            random_mask = np.zeros(len(delta), dtype=bool)
+            random_mask[rng.choice(len(delta), count, replace=False)] = True
+            random_keep.append(binary_metrics(labels, masked_margin(random_mask)))
+            random_drop.append(binary_metrics(labels, masked_margin(~random_mask)))
 
         def summarize(values):
-            return {key: {'mean': float(np.mean([row[key] for row in values])),
-                          'std': float(np.std([row[key] for row in values]))}
-                    for key in values[0] if values[0][key] is not None}
+            summary = {}
+            for key in values[0]:
+                if values[0][key] is None:
+                    continue
+                samples = np.array([row[key] for row in values])
+                # Preserve exact constants instead of printing roundoff as dispersion.
+                constant = (samples == samples[0]).all()
+                summary[key] = {'mean': float(samples[0] if constant else samples.mean()),
+                                'std': 0. if constant else float(samples.std())}
+            return summary
 
-        results.append({'channels': count, 'keep_top_abs_delta': binary_metrics(labels, kept + bias),
-                        'zero_top_abs_delta': binary_metrics(labels, full_margin - kept),
+        results.append({'channels': count, 'keep_top_abs_delta': binary_metrics(labels, kept_margin),
+                        'zero_top_abs_delta': binary_metrics(labels, removed_margin),
                         'keep_random': summarize(random_keep), 'zero_random': summarize(random_drop)})
     return {'ranking': 'abs(FC.weight[Abnormal] - FC.weight[Normal])',
             'intervention': 'zero pooled CNN channels, keep FC bias and all model weights fixed',

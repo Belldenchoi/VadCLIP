@@ -162,6 +162,9 @@ video_margin = delta_bias + sum_j delta_w[j] * z[j]
 Script xếp kênh bằng `abs(delta_w)` từ checkpoint, không dùng nhãn test để xếp.
 Với K=32/64/128 và toàn bộ kênh, script giữ K kênh đầu hoặc đặt chúng về 0 sau
 max pooling; so với giữ/xóa K kênh ngẫu nhiên, lặp 20 lần, giữ nguyên FC bias.
+Khi xóa toàn bộ 256 kênh, score phải hằng theo bias: ROC-AUC đúng 50% và độ lệch
+chuẩn AUC giữa các lần xóa ngẫu nhiên bằng 0. Script cộng trực tiếp các kênh còn
+lại để tránh sai số phép trừ làm phát sinh thứ hạng giả khi không còn tín hiệu.
 Đây là phép dò độ nhạy của chính CNN; can thiệp về 0 có thể tạo đầu vào khác
 phân phối đã học và không chứng minh quan hệ nhân quả ở video gốc.
 
