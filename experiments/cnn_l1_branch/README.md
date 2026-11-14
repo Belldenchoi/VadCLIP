@@ -144,6 +144,84 @@ phải một frame hoặc một video gốc duy nhất. Nếu CSV có 16.100 vie
 `cnn_video_accuracy` trong log train là trung bình batch trong khi model đang
 được cập nhật. Nó khác phép chấm cố định trên toàn training này.
 
+## Kiểm tra feature selection có giúp dự đoán bất thường
+
+Chạy `evaluate_selection.py` trên **video test chưa từng train**, không cập nhật
+trọng số. Script kiểm tra trùng ID video giữa train/test sau khi bỏ hậu tố crop;
+khác crop của cùng video vẫn bị từ chối. Kiểm tra này không dò trùng nội dung
+feature hoặc chứng minh dataset hoàn toàn không rò rỉ.
+
+L1 hiện tại tác động lên 256 kênh sau CNN, không chọn cứng các chiều CLIP 512-D.
+Với `R[t,j]` là response kênh `j`, `z[j]=max_t R[t,j]` và
+`delta_w = w_Abnormal - w_Normal`, quyết định video là:
+
+```text
+video_margin = delta_bias + sum_j delta_w[j] * z[j]
+```
+
+Script xếp kênh bằng `abs(delta_w)` từ checkpoint, không dùng nhãn test để xếp.
+Với K=32/64/128 và toàn bộ kênh, script giữ K kênh đầu hoặc đặt chúng về 0 sau
+max pooling; so với giữ/xóa K kênh ngẫu nhiên, lặp 20 lần, giữ nguyên FC bias.
+Đây là phép dò độ nhạy của chính CNN; can thiệp về 0 có thể tạo đầu vào khác
+phân phối đã học và không chứng minh quan hệ nhân quả ở video gốc.
+
+```python
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/evaluate_selection.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/current.pt \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --gt-path list/gt_ucf.npy \
+  --output-dir outputs/cnn_l1_branch/selection_original_r1 \
+  --keep-channels 32 64 128 --random-repeats 20 --seed 234
+```
+
+Đọc kết quả theo ba câu hỏi:
+
+- `full_cnn`: CNN có phân loại tốt các video mới ở mức video không?
+- `keep_top_abs_delta` có giữ được AUC/AP tốt hơn `keep_random`, và
+  `zero_top_abs_delta` có làm giảm chất lượng nhiều hơn `zero_random` không?
+  Nếu có, các kênh được xếp cao chứa tín hiệu hữu ích cho quyết định CNN.
+- `exploratory_cnn_timeline`: điểm CNN theo thời gian có ROC-AUC/AP tốt và
+  tăng trong khoảng ground truth bất thường không? AUC ngẫu nhiên khoảng 50%;
+  AP cần so với tỉ lệ frame bất thường được in trong kết quả. Xem cả
+  `abnormal_video_frames_only` và đặc biệt `macro_within_abnormal_video`: nếu
+  CNN chỉ cho điểm cao đều cả video bất thường, AUC trong mỗi video vẫn là 50%,
+  dù AUC gộp toàn test có thể cao. Macro chỉ tính video có cả frame bình thường
+  và bất thường, ghi rõ số video hợp lệ.
+
+Timeline dùng FC tại **từng vị trí trước max pooling**, cùng `process_feat` của
+training. Khi video dài hơn 256 feature, điểm mỗi bin được trải ngược theo
+đúng biên uniform pooling, rồi repeat 16 để so với frame GT. Đây là phép chẩn
+đoán có độ phân giải bị giới hạn bởi các bin; không phải evaluator raw C/A gốc.
+`FC(max_t R)` khác `max_t FC(R)`; CNN chỉ được train bằng nhãn video, nên
+video accuracy cao không bảo đảm timeline đúng. Đỉnh response cũng có thể dùng
+thông tin ngữ cảnh qua LGT, không có nghĩa chỉ các frame tại đỉnh gây ra quyết định.
+
+GT phải đúng thứ tự hàng test CSV; không sort/shuffle CSV. Script kiểm tra tổng
+số frame và sự phù hợp nhãn video/frame, nhưng các kiểm tra đó không xác minh
+được mọi hoán đổi thứ tự giữa các video bất thường.
+
+Output riêng gồm:
+
+- `metrics.json`: audit, video metrics, giữ/xóa kênh và đối chứng ngẫu nhiên,
+  frame ROC-AUC/AP, số kênh có trọng số gần 0.
+- `channel_weights.csv`: thứ hạng kênh, kernel tương ứng, trọng số delta và
+  độ lớn đóng góp trên test; thứ hạng chỉ dùng trọng số đã train.
+- `top_channel_evidence.csv`: 10 đóng góp lớn nhất theo trị tuyệt đối mỗi video,
+  dấu đóng góp, vị trí max và tỉ lệ frame GT bất thường trong bin đó. Giá trị
+  dương ủng hộ Abnormal; âm ủng hộ Normal. CSV này phục vụ diễn giải sau đánh giá.
+- `videos.csv`, `scores.npz`: dự đoán video, pooled features, timeline và GT để kiểm tra lại.
+- `timeline_examples.png`: bốn video bất thường và hai video bình thường đầu
+  tiên theo CSV, vẽ score CNN và vùng GT. Không chọn ví dụ theo kết quả tốt nhất.
+
+Checkpoint Temporal-A cũ vẫn dùng được để chẩn đoán, nhưng kết quả được ghi rõ
+`training_reference=temporal_a`; không gọi đó là kết quả mô hình gốc + CNN.
+Không chọn K hoặc điều chỉnh ngưỡng bằng test. Muốn quyết định cấu hình để dùng,
+chọn trên validation tách theo video gốc. Muốn kết luận **L1 giúp cải thiện**,
+cần thêm các run có/không L1 cùng protocol; muốn kết luận CNN giúp C/A, cần so
+các ablation của C/A. Phép chấm một checkpoint này chưa trả lời được hai điều đó.
+
 ## Policy, log và checkpoint
 
 Giữ lịch evaluate và policy của `src/ucf_train.py`: zero-based batch index
