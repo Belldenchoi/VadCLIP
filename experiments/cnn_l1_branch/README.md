@@ -1,4 +1,4 @@
-# VadCLIP + nhánh CNN đa tỉ lệ độc lập + L1
+# VadCLIP gốc đầy đủ + nhánh CNN đa tỉ lệ độc lập + L1
 
 Thí nghiệm riêng trong `experiments/cnn_l1_branch/`, có CLI, train/evaluate,
 checkpoint và log riêng. Không thêm cờ hoặc thay trainer trong `topk_variants`.
@@ -22,25 +22,36 @@ Giữ kiến trúc C/A không có nghĩa đóng băng trọng số: joint traini
 score của chúng thay đổi qua LGT.
 
 ```text
-L_total = L_reference
+L_original = L_C (CLAS2) + L_A (CLASM) + L_text
+L_total = L_original
         + cnn_loss_weight × CE(CNN_video_logits, binary_video_label)
         + cnn_l1_weight × sum(abs(w_FC_Abnormal - w_FC_Normal))
 ```
 
-Mặc định `--reference temporal_a`: C Hard Top-K mean gốc, A Conv1D cố định k3
-và best contiguous segment từ epoch 1, TV-A=0,05 và text separation gốc.
-`--reference original` dùng Hard Top-K mean ở cả C/A và không TV-A.
-Cả hai dùng `K=floor(T/16)+1` của reference, không chuyển C sang BCE video
-của repo nguồn. CNN vẫn có pooling/loss riêng như sơ đồ.
+Trainer này chỉ nhận `--reference original` (cũng là mặc định): dùng toàn bộ
+`src/model.py::CLIPVAD`, gồm LGT, C, visual prompt và alignment A. C/A giữ Hard
+Top-K mean gốc với `K=floor(T/16)+1`; C dùng sigmoid → Top-K mean → BCE xác suất,
+A dùng Top-K mean theo từng lớp → cross-entropy, cộng text separation `/13 × 0.1`
+đúng `src/ucf_train.py`. Không thêm clamp vào BCE của bản gốc.
+Không có segment pooling, smoothing logits A hoặc TV loss của Temporal-A.
+Các Conv1D vốn có trong LGT gốc vẫn giữ nguyên; CNN mới có pooling/loss riêng.
 
-Các hàm pooling, TV và evaluator C/A được **tái sử dụng chỉ đọc** từ reference;
-không sửa các file đó. `reference.py` kiểm tra parity giá trị/gradient với C/A
-hiện tại. Không mang các cờ shift, PCA, ranking, margin hoặc Dual-K vào CLI này.
+`reference.py` được kiểm tra giá trị/gradient trực tiếp với các hàm trong
+`src/ucf_train.py`; đối chứng tắt CNN được so cả quá trình cập nhật và reload best
+với trainer gốc. Evaluator raw C/A và logger được **tái sử dụng chỉ đọc** từ
+`topk_variants`, không bật cơ chế Top-K biến thể nào. Không mang các cờ shift,
+PCA, ranking, margin hoặc Dual-K vào CLI này.
+
+**Run cũ có `reference=temporal_a` là thí nghiệm Temporal-A + CNN + L1.**
+Không tính kết quả đó thành kết quả mô hình gốc. Cần train mới vào output directory
+mới, không resume từ checkpoint Temporal-A. Hai script evaluate vẫn đọc được
+checkpoint cũ và ghi rõ `training_reference` để nhận diện phương pháp đã train.
 
 ## Cấu hình
 
 | Tham số | Mặc định |
 | --- | --- |
+| `--reference` | `original` (lựa chọn duy nhất) |
 | `--cnn-mode` | `multiscale`; `none` là đối chứng không CNN |
 | `--cnn-kernel-sizes` | `2 3 4 5 6 7 8 9` |
 | `--cnn-channels-per-branch` | `32` |
@@ -69,15 +80,15 @@ git -C /kaggle/working/VadCLIP pull --ff-only origin main
 
 CSV trỏ tới feature CLIP đã trích xuất, không phải feature đã qua LGT.
 
-Một cell chạy một thí nghiệm Temporal-A + CNN + L1:
+Một cell chạy một thí nghiệm **VadCLIP gốc đầy đủ + CNN + L1**:
 
 ```python
 !cd /kaggle/working/VadCLIP && \
 python -u experiments/cnn_l1_branch/train.py \
   --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
   --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
-  --output-dir outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1 \
-  --reference temporal_a --seed 234 --batch-size 64 --max-epoch 10 --lr 2e-5 \
+  --output-dir outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1 \
+  --reference original --seed 234 --batch-size 64 --max-epoch 10 --lr 2e-5 \
   --cnn-mode multiscale --cnn-loss-weight 1.0 \
   --cnn-kernel-sizes 2 3 4 5 6 7 8 9 \
   --cnn-channels-per-branch 32 --cnn-activation none \
@@ -86,16 +97,16 @@ python -u experiments/cnn_l1_branch/train.py \
 
 Đối chứng dùng cùng lệnh và seed, đổi `--output-dir` cho mỗi run:
 
-- `--cnn-mode none`: reference không CNN.
-- `--cnn-mode multiscale --cnn-l1-weight 0`: reference + CNN, chưa L1.
-- `--cnn-mode multiscale --cnn-l1-weight 1e-4`: reference + CNN + L1.
+- `--cnn-mode none`: mô hình VadCLIP gốc không CNN.
+- `--cnn-mode multiscale --cnn-l1-weight 0`: VadCLIP gốc + CNN, chưa L1.
+- `--cnn-mode multiscale --cnn-l1-weight 1e-4`: VadCLIP gốc + CNN + L1.
 
 Chấm lại checkpoint; kiến trúc được đọc tự động từ checkpoint:
 
 ```python
 !cd /kaggle/working/VadCLIP && \
 python -u experiments/cnn_l1_branch/evaluate.py \
-  --checkpoint outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/best.pt \
   --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv
 ```
 
@@ -112,7 +123,7 @@ hoặc text head, không cập nhật trọng số và không train lại.
 ```python
 !cd /kaggle/working/VadCLIP && \
 python -u experiments/cnn_l1_branch/evaluate_train.py \
-  --checkpoint outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/current.pt \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/current.pt \
   --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
   --batch-size 64
 ```
@@ -135,10 +146,10 @@ phải một frame hoặc một video gốc duy nhất. Nếu CSV có 16.100 vie
 
 ## Policy, log và checkpoint
 
-Giữ lịch evaluate và policy của reference đang dùng: zero-based batch index
+Giữ lịch evaluate và policy của `src/ucf_train.py`: zero-based batch index
 `i * batch_size * 2` chia hết 1280 và khác 0. Với batch 64, evaluate sau batch
 11,21,... mỗi epoch; chọn **best test AUC1**, không phải validation độc lập.
-Cuối epoch lưu current weights, sau đó nạp best model-only như reference,
+Cuối epoch lưu current weights, sau đó nạp best model-only như trainer gốc,
 giữ optimizer hiện tại. Nhánh CNN được lưu/nạp cùng các nhánh C/A.
 
 Evaluator dùng raw C/A scores, repeat 16 và mAP gốc. Không trộn CNN score,
@@ -159,7 +170,7 @@ khác bị từ chối. Không resume từ `best.pt` và không ghi đè run đ�
 Chỉ bảo đảm resume ở ranh giới epoch với cùng runtime/worker/data, không mid-batch.
 
 `--skip-eval` dành cho smoke/train-only: không chọn best hoặc reload, kết quả
-là `last.pt`. Log có CE CNN, L1 thô, hai loss đã nhân hệ số, loss C/A/text/TV
+là `last.pt`. Log có CE CNN, L1 thô, hai loss đã nhân hệ số, loss C/A/text
 và trung bình epoch. `cnn_video_accuracy` là tỷ lệ 0–1 trên batch train.
 
 ## Kiểm tra CPU
@@ -170,5 +181,7 @@ python -B -m unittest discover -s experiments/topk_variants/tests -v
 ```
 
 Kiểm tra head nguồn, padding/kernel chẵn, gradient, C/A không đổi khi gắn head,
-parity loss reference, engine riêng, control không CNN, CLI, checkpoint và resume.
+parity loss/gradient với trainer gốc (kể cả BCE bão hòa), engine riêng,
+control không CNN khớp cập nhật/reload best của trainer gốc, CLI, checkpoint,
+resume và chặn resume Temporal-A thành original.
 Chưa có kết quả training GPU/AUC của cấu hình ghép mới.

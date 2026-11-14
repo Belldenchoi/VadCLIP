@@ -37,7 +37,8 @@ def main():
     model.load_state_dict(saved['model_state_dict'], strict=True)
     loader, gt = evaluation_data(args)
     logger = TrainingLogger(cli.log_path or str(Path(cli.checkpoint).with_suffix('.evaluate.log')))
-    logger.log(f'experiment=cnn_l1_branch checkpoint={cli.checkpoint} kind={saved["kind"]} epoch={saved["epoch"]}')
+    logger.log(f'experiment=cnn_l1_branch checkpoint={cli.checkpoint} kind={saved["kind"]} '
+               f'epoch={saved["epoch"]} training_reference={config.get("reference", "unknown")}')
     ca_evaluator(args, loader, gt, 'cuda')(model, logger)
 
 

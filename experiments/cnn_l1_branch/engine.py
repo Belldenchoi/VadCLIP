@@ -102,6 +102,8 @@ def train(model, normal_loader, abnormal_loader, args, label_map, device, evalua
     logger.log(f'experiment=cnn_l1_branch reference={args.reference} cnn_branch_config={auxiliary.config}')
     logger.log('selection=best_test_AUC1 epoch_end_reload=best_model_only eval_scores=original_C_A '
                f'amp={use_amp} accumulation={args.gradient_accumulation_steps}')
+    logger.log('ca_loss_source=src/ucf_train.py pooling=original_hard_topk_mean '
+               'temporal_segment=False temporal_smoothing=False temporal_tv=False')
     prompt_text = get_prompt_text(label_map)
     history_path = output / 'history.jsonl'
     for epoch in range(start_epoch + 1, args.max_epoch + 1):
@@ -139,7 +141,7 @@ def train(model, normal_loader, abnormal_loader, args, label_map, device, evalua
             if (index + 1) % args.log_interval == 0 or index == 0 or index + 1 == steps:
                 logger.log(f'epoch={epoch}/{args.max_epoch} batch={index+1}/{steps} ' +
                            ' '.join(f'{key}={value:.6f}' for key, value in stats.items()))
-            # Preserve the existing Temporal-A cadence: zero-based i*B*2 % 1280.
+            # Preserve the original src/ucf_train.py cadence: zero-based i*B*2 % 1280.
             # With B=64 this evaluates after batches 11,21,... of each epoch.
             views_offset = index * normal_loader.batch_size * 2
             if not args.skip_eval and views_offset > 0 and views_offset % 1280 == 0:

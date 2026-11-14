@@ -110,13 +110,15 @@ def main():
                 for value in (True, False)]
     loader = DataLoader(ConcatDataset(datasets), batch_size=cli.batch_size, shuffle=False,
                         drop_last=False, num_workers=cli.num_workers)
-    print(f'Fixed CNN checkpoint: {cli.checkpoint} | kind={saved["kind"]} | epoch={saved["epoch"]}', flush=True)
+    print(f'Fixed CNN checkpoint: {cli.checkpoint} | kind={saved["kind"]} | epoch={saved["epoch"]} '
+          f'| training_reference={saved["config"].get("reference", "unknown")}', flush=True)
     print(f'Training feature views: {len(datasets[0])} Normal + {len(datasets[1])} Abnormal; no dropped batch', flush=True)
     model = build_model(saved['config'], 'cuda')
     model.load_state_dict(saved['model_state_dict'], strict=True)
     metrics = evaluate_training_cnn(model, loader, 'cuda')
     metrics.update(checkpoint=str(Path(cli.checkpoint).resolve()), checkpoint_kind=saved['kind'],
-                   checkpoint_epoch=saved['epoch'], train_list=str(train_list.resolve()))
+                   checkpoint_epoch=saved['epoch'], train_list=str(train_list.resolve()),
+                   training_reference=saved['config'].get('reference', 'unknown'))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(metrics, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     print(json.dumps(metrics, indent=2, allow_nan=False), flush=True)

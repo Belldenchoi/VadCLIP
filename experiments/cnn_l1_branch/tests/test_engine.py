@@ -1,7 +1,6 @@
 import ast
 import contextlib
 import io
-import importlib.util
 import json
 from pathlib import Path
 import shlex
@@ -18,13 +17,23 @@ from torch.utils.data import DataLoader
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from experiments.cnn_l1_branch.branch import CNNAuxiliaryLoss
-from experiments.cnn_l1_branch.config import training_parser
+from experiments.cnn_l1_branch.config import training_parser, validate_args
 from experiments.cnn_l1_branch.engine import load_checkpoint, setup_seed, train
 from experiments.cnn_l1_branch.reference import reference_loss
 from experiments.cnn_l1_branch.tests.fixtures import ToyDataset, ToyModel
-from experiments.topk_variants.topk_pooling import (
-    video_topk_size, topk_pool, temporal_segment_pool, smooth_temporal_scores)
-from experiments.topk_variants.temporal_smoothness import a_branch_temporal_smoothness
+
+
+def original_training_functions():
+    # Execute the source functions themselves without importing CLIP/torchvision.
+    from utils.tools import get_batch_label, get_prompt_text
+    source = ROOT / 'src/ucf_train.py'
+    tree = ast.parse(source.read_text(encoding='utf-8'))
+    nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef)
+             and n.name in ('CLAS2', 'CLASM', 'train')]
+    env = dict(torch=torch, F=F, np=np, MultiStepLR=torch.optim.lr_scheduler.MultiStepLR,
+               get_batch_label=get_batch_label, get_prompt_text=get_prompt_text)
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(source), 'exec'), env)
+    return env
 
 
 def arguments(output, *extra):
@@ -55,38 +64,44 @@ class EngineTests(unittest.TestCase):
                              'cpu', evaluate=evaluate)
         return args, model, load_checkpoint(output / 'last.pt'), selected
 
-    def test_reference_losses_match_existing_ca_values_and_gradients(self):
-        source = ROOT / 'experiments/topk_variants/train_ucf.py'
-        tree = ast.parse(source.read_text(encoding='utf-8'))
-        nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef)
-                 and n.name in ('CLAS2', 'CLASM', 'resolve_pool_k')]
-        env = dict(torch=torch, F=F, video_topk_size=video_topk_size, topk_pool=topk_pool,
-                   temporal_segment_pool=temporal_segment_pool, smooth_temporal_scores=smooth_temporal_scores)
-        exec(compile(ast.Module(body=nodes, type_ignores=[]), str(source), 'exec'), env)
-        for reference in ('original', 'temporal_a'):
+    def test_reference_losses_match_original_source_values_and_gradients(self):
+        env = original_training_functions()
+        for saturated in (False, True):
             torch.manual_seed(45)
-            tensors = [torch.randn(3, 4, requires_grad=True), torch.randn(4, 33, 1, requires_grad=True),
-                       torch.randn(4, 33, 3, requires_grad=True)]
-            labels = torch.tensor([[1., 0., 0.], [0., 1., 0.], [0., 0., 1.], [1., 0., 0.]])
-            lengths = torch.tensor([33, 24, 9, 1])
+            tensors = [torch.randn(14, 4, requires_grad=True), torch.randn(4, 256, 1, requires_grad=True),
+                       torch.randn(4, 256, 14, requires_grad=True)]
+            labels = F.one_hot(torch.tensor([0, 1, 13, 0]), 14).float()
+            lengths = torch.tensor([256, 24, 9, 1])
             text, c, a = tensors
-            actual, _ = reference_loss(text, c, a, labels, lengths, reference)
-            expected = env['CLAS2'](c, labels, lengths, 'cpu', pooling='mean')
-            expected = expected + env['CLASM'](a, labels, lengths, 'cpu', pooling='mean',
-                temporal_segment=reference == 'temporal_a',
-                temporal_smoothing_kernel=3 if reference == 'temporal_a' else 1)
+            if saturated:
+                with torch.no_grad():
+                    c.fill_(-1000)
+                    c[0].fill_(1000)
+            actual, stats = reference_loss(text, c, a, labels, lengths)
+            expected = env['CLAS2'](c, labels, lengths, 'cpu')
+            expected = expected + env['CLASM'](a, labels, lengths, 'cpu')
             text_loss = torch.zeros(1)
             normal = text[0] / text[0].norm(dim=-1, keepdim=True)
             for row in text[1:]:
                 text_loss += (normal @ (row / row.norm(dim=-1, keepdim=True))).abs()
-            expected = expected + text_loss / 2 * .1
-            if reference == 'temporal_a':
-                expected = expected + .05 * a_branch_temporal_smoothness(a, lengths)
+            expected = expected + text_loss / 13 * .1
+            self.assertEqual(set(stats), {'loss_c', 'loss_a', 'loss_text'})
             torch.testing.assert_close(actual, expected, rtol=0, atol=0)
             ga = torch.autograd.grad(actual, tensors, retain_graph=True)
             gb = torch.autograd.grad(expected, tensors)
             for actual_grad, expected_grad in zip(ga, gb):
                 torch.testing.assert_close(actual_grad, expected_grad, rtol=0, atol=0)
+
+    def test_only_original_reference_is_accepted(self):
+        args = arguments('unused')
+        self.assertEqual(args.reference, 'original')
+        args.reference = 'temporal_a'
+        with self.assertRaisesRegex(ValueError, 'reference=original'):
+            validate_args(args)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            arguments('unused', '--reference', 'temporal_a')
+        with self.assertRaisesRegex(ValueError, 'original VadCLIP'):
+            reference_loss(None, None, None, None, None, reference='temporal_a')
 
     def test_standalone_training_logging_checkpoint_and_exact_resume(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -105,6 +120,10 @@ class EngineTests(unittest.TestCase):
             log = (root / 'full/train.log').read_text(encoding='utf-8')
             for token in ('avg_loss_cnn_video=', 'avg_weighted_cnn_video=', 'avg_loss_cnn_l1=', 'avg_weighted_cnn_l1='):
                 self.assertIn(token, log)
+            self.assertIn('reference=original', log)
+            self.assertIn('temporal_tv=False', log)
+            self.assertNotIn('loss_smooth_a=', log)
+            self.assertEqual(expected['config']['reference'], 'original')
             model = ToyModel()
             CNNAuxiliaryLoss(args).attach(model)
             model.load_state_dict(expected['model_state_dict'], strict=True)
@@ -114,6 +133,20 @@ class EngineTests(unittest.TestCase):
                 self.run_training(root / 'resumed', '--resume', str(root / 'resumed/last.pt'),
                                   '--max-epoch', '3', '--cnn-l1-weight', '0')
 
+    def test_legacy_temporal_a_checkpoint_loads_but_cannot_resume_as_original(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, _, saved, _ = self.run_training(root, '--max-epoch', '1')
+            saved['config']['reference'] = 'temporal_a'
+            torch.save(saved, root / 'last.pt')
+            legacy = load_checkpoint(root / 'last.pt')
+            self.assertEqual(legacy['config']['reference'], 'temporal_a')
+            model = ToyModel()
+            CNNAuxiliaryLoss(arguments(root)).attach(model)
+            model.load_state_dict(legacy['model_state_dict'], strict=True)
+            with self.assertRaisesRegex(ValueError, 'configuration differs.*reference'):
+                self.run_training(root, '--resume', str(root / 'last.pt'))
+
     def test_control_has_no_cnn_parameters_or_cnn_loss(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -122,39 +155,50 @@ class EngineTests(unittest.TestCase):
             self.assertFalse(any(name.startswith('cnn_branch.') for name in saved['model_state_dict']))
             self.assertNotIn('loss_cnn_video', (root / 'control/train.log').read_text(encoding='utf-8'))
 
-    def test_control_optimizer_updates_match_actual_temporal_a_trainer(self):
-        # Read-only legacy fixture executes the actual reference trainer functions.
-        source = ROOT / 'experiments/topk_variants/tests/test_snippet_pca_loss.py'
-        spec = importlib.util.spec_from_file_location('reference_training_fixture', source)
-        legacy = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(legacy)
-        legacy.TrainerIntegrationTests.setUpClass()
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp)
-                _, _, control, _ = self.run_training(root / 'new', '--cnn-mode', 'none')
-                np.save(root / 'gt.npy', np.zeros(1))
-                args = legacy.parser.parse_args([
-                    '--skip-eval', '--visual-width', '4', '--max-epoch', '2', '--batch-size', '2',
-                    '--temporal-segment-topk', '--temporal-segment-start-epoch', '1',
-                    '--temporal-smoothing-kernel', '3', '--temporal-smoothness-branch', 'a',
-                    '--temporal-smoothness-start-epoch', '1', '--a-temporal-smoothness-weight', '.05',
-                    '--model-path', str(root / 'reference.pth'),
-                    '--checkpoint-path', str(root / 'reference_ckpt.pth'),
-                    '--log-path', str(root / 'reference.log')])
-                args.gt_path = args.gt_segment_path = args.gt_label_path = str(root / 'gt.npy')
-                args.scheduler_milestones = [1]
-                setup_seed(431)
-                model = ToyModel()
-                loaders = [DataLoader(ToyDataset(value), batch_size=2, shuffle=True) for value in (True, False)]
-                with contextlib.redirect_stdout(io.StringIO()):
-                    legacy.TrainerIntegrationTests.train(model, *loaders, [], args,
-                        {'Normal': 'normal', 'Abnormal': 'abnormal'}, 'cpu')
-                original = torch.load(args.model_path, weights_only=True)
-                for name, value in original.items():
-                    torch.testing.assert_close(value, control['model_state_dict'][name], rtol=0, atol=0)
-        finally:
-            legacy.TrainerIntegrationTests.tearDownClass()
+    def test_control_updates_and_best_reload_match_actual_original_trainer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def evaluator():
+                aucs = iter([.7, .6])
+
+                def evaluate(model, *unused):
+                    model.eval()  # Same mode transition as the real original evaluator.
+                    return next(aucs), .1
+                return evaluate
+
+            # Evaluation is enabled to cover the original epoch-end reload policy.
+            args = arguments(root / 'new_evaluated', '--cnn-mode', 'none', '--batch-size', '64')
+            args.skip_eval = False
+            setup_seed(431)
+            model = ToyModel()
+            loaders = [DataLoader(ToyDataset(value, 704), batch_size=64, shuffle=True, drop_last=True)
+                       for value in (True, False)]
+            label_map = {'Normal': 'normal', 'Abnormal': 'abnormal'}
+            with contextlib.redirect_stdout(io.StringIO()):
+                train(model, *loaders, args, label_map, 'cpu', evaluate=evaluator())
+            control = load_checkpoint(root / 'new_evaluated/last.pt')
+            current = load_checkpoint(root / 'new_evaluated/current.pt')
+
+            env = original_training_functions()
+            env['test'] = evaluator()
+            np.save(root / 'gt.npy', np.zeros(1))
+            args.gt_path = args.gt_segment_path = args.gt_label_path = str(root / 'gt.npy')
+            args.use_checkpoint = False
+            args.model_path = str(root / 'reference.pth')
+            args.checkpoint_path = str(root / 'reference_ckpt.pth')
+            setup_seed(431)
+            model = ToyModel()
+            loaders = [DataLoader(ToyDataset(value, 704), batch_size=64, shuffle=True, drop_last=True)
+                       for value in (True, False)]
+            (root / 'model').mkdir()
+            with contextlib.chdir(root), contextlib.redirect_stdout(io.StringIO()):
+                env['train'](model, *loaders, [], args, label_map, 'cpu')
+            original = torch.load(args.model_path, weights_only=True)
+            original_current = torch.load(root / 'model/model_cur.pth', weights_only=True)
+            for name, value in original.items():
+                torch.testing.assert_close(value, control['model_state_dict'][name], rtol=0, atol=0)
+                torch.testing.assert_close(original_current[name], current['model_state_dict'][name], rtol=0, atol=0)
 
     def test_best_selection_and_epoch_reload_keep_the_entire_cnn(self):
         with tempfile.TemporaryDirectory() as tmp:

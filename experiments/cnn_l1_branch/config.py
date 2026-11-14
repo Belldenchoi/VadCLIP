@@ -13,7 +13,8 @@ def training_parser():
     p = argparse.ArgumentParser(description='VadCLIP C/A + independent multiscale CNN + FC L1')
     p.add_argument('--output-dir', required=True)
     p.add_argument('--resume', help='last.pt from this experiment')
-    p.add_argument('--reference', choices=('temporal_a', 'original'), default='temporal_a')
+    p.add_argument('--reference', choices=('original',), default='original',
+                   help='Full original VadCLIP C/A losses; Temporal-A is not supported here')
     p.add_argument('--cnn-mode', choices=('multiscale', 'none'), default='multiscale')
     p.add_argument('--cnn-kernel-sizes', type=int, nargs='+', default=list(range(2, 10)))
     p.add_argument('--cnn-channels-per-branch', type=int, default=32)
@@ -50,6 +51,8 @@ def training_parser():
 
 
 def validate_args(args):
+    if args.reference != 'original':
+        raise ValueError('CNN/L1 training requires reference=original; start a new original-model run')
     for name in ('batch_size', 'max_epoch', 'gradient_accumulation_steps', 'log_interval',
                  'visual_length', 'visual_width', 'visual_head', 'visual_layers',
                  'embed_dim', 'attn_window', 'classes_num'):
