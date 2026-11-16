@@ -155,6 +155,36 @@ class EngineTests(unittest.TestCase):
             self.assertFalse(any(name.startswith('cnn_branch.') for name in saved['model_state_dict']))
             self.assertNotIn('loss_cnn_video', (root / 'control/train.log').read_text(encoding='utf-8'))
 
+    def test_legacy_baseline_resume_defaults_new_temporal_objective_to_disabled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, _, expected, _ = self.run_training(root / 'full')
+            _, _, old, _ = self.run_training(root / 'legacy', '--max-epoch', '1')
+            old['config'].pop('cnn_temporal_weight')
+            old['config'].pop('cnn_area_weight')
+            torch.save(old, root / 'legacy/last.pt')
+            _, _, resumed, _ = self.run_training(root / 'legacy', '--resume', str(root / 'legacy/last.pt'))
+            for key, value in expected['model_state_dict'].items():
+                torch.testing.assert_close(value, resumed['model_state_dict'][key], rtol=0, atol=0)
+            with self.assertRaisesRegex(ValueError, 'configuration differs'):
+                self.run_training(root / 'legacy', '--resume', str(root / 'legacy/last.pt'),
+                                  '--max-epoch', '3', '--cnn-temporal-weight', '.1')
+
+    def test_enabled_temporal_loss_is_logged_saved_and_exactly_resumable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            flags = ('--cnn-temporal-weight', '.1', '--cnn-area-weight', '.1')
+            _, _, expected, _ = self.run_training(root / 'full', *flags)
+            self.run_training(root / 'resumed', *flags, '--max-epoch', '1')
+            _, _, resumed, _ = self.run_training(root / 'resumed', *flags,
+                                                '--resume', str(root / 'resumed/last.pt'))
+            for key, value in expected['model_state_dict'].items():
+                torch.testing.assert_close(value, resumed['model_state_dict'][key], rtol=0, atol=0)
+            self.assertTrue(expected['cnn_branch_config']['temporal_objective']['enabled'])
+            text = (root / 'full/train.log').read_text(encoding='utf-8')
+            for token in ('weighted_cnn_temporal=', 'loss_cnn_temporal_area=', 'cnn_abnormal_fraction_above_05='):
+                self.assertIn(token, text)
+
     def test_control_updates_and_best_reload_match_actual_original_trainer(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

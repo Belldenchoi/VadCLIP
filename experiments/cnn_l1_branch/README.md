@@ -59,6 +59,8 @@ checkpoint cũ và ghi rõ `training_reference` để nhận diện phương ph�
 | `--cnn-loss-weight` | `1.0` |
 | `--cnn-l1-weight` | `1e-4` |
 | `--cnn-l1-target` | `delta` |
+| `--cnn-temporal-weight` | `0`; bật thử nghiệm giám sát yếu theo thời gian cho CNN |
+| `--cnn-area-weight` | `0.1`; hệ số bên trong temporal loss, chỉ có tác dụng khi temporal weight > 0 |
 | LR / optimizer | `2e-5` / AdamW, weight decay `0.01` |
 | Scheduler | giảm ×0,1 sau epoch 4 và 8 |
 | Epoch / seed | `10` / `234` |
@@ -306,6 +308,99 @@ train CNN, giữ mọi crop cùng video trong một tập, chọn checkpoint/K/C
 validation video labels, rồi chấm test cuối. Nhãn frame không cần cho bước chọn
 classifier video. Muốn kết luận lợi ích riêng của L1, dùng thêm CNN không L1 cùng protocol.
 
+## Giảm tình trạng CNN chấm Abnormal kéo dài
+
+Ở cấu hình mặc định, CNN chỉ học nhãn cả video qua `FC(max_t responses)`.
+`frame_logits=FC(responses_t)` chưa có loss riêng. Do đó CNN có thể chấm cao gần
+toàn bộ một video Abnormal, dù GT bất thường chỉ nằm trong một đoạn ngắn.
+L1 trên FC chọn kênh; nó không phạt trực tiếp độ dài của vùng score cao.
+
+Chế độ mới tùy chọn thêm **weak temporal objective chỉ cho CNN**, giữ kiến trúc,
+pooling, loss gốc C/A và FC L1. Không bật Temporal-A, không thêm smoothing/TV.
+Gradient mới tới CNN và LGT chung, nên trọng số/score C/A vẫn có thể thay đổi
+gián tiếp khi joint training.
+
+Với `m_t = frame_logit_Abnormal[t] - frame_logit_Normal[t]` trên vị trí hợp lệ:
+
+```text
+Video Normal:   l_v = mean_t softplus(m_t)                 # BCE với nhãn 0 ở mọi vị trí
+Video Abnormal: l_v = softplus(-mean(topK(m_t)))           # BCE nhãn 1 cho bag Top-K
+                K = floor(valid_length/16)+1
+L_area = mean_video_Abnormal mean_t softplus(m_t)
+L_temporal = mean_video(l_v) + cnn_area_weight * L_area
+L_total = L_original + CE_CNN_video + lambda_L1 * L1_FC
+        + cnn_temporal_weight * L_temporal
+```
+
+Area cost khuyến khích score cao tập trung ở ít vị trí; Top-K positive term
+chống việc hạ mọi vị trí Abnormal xuống thấp. Dùng `softplus(m_t)` thay cho phạt
+`sigmoid(m_t)` để plateau bão hòa gần 1 vẫn nhận gradient hạ score. Đây là soft
+prior, không ép độ dài cố định hay dùng GT test làm nhãn train; chưa bảo đảm tìm
+đúng vị trí/biên sự kiện. Padding bị loại trước khi tính loss.
+
+Ý tưởng khuyến khích score thưa theo thời gian có tiền lệ trong
+[Sultani et al., CVPR 2018](https://openaccess.thecvf.com/content_cvpr_2018/html/Sultani_Real-World_Anomaly_Detection_CVPR_2018_paper.html).
+Objective BCE + softplus-area ở đây là một biến thể thử nghiệm, không phải bản
+chép nguyên ranking loss của bài báo đó.
+
+Cell chạy **run mới**, hệ số khởi đầu cố định để ablation, chưa được xác nhận tốt
+hơn trên GPU. Không resume checkpoint CNN/L1 cũ với objective mới:
+
+```python
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/train.py \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --output-dir outputs/cnn_l1_branch/original_cnn_temporal_area_s234_r1 \
+  --reference original --seed 234 --batch-size 64 --max-epoch 10 --lr 2e-5 \
+  --cnn-mode multiscale --cnn-loss-weight 1.0 \
+  --cnn-l1-weight 1e-4 --cnn-l1-target delta \
+  --cnn-temporal-weight 0.1 --cnn-area-weight 0.1
+```
+
+Ba đối chứng cùng seed/protocol, mỗi run dùng output riêng:
+
+- CNN + FC L1 cũ: `--cnn-temporal-weight 0`.
+- Thêm temporal BCE, không area: `--cnn-temporal-weight 0.1 --cnn-area-weight 0`.
+- Temporal BCE + area: `--cnn-temporal-weight 0.1 --cnn-area-weight 0.1`.
+
+Chấm `current.pt` cùng thời điểm với đối chứng. Policy chọn/reload best vẫn theo
+test C-AUC như trainer gốc, không tự đổi sang chọn checkpoint bằng duration:
+
+```python
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/evaluate_selection.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_temporal_area_s234_r1/current.pt \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --gt-path list/gt_ucf.npy \
+  --output-dir /kaggle/working/cnn_temporal_area_eval_r1
+```
+
+`duration_metrics` báo ở hai ngưỡng định trước 0.5/0.9, không tự chọn ngưỡng bằng test:
+
+- `predicted_to_gt_duration_ratio`: thời gian dự đoán Abnormal / thời gian GT;
+  lớn hơn 1 gợi ý chấm quá rộng nhưng không chứng minh đã bao phủ đúng GT.
+- `outside_gt_fpr_percent`: phần frame ngoài GT vẫn bị chấm Abnormal.
+- `recall_percent`, `precision_percent`, `f1_percent`: phải đọc cùng duration;
+  dự đoán ngắn đi nhưng recall mất thì chưa khắc phục được vấn đề.
+- `normal_video_mean_flagged_fraction_percent`: mức báo cao trên video Normal.
+
+Các số này có cả trong `videos.csv` ở ngưỡng 0.5 để tìm video bị kéo dài.
+Baseline đã có `scores.npz` có thể tính lại duration bằng
+`temporal_duration_metrics(video_labels, offsets, frame_gt, frame_margins)` trên CPU,
+không cần chạy lại forward. Đồng thời so video AUC, macro within-video AUC/AP
+và C/A gốc để kiểm tra tradeoff. Không dùng vùng GT của các ví dụ test để chọn
+lambda/ép độ dài; muốn tối ưu localization cần validation có nhãn phù hợp.
+
+Log có task, area, loss sau nhân hệ số và `cnn_abnormal_fraction_above_05`.
+Thống kê train này không phải độ dài GT. Nếu score sụp xuống hết, positive Top-K
+loss sẽ tăng; không coi tỷ lệ score cao giảm một mình là tiến bộ.
+Checkpoint giữ `temporal_objective` và chặn resume khi đổi trọng số objective.
+Mặc định tắt giữ đúng loss/gradient và checkpoint config cũ; resume baseline cũ
+vẫn được. Sau khi train CNN mới, xuất lại vector và fit lại classifier riêng;
+không trộn feature cache giữa hai checkpoint.
+
 ## Policy, log và checkpoint
 
 Giữ lịch evaluate và policy của `src/ucf_train.py`: zero-based batch index
@@ -316,7 +411,9 @@ giữ optimizer hiện tại. Nhánh CNN được lưu/nạp cùng các nhánh C
 
 Evaluator dùng raw C/A scores, repeat 16 và mAP gốc. Không trộn CNN score,
 không đổi AUC1/AP1/AUC2/AP2/mAP. `frame_logits` của CNN dùng cùng FC trước
-pooling; không có loss frame hoặc nhãn frame khi train. Chưa thêm metric CNN test.
+pooling; mặc định không có loss riêng tại từng vị trí. Khi bật CNN temporal
+objective, có giám sát yếu từ nhãn video; vẫn không dùng nhãn frame để train.
+Metric CNN test được chấm riêng bằng `evaluate_selection.py`.
 
 Mỗi output directory có:
 

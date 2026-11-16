@@ -22,6 +22,10 @@ def training_parser():
     p.add_argument('--cnn-loss-weight', type=float, default=1.)
     p.add_argument('--cnn-l1-weight', type=float, default=1e-4)
     p.add_argument('--cnn-l1-target', choices=('delta', 'weight'), default='delta')
+    p.add_argument('--cnn-temporal-weight', type=float, default=0.,
+                   help='Opt-in CNN temporal objective; 0 preserves the previous CNN/L1 method')
+    p.add_argument('--cnn-area-weight', type=float, default=.1,
+                   help='Area cost inside the CNN temporal objective; 0 gives the MIL-only control')
     p.add_argument('--seed', type=int, default=234)
     p.add_argument('--batch-size', type=int, default=64, help='Per group: 64 normal + 64 abnormal')
     p.add_argument('--max-epoch', type=int, default=10)
@@ -53,6 +57,12 @@ def training_parser():
 def validate_args(args):
     if args.reference != 'original':
         raise ValueError('CNN/L1 training requires reference=original; start a new original-model run')
+    temporal_weight = getattr(args, 'cnn_temporal_weight', 0.)
+    area_weight = getattr(args, 'cnn_area_weight', .1)
+    if any(not math.isfinite(value) or value < 0 for value in (temporal_weight, area_weight)):
+        raise ValueError('CNN temporal and area weights must be finite and nonnegative')
+    if temporal_weight > 0 and args.cnn_mode != 'multiscale':
+        raise ValueError('CNN temporal supervision requires --cnn-mode multiscale')
     for name in ('batch_size', 'max_epoch', 'gradient_accumulation_steps', 'log_interval',
                  'visual_length', 'visual_width', 'visual_head', 'visual_layers',
                  'embed_dim', 'attn_window', 'classes_num'):
@@ -71,4 +81,8 @@ def validate_args(args):
 def resume_config(args):
     # Runtime/output details and a larger training horizon may change on resume.
     excluded = {'output_dir', 'resume', 'max_epoch', 'log_interval'}
-    return {key: value for key, value in vars(args).items() if key not in excluded}
+    config = vars(args).copy()
+    # Old checkpoints have exactly the disabled temporal objective.
+    config.setdefault('cnn_temporal_weight', 0.)
+    config.setdefault('cnn_area_weight', .1)
+    return {key: value for key, value in config.items() if key not in excluded}

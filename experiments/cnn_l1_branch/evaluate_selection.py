@@ -161,6 +161,52 @@ def timeline_metrics(labels, offsets, gt, margins):
                 if abnormal.any() else None}
 
 
+def video_duration_metrics(truth, margins, threshold=.5):
+    import numpy as np
+    truth, margins = np.asarray(truth), np.asarray(margins)
+    if (truth.ndim != 1 or truth.shape != margins.shape or not len(truth)
+            or not np.isin(truth, [0, 1]).all() or not np.isfinite(margins).all()
+            or not 0 < threshold < 1):
+        raise ValueError('Expected binary frame GT, finite margins, and a threshold in (0,1)')
+    positive = margins > np.log(threshold / (1 - threshold))
+    truth = truth.astype(bool)
+    tp, fp = int((positive & truth).sum()), int((positive & ~truth).sum())
+    gt_count, flagged = int(truth.sum()), int(positive.sum())
+    normal_count = len(truth) - gt_count
+    return {'predicted_fraction_percent': float(flagged / len(truth) * 100),
+            'gt_fraction_percent': float(gt_count / len(truth) * 100),
+            'predicted_to_gt_duration_ratio': float(flagged / gt_count) if gt_count else None,
+            'outside_gt_fpr_percent': float(fp / normal_count * 100) if normal_count else None,
+            'recall_percent': float(tp / gt_count * 100) if gt_count else None,
+            'precision_percent': float(tp / flagged * 100) if flagged else 0.,
+            'f1_percent': float(200 * tp / (gt_count + flagged)) if gt_count else None}
+
+
+def temporal_duration_metrics(labels, offsets, gt, margins, thresholds=(.5, .9)):
+    import numpy as np
+    labels, offsets, gt, margins = map(np.asarray, (labels, offsets, gt, margins))
+    if (labels.ndim != 1 or not len(labels) or not np.isin(labels, [0, 1]).all()
+            or offsets.ndim != 1 or len(offsets) != len(labels) + 1 or offsets.dtype.kind not in ('i', 'u')
+            or gt.ndim != 1 or gt.shape != margins.shape or offsets[0] != 0 or offsets[-1] != len(gt)
+            or (offsets[1:] <= offsets[:-1]).any()):
+        raise ValueError('Video labels, positive frame offsets, GT, and scores must align exactly')
+    reports = []
+    for threshold in thresholds:
+        records = [video_duration_metrics(gt[start:end], margins[start:end], threshold)
+                   for start, end in zip(offsets[:-1], offsets[1:])]
+        abnormal = [row for row, label in zip(records, labels) if label == 1]
+        normal = [row for row, label in zip(records, labels) if label == 0]
+
+        def mean(rows, key):
+            values = [row[key] for row in rows if row[key] is not None]
+            return float(np.mean(values)) if values else None
+
+        reports.append({'threshold': threshold, 'decision_rule': 'margin > log(threshold/(1-threshold))',
+            'abnormal_video_macro': {key: mean(abnormal, key) for key in records[0]},
+            'normal_video_mean_flagged_fraction_percent': mean(normal, 'predicted_fraction_percent')})
+    return reports
+
+
 def infer_selection(model, rows, gt, visual_length, device, report=print):
     import numpy as np
     import torch
@@ -208,6 +254,12 @@ def infer_selection(model, rows, gt, visual_length, device, report=print):
                                    'cnn_margin': margin, 'prediction': int(margin > 0),
                                    'original_feature_steps': len(raw), 'cnn_input_steps': valid,
                                    'anomaly_frame_fraction': float(local_gt.mean())})
+                duration = video_duration_metrics(local_gt, temporal)
+                video_rows[-1].update(
+                    predicted_anomaly_fraction_at_05=duration['predicted_fraction_percent'] / 100,
+                    outside_gt_fpr_percent_at_05=duration['outside_gt_fpr_percent'],
+                    anomaly_recall_percent_at_05=duration['recall_percent'],
+                    predicted_to_gt_duration_ratio_at_05=duration['predicted_to_gt_duration_ratio'])
                 peaks = result['argmax'][0].cpu().numpy()
                 for channel in np.argsort(-np.abs(contributions), kind='stable')[:10]:
                     peak = int(peaks[channel])
@@ -300,6 +352,7 @@ def main():
     absolute = np.abs(result['delta'])
     report = {'checkpoint': str(Path(cli.checkpoint).resolve()), 'checkpoint_epoch': saved['epoch'],
         'checkpoint_kind': saved['kind'], 'training_reference': config.get('reference', 'unknown'),
+        'cnn_temporal_objective': saved.get('cnn_branch_config', {}).get('temporal_objective', {'enabled': False}),
         'test_list': str(Path(cli.test_list).resolve()), 'train_list': str(Path(train_list).resolve()),
         'gt_path': str(Path(gt_path).resolve()), 'split_audit': audit,
         'preprocessing': 'training_process_feat; full video uniformly pooled/padded to visual_length',
@@ -308,6 +361,8 @@ def main():
         'channels_abs_delta_le_1percent_of_max': int((absolute <= absolute.max() * .01).sum()),
         'channel_ablation': ablation,
         'exploratory_cnn_timeline': {'metrics': frame_metrics,
+            'duration_metrics': temporal_duration_metrics(result['labels'], result['offsets'], gt,
+                                                          result['frame_margins']),
             'margin': '(FC_Abnormal - FC_Normal) applied to each position BEFORE temporal max',
             'mapping': 'expand uniform pooling bins to source features, then repeat 16 to match UCF GT',
             'trained_with_frame_labels': False, 'same_as_original_CA_evaluation': False},
@@ -333,7 +388,7 @@ def main():
         offsets=result['offsets'], pooled=result['pooled'], video_labels=result['labels'],
         delta=result['delta'], delta_bias=result['bias'])
     plot_examples(result, gt, output / 'timeline_examples.png')
-    print(json.dumps({key: report[key] for key in ('training_reference', 'split_audit',
+    print(json.dumps({key: report[key] for key in ('training_reference', 'cnn_temporal_objective', 'split_audit',
         'channels_abs_delta_le_1e_minus6', 'exploratory_cnn_timeline')}, indent=2, allow_nan=False), flush=True)
     print('Full CNN video:', json.dumps(ablation['full_cnn']), flush=True)
     print('K | keep selected AUC | keep random AUC mean/std | zero selected AUC | zero random AUC mean/std', flush=True)

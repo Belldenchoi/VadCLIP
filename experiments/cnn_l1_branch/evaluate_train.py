@@ -118,7 +118,8 @@ def main():
     metrics = evaluate_training_cnn(model, loader, 'cuda')
     metrics.update(checkpoint=str(Path(cli.checkpoint).resolve()), checkpoint_kind=saved['kind'],
                    checkpoint_epoch=saved['epoch'], train_list=str(train_list.resolve()),
-                   training_reference=saved['config'].get('reference', 'unknown'))
+                   training_reference=saved['config'].get('reference', 'unknown'),
+                   cnn_temporal_objective=saved.get('cnn_branch_config', {}).get('temporal_objective', {'enabled': False}))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(metrics, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     print(json.dumps(metrics, indent=2, allow_nan=False), flush=True)

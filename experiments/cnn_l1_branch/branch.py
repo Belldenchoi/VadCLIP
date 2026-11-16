@@ -74,6 +74,12 @@ def fc_l1_penalty(weight, target='delta'):
 class CNNAuxiliaryLoss:
     def __init__(self, args):
         self.enabled = getattr(args, 'cnn_mode', 'none') == 'multiscale'
+        self.temporal_weight = getattr(args, 'cnn_temporal_weight', 0.)
+        self.area_weight = getattr(args, 'cnn_area_weight', .1)
+        if any(not math.isfinite(w) or w < 0 for w in (self.temporal_weight, self.area_weight)):
+            raise ValueError('CNN temporal and area weights must be finite and nonnegative')
+        if self.temporal_weight > 0 and not self.enabled:
+            raise ValueError('CNN temporal supervision requires --cnn-mode multiscale')
         self.config = {'enabled': False}
         if not self.enabled:
             return
@@ -100,6 +106,13 @@ class CNNAuxiliaryLoss:
             'pooling': 'per_channel_temporal_max', 'task': 'binary_video_ce',
             'training_views': 'original',
         }
+        if self.temporal_weight > 0:
+            self.config['temporal_objective'] = {
+                'enabled': True, 'weight': self.temporal_weight, 'area_weight': self.area_weight,
+                'normal': 'all_valid_negative_bce', 'abnormal': 'topk_mean_margin_positive_bce',
+                'topk': 'floor(valid_length/16)+1', 'area': 'abnormal_valid_mean_softplus_margin',
+                'frame_labels_used': False,
+            }
 
     def attach(self, model):
         if not self.enabled:
@@ -139,12 +152,24 @@ class CNNAuxiliaryLoss:
             weighted_ce = self.config['video_loss_weight'] * ce
             weighted_l1 = self.config['l1_weight'] * l1
             loss = weighted_ce + weighted_l1
-        if not torch.isfinite(loss):
-            raise FloatingPointError('Nonfinite CNN auxiliary loss')
-        return loss, {
+        stats = {
             'loss_cnn_video': float(ce.detach()),
             'weighted_cnn_video': float(weighted_ce.detach()),
             'loss_cnn_l1': float(l1.detach()),
             'weighted_cnn_l1': float(weighted_l1.detach()),
             'cnn_video_accuracy': float((output['video_logits'][valid].argmax(-1) == targets[valid]).float().mean()),
         }
+        if self.temporal_weight > 0:
+            from .temporal_objective import cnn_temporal_loss
+            temporal, temporal_stats = cnn_temporal_loss(output['frame_logits'], lengths, targets, self.area_weight)
+            weighted_temporal = self.temporal_weight * temporal
+            loss = loss + weighted_temporal
+            stats.update(temporal_stats)
+            stats['loss_cnn_temporal'] = float(temporal.detach())
+            stats['weighted_cnn_temporal'] = float(weighted_temporal.detach())
+            stats['weighted_cnn_temporal_task'] = self.temporal_weight * temporal_stats['loss_cnn_temporal_task']
+            stats['weighted_cnn_temporal_area'] = (self.temporal_weight * self.area_weight
+                                                   * temporal_stats['loss_cnn_temporal_area'])
+        if not torch.isfinite(loss):
+            raise FloatingPointError('Nonfinite CNN auxiliary loss')
+        return loss, stats

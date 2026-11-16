@@ -126,6 +126,7 @@ def main():
         'checkpoint': str(Path(cli.checkpoint).resolve()), 'checkpoint_sha256': sha256_file(cli.checkpoint),
         'checkpoint_kind': saved['kind'], 'checkpoint_epoch': saved['epoch'],
         'training_reference': saved['config'].get('reference', 'unknown'),
+        'cnn_temporal_objective': saved.get('cnn_branch_config', {}).get('temporal_objective', {'enabled': False}),
         'preprocessing': 'training_process_feat', 'visual_length': saved['config']['visual_length'],
         'crop_index': cli.crop_index, 'csv_path': str(Path(cli.csv_path).resolve()),
         'csv_sha256': sha256_file(cli.csv_path), 'model_mode': 'eval', 'weights_updated': False}
