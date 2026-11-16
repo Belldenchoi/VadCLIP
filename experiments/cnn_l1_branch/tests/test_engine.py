@@ -221,7 +221,8 @@ class EngineTests(unittest.TestCase):
 
     def test_cli_help_is_independent_and_documented_commands_parse(self):
         parser = training_parser()
-        for script in ('train.py', 'evaluate.py', 'evaluate_train.py', 'evaluate_selection.py'):
+        for script in ('train.py', 'evaluate.py', 'evaluate_train.py', 'evaluate_selection.py',
+                       'export_video_features.py', 'probe_selected_features.py'):
             result = subprocess.run([sys.executable, '-B', str(ROOT / 'experiments/cnn_l1_branch' / script), '--help'],
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -229,8 +230,11 @@ class EngineTests(unittest.TestCase):
         from experiments.cnn_l1_branch.evaluate import build_parser
         from experiments.cnn_l1_branch.evaluate_train import build_parser as training_eval_parser
         from experiments.cnn_l1_branch.evaluate_selection import build_parser as selection_parser
+        from experiments.cnn_l1_branch.export_video_features import build_parser as export_parser
+        from experiments.cnn_l1_branch.probe_selected_features import build_parser as probe_parser
         parsers = {'train.py': parser, 'evaluate.py': build_parser(), 'evaluate_train.py': training_eval_parser(),
-                   'evaluate_selection.py': selection_parser()}
+                   'evaluate_selection.py': selection_parser(),
+                   'export_video_features.py': export_parser(), 'probe_selected_features.py': probe_parser()}
         doc = (ROOT / 'experiments/cnn_l1_branch/README.md').read_text(encoding='utf-8')
         for block in doc.split('```python')[1:]:
             command = shlex.split(block.split('```', 1)[0].replace('\\\n', ' ').split('&&', 1)[1])

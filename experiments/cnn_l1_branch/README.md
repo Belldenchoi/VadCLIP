@@ -225,6 +225,87 @@ chọn trên validation tách theo video gốc. Muốn kết luận **L1 giúp c
 cần thêm các run có/không L1 cùng protocol; muốn kết luận CNN giúp C/A, cần so
 các ablation của C/A. Phép chấm một checkpoint này chưa trả lời được hai điều đó.
 
+## Dùng feature đã chọn làm vector phân loại video
+
+Mục tiêu này dùng đầu ra `pooled` **trước FC**, không dùng `frame_logits` làm vector:
+
+```text
+video → CLIP features → LGT đóng băng → CNN đóng băng → max pooling → z: 256-D
+     → giữ cùng tập kênh S cho mọi video → z[S]: K-D → classifier MỚI → Normal/Abnormal
+```
+
+`evaluate_selection.py` trước đó xóa kênh rồi dùng lại FC cũ. Để kiểm tra chất
+lượng **vector đặc trưng**, `probe_selected_features.py` train classifier mới
+cho mỗi biểu diễn: đủ 256 chiều, K chiều được chọn và K chiều ngẫu nhiên.
+Tất cả dùng cùng StandardScaler + LogisticRegression L2, C=1 mặc định, balanced
+class weights. Scaler và classifier chỉ fit trên train. Tập kênh chọn bằng
+`abs(delta_FC)` cố định từ checkpoint, không chọn riêng theo từng video hay nhãn test.
+
+Xuất cả Normal và Abnormal. Dùng một view crop 5 cho mỗi video ở cả train/test:
+CSV chuẩn cho 1.610 vector train và 290 vector test. Không coi 10 crop là 10 video
+độc lập và không trộn crop giữa hai tập. Checkpoint CNN vẫn là checkpoint đã học
+trước đó; bước này không cập nhật CNN hoặc C/A.
+
+Cell xuất train, cần GPU nhưng không train lại backbone:
+
+```python
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/export_video_features.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/current.pt \
+  --list /kaggle/working/ucf_CLIP_rgb_kaggle.csv --split train \
+  --crop-index 5 --batch-size 64 \
+  --output /kaggle/working/cnn_video_probe_r1/train_features.npz
+```
+
+Cell xuất test từ đúng checkpoint đó:
+
+```python
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/export_video_features.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/current.pt \
+  --list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv --split test \
+  --crop-index 5 --batch-size 64 \
+  --output /kaggle/working/cnn_video_probe_r1/test_features.npz
+```
+
+Cell train classifier mới trên vector, chỉ cần CPU/scikit-learn:
+
+```python
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/probe_selected_features.py \
+  --train-features /kaggle/working/cnn_video_probe_r1/train_features.npz \
+  --test-features /kaggle/working/cnn_video_probe_r1/test_features.npz \
+  --output-dir /kaggle/working/cnn_video_probe_r1/classifiers \
+  --keep-channels 32 64 128 --regularization-c 1.0 --random-repeats 20 --seed 234
+```
+
+Hai cache được kiểm tra cùng SHA-256 checkpoint, preprocessing, crop, trọng số
+FC, và không trùng video ID. File `scores.npz` của phép chẩn đoán timeline cũ
+không đủ metadata/ID cho phép kiểm tra này; cần xuất cache bằng script trên.
+
+Đọc `comparison.csv` và `metrics.json`: so `selected_refit` với `all_features_refit`
+và `random_refit` cùng số chiều, dùng video ROC-AUC/AP, balanced accuracy, F1 và
+confusion matrix. Chẳng hạn K=32 giữ chất lượng gần đủ 256 chiều sẽ cho biểu diễn
+nhỏ hơn 8 lần; nếu không hơn random, chưa có bằng chứng cách chọn kênh này tốt hơn
+chọn ngẫu nhiên. Bảng này không tự chọn K hoặc C tốt nhất trên test.
+
+`features_selected_32.npz` (tương tự 64/128) chứa vector train/test 32 chiều thô,
+nhãn, video IDs và danh sách kênh để dùng tiếp. `classifier_selected_32.npz`
+chứa `channels`, `mean`, `scale`, `coef`, `intercept`, metadata và fingerprint
+checkpoint. Với video mới, dùng đúng CNN checkpoint và preprocessing, lấy
+`z[channels]`, chuẩn hóa `(z_selected - mean)/scale`, tính `margin = x @ coef + intercept`;
+margin > 0 dự đoán Abnormal. CNN vẫn cần để tạo z, việc chọn 32 kênh không tự giảm
+chi phí tính toàn bộ LGT/CNN.
+
+**Giới hạn của checkpoint đang có:** đây là phép thử biểu diễn trên một CNN đã
+train sẵn, không phải validation độc lập cho toàn bộ pipeline. Nếu CNN từng học
+đủ 1.610 video train, tách validation từ các video đó sau khi train không biến
+chúng thành video CNN chưa thấy. Trainer cũ cũng chọn checkpoint bằng test C-AUC.
+Muốn kết luận tổng quát hóa độc lập: tách train/validation theo video trước khi
+train CNN, giữ mọi crop cùng video trong một tập, chọn checkpoint/K/C bằng
+validation video labels, rồi chấm test cuối. Nhãn frame không cần cho bước chọn
+classifier video. Muốn kết luận lợi ích riêng của L1, dùng thêm CNN không L1 cùng protocol.
+
 ## Policy, log và checkpoint
 
 Giữ lịch evaluate và policy của `src/ucf_train.py`: zero-based batch index
@@ -265,4 +346,6 @@ Kiểm tra head nguồn, padding/kernel chẵn, gradient, C/A không đổi khi 
 parity loss/gradient với trainer gốc (kể cả BCE bão hòa), engine riêng,
 control không CNN khớp cập nhật/reload best của trainer gốc, CLI, checkpoint,
 resume và chặn resume Temporal-A thành original.
-Chưa có kết quả training GPU/AUC của cấu hình ghép mới.
+Các kiểm tra CPU xác minh wiring và phép tính; không thay thế kết quả chạy
+GPU với dataset/checkpoint thật. Luồng xuất vector + train classifier mới cần
+được chạy trên Kaggle để có số liệu của phép thử biểu diễn này.
