@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-02",
+  "method": "single_conv_gated_residual_c_only",
+  "cnn_channels": 128,
+  "kernel": 3,
+  "conv_layers": 1,
+  "gate_bias_init": -2,
+  "input_features": "post_lgt",
+  "original_losses_only": true,
+  "a_uses_original_h_and_original_c_aggregation": true,
+  "cnn_cpu_tests": 59,
+  "msc_regression_cpu_tests": 14,
+  "total_cpu_tests": 73,
+  "gpu_training_executed": false,
+  "protected_files_unchanged": 21,
+  "src_modified": false,
+  "notebook_modified": false,
+  "user_design_modified": false,
+  "kaggle_cells_single_ipython_command_and_bash_valid": true,
+  "exact_resume_test_passed": true
+}

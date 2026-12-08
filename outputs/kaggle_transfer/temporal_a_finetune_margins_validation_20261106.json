@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-06",
+  "source": {
+    "repository": "https://github.com/VanLinh2801/Finetune-VadCLIP.git",
+    "local_checkout": "330f3661edde133f09318ae1ed79e8af74894ca6",
+    "path": "VadCLIP/src/ucf_train.py",
+    "sha256": "3fd4f69b16e6fca7694f509e07365a7fadd3a0c993ccfc41c195f3538638ddc6",
+    "copied_functions": [
+      "get_anomaly_score_branches",
+      "abnormal_background_suppression_loss",
+      "ranking_margin_loss"
+    ],
+    "direct_ast_value_gradient_parity": true
+  },
+  "reference": {
+    "name": "Temporal-A/R",
+    "c_task": "original hard Top-K mean",
+    "a_task": "fixed mean Conv1D k3 and class-wise contiguous Top-K segment from epoch 1",
+    "a_tv_weight": 0.05,
+    "raw_score_evaluation_unchanged": true,
+    "disabled_port_cpu_trajectory_exact": [
+      "model_weights", "optimizer", "scheduler", "torch_rng", "python_rng", "numpy_rng"
+    ]
+  },
+  "checks": {
+    "command": "python -B -m unittest discover -s experiments/topk_variants/tests -v",
+    "cpu_tests_passed": 116,
+    "new_tests": 14,
+    "existing_tests": 102,
+    "seconds": 16.421,
+    "kaggle_training_cells": 3,
+    "cell_checks": ["argument_parser", "ipython_transform", "bash_syntax"],
+    "protected_file_sha256_unchanged": 146
+  },
+  "scope": {
+    "default_mode": "none",
+    "one_loss_per_run": true,
+    "source_finetune_unchanged": true,
+    "src_unchanged": true,
+    "notebooks_unchanged": true,
+    "cnn_experiment_unchanged": true,
+    "gpu_or_kaggle_training_performed": false,
+    "new_auc_available": false
+  },
+  "guide": "experiments/topk_variants/FINETUNE_MARGINS.md"
+}

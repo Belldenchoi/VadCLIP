@@ -1,0 +1,17 @@
+{
+  "report": "reports\\cnn_memory\\LENH_KAGGLE_CNN_FUTURE_MSE_2026-10-29.md",
+  "single_ipython_command": true,
+  "pipeline": [
+    "pretrain",
+    "train",
+    "evaluate"
+  ],
+  "matching_checkpoint_paths": true,
+  "notebook_data_variables": [
+    "TRAIN_LIST",
+    "TEST_LIST",
+    "GT_DIR",
+    "SEED"
+  ],
+  "gpu_training_executed": false
+}

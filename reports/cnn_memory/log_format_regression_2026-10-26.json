@@ -1,0 +1,11 @@
+{
+  "fixture": "CPU TinyDetector with original MIL losses, synthetic features and stubbed detection mAP",
+  "epochs": 4,
+  "memory_start_epoch": 3,
+  "model_state_tensors": 15,
+  "weights_bitwise_equal": true,
+  "metrics_json_identical": true,
+  "evaluation_count": 4,
+  "source_before": "739aa2133e11462076c3fc40dfcd1cd6315f916e",
+  "scope": "Logging regression only; not a UCF accuracy result"
+}

@@ -1,0 +1,1232 @@
+[2026-09-18 16:41:30] device=cuda amp=False epochs=10 batch_size=64 accumulation=1 actions=all topk_pooling=mean topk_temperature_config={'pooling': 'mean', 'c_temperature': 1.0, 'a_temperature': 1.0, 'a_schedule': 'constant'} c_ranking_config={'enabled': False} multi_k_percentages=[1.0, 5.0, 10.0, 20.0] adaptive_instance_selection=True dual_k=False dual_k_diagnostics_only=False dual_k_evidence_normalization=per_video dual_k_a_risk_scope=target_class dual_k_c_threshold=0.5 dual_k_a_threshold=0.25 dual_k_c_temperature=0.15 dual_k_a_temperature=0.15 dual_k_c_budget=0.35 dual_k_a_budget=0.35 dual_k_c_initial_lambda=0.0 dual_k_a_initial_lambda=0.0 dual_k_dual_lr=0.01 dual_k_loss_weight=0.1 dual_k_c_uncertainty=normalized_binary_entropy dual_k_a_uncertainty=clamped_class_margin ais_score_threshold=0.9 ais_min_k=1 temporal_segment_topk=False temporal_segment_start_epoch=6 c_temporal_segment_topk=False c_temporal_segment_start_epoch=1 c_temporal_smoothing_kernel=1 temporal_smoothing_kernel=1 temporal_smoothness_branch=none temporal_smoothness_start_epoch=1 c_temporal_smoothness_weight=0.01 a_temporal_smoothness_weight=0.05
+[2026-09-18 16:41:30] epoch=1 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 16:42:09] epoch=1/10 batch=10/125 loss=2.8896 loss1=0.3912 loss2=2.4014 loss3=0.0970 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=19.438 ais_k_min=1 ais_k_max=204 ais_omega_mean=0.8959 ais_confident_mean=27.203 peak_vram=5.67GB
+[2026-09-18 16:42:13] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:42:29] AUC1=0.780841 AP1=0.220084
+[2026-09-18 16:42:29] AUC2=0.451788 AP2=0.066751
+[2026-09-18 16:43:10] mAP@0.1=1.69%
+[2026-09-18 16:43:10] mAP@0.2=1.35%
+[2026-09-18 16:43:10] mAP@0.3=1.06%
+[2026-09-18 16:43:10] mAP@0.4=0.90%
+[2026-09-18 16:43:10] mAP@0.5=0.83%
+[2026-09-18 16:43:10] average_mAP=1.17%
+[2026-09-18 16:43:49] epoch=1/10 batch=20/125 loss=2.5181 loss1=0.2910 loss2=2.1322 loss3=0.0950 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=40.375 ais_k_min=1 ais_k_max=250 ais_omega_mean=0.9621 ais_confident_mean=54.234 peak_vram=5.67GB
+[2026-09-18 16:43:54] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:44:06] AUC1=0.811258 AP1=0.237453
+[2026-09-18 16:44:06] AUC2=0.654706 AP2=0.129803
+[2026-09-18 16:44:47] mAP@0.1=2.76%
+[2026-09-18 16:44:47] mAP@0.2=2.33%
+[2026-09-18 16:44:47] mAP@0.3=1.91%
+[2026-09-18 16:44:47] mAP@0.4=1.74%
+[2026-09-18 16:44:47] mAP@0.5=1.55%
+[2026-09-18 16:44:47] average_mAP=2.06%
+[2026-09-18 16:45:24] epoch=1/10 batch=30/125 loss=2.1954 loss1=0.2396 loss2=1.8645 loss3=0.0913 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=30.375 ais_k_min=1 ais_k_max=176 ais_omega_mean=0.9461 ais_confident_mean=36.016 peak_vram=5.67GB
+[2026-09-18 16:45:27] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:45:40] AUC1=0.828096 AP1=0.239245
+[2026-09-18 16:45:40] AUC2=0.790519 AP2=0.200691
+[2026-09-18 16:46:21] mAP@0.1=4.56%
+[2026-09-18 16:46:21] mAP@0.2=3.63%
+[2026-09-18 16:46:21] mAP@0.3=2.78%
+[2026-09-18 16:46:21] mAP@0.4=2.13%
+[2026-09-18 16:46:21] mAP@0.5=1.82%
+[2026-09-18 16:46:21] average_mAP=2.98%
+[2026-09-18 16:47:00] epoch=1/10 batch=40/125 loss=1.9832 loss1=0.2162 loss2=1.6872 loss3=0.0798 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=68.422 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.8676 ais_confident_mean=96.453 peak_vram=5.67GB
+[2026-09-18 16:47:04] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:47:17] AUC1=0.832886 AP1=0.237816
+[2026-09-18 16:47:17] AUC2=0.803664 AP2=0.195150
+[2026-09-18 16:47:58] mAP@0.1=3.05%
+[2026-09-18 16:47:58] mAP@0.2=2.55%
+[2026-09-18 16:47:58] mAP@0.3=1.84%
+[2026-09-18 16:47:58] mAP@0.4=1.23%
+[2026-09-18 16:47:58] mAP@0.5=0.99%
+[2026-09-18 16:47:58] average_mAP=1.93%
+[2026-09-18 16:48:36] epoch=1/10 batch=50/125 loss=1.9155 loss1=0.2434 loss2=1.6110 loss3=0.0612 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=62.453 ais_k_min=1 ais_k_max=239 ais_omega_mean=0.8697 ais_confident_mean=92.281 peak_vram=5.67GB
+[2026-09-18 16:48:40] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:48:53] AUC1=0.835971 AP1=0.243629
+[2026-09-18 16:48:53] AUC2=0.806138 AP2=0.196384
+[2026-09-18 16:49:34] mAP@0.1=4.01%
+[2026-09-18 16:49:34] mAP@0.2=2.69%
+[2026-09-18 16:49:34] mAP@0.3=1.56%
+[2026-09-18 16:49:34] mAP@0.4=0.99%
+[2026-09-18 16:49:34] mAP@0.5=0.57%
+[2026-09-18 16:49:34] average_mAP=1.96%
+[2026-09-18 16:50:12] epoch=1/10 batch=60/125 loss=1.7331 loss1=0.2246 loss2=1.4657 loss3=0.0429 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=54.516 ais_k_min=1 ais_k_max=226 ais_omega_mean=0.8925 ais_confident_mean=73.594 peak_vram=5.67GB
+[2026-09-18 16:50:16] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:50:29] AUC1=0.841762 AP1=0.261152
+[2026-09-18 16:50:29] AUC2=0.820016 AP2=0.207692
+[2026-09-18 16:51:10] mAP@0.1=5.28%
+[2026-09-18 16:51:10] mAP@0.2=4.25%
+[2026-09-18 16:51:10] mAP@0.3=2.52%
+[2026-09-18 16:51:10] mAP@0.4=1.42%
+[2026-09-18 16:51:10] mAP@0.5=1.11%
+[2026-09-18 16:51:10] average_mAP=2.92%
+[2026-09-18 16:51:49] epoch=1/10 batch=70/125 loss=1.5692 loss1=0.1227 loss2=1.4100 loss3=0.0365 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=59.000 ais_k_min=1 ais_k_max=250 ais_omega_mean=0.9315 ais_confident_mean=91.812 peak_vram=5.67GB
+[2026-09-18 16:51:54] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:52:06] AUC1=0.841620 AP1=0.260440
+[2026-09-18 16:52:06] AUC2=0.818133 AP2=0.203005
+[2026-09-18 16:52:47] mAP@0.1=5.29%
+[2026-09-18 16:52:47] mAP@0.2=4.23%
+[2026-09-18 16:52:47] mAP@0.3=2.86%
+[2026-09-18 16:52:47] mAP@0.4=2.03%
+[2026-09-18 16:52:47] mAP@0.5=1.74%
+[2026-09-18 16:52:47] average_mAP=3.23%
+[2026-09-18 16:53:26] epoch=1/10 batch=80/125 loss=1.3923 loss1=0.0725 loss2=1.2864 loss3=0.0334 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=64.469 ais_k_min=1 ais_k_max=251 ais_omega_mean=0.9604 ais_confident_mean=92.234 peak_vram=5.67GB
+[2026-09-18 16:53:30] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:53:42] AUC1=0.850792 AP1=0.274445
+[2026-09-18 16:53:42] AUC2=0.834519 AP2=0.217164
+[2026-09-18 16:54:23] mAP@0.1=6.43%
+[2026-09-18 16:54:23] mAP@0.2=4.62%
+[2026-09-18 16:54:23] mAP@0.3=3.73%
+[2026-09-18 16:54:23] mAP@0.4=2.68%
+[2026-09-18 16:54:23] mAP@0.5=2.25%
+[2026-09-18 16:54:23] average_mAP=3.94%
+[2026-09-18 16:55:00] epoch=1/10 batch=90/125 loss=1.4587 loss1=0.1113 loss2=1.3207 loss3=0.0266 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=57.688 ais_k_min=1 ais_k_max=224 ais_omega_mean=0.9671 ais_confident_mean=77.344 peak_vram=5.67GB
+[2026-09-18 16:55:05] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:55:17] AUC1=0.844248 AP1=0.265595
+[2026-09-18 16:55:17] AUC2=0.827922 AP2=0.206070
+[2026-09-18 16:55:58] mAP@0.1=7.27%
+[2026-09-18 16:55:58] mAP@0.2=5.07%
+[2026-09-18 16:55:58] mAP@0.3=4.34%
+[2026-09-18 16:55:58] mAP@0.4=3.61%
+[2026-09-18 16:55:58] mAP@0.5=2.97%
+[2026-09-18 16:55:58] average_mAP=4.65%
+[2026-09-18 16:56:32] epoch=1/10 batch=100/125 loss=1.4022 loss1=0.0822 loss2=1.2906 loss3=0.0295 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=71.828 ais_k_min=1 ais_k_max=238 ais_omega_mean=0.9530 ais_confident_mean=95.797 peak_vram=5.67GB
+[2026-09-18 16:56:36] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:56:49] AUC1=0.845054 AP1=0.263241
+[2026-09-18 16:56:49] AUC2=0.835717 AP2=0.214551
+[2026-09-18 16:57:30] mAP@0.1=7.32%
+[2026-09-18 16:57:30] mAP@0.2=5.49%
+[2026-09-18 16:57:30] mAP@0.3=4.51%
+[2026-09-18 16:57:30] mAP@0.4=3.66%
+[2026-09-18 16:57:30] mAP@0.5=3.06%
+[2026-09-18 16:57:30] average_mAP=4.81%
+[2026-09-18 16:58:07] epoch=1/10 batch=110/125 loss=1.3282 loss1=0.0597 loss2=1.2378 loss3=0.0307 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.250 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9546 ais_confident_mean=125.906 peak_vram=5.67GB
+[2026-09-18 16:58:15] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 16:58:29] AUC1=0.851399 AP1=0.292824
+[2026-09-18 16:58:29] AUC2=0.842866 AP2=0.227162
+[2026-09-18 16:59:10] mAP@0.1=6.34%
+[2026-09-18 16:59:10] mAP@0.2=4.63%
+[2026-09-18 16:59:10] mAP@0.3=2.73%
+[2026-09-18 16:59:10] mAP@0.4=1.99%
+[2026-09-18 16:59:10] mAP@0.5=1.32%
+[2026-09-18 16:59:10] average_mAP=3.40%
+[2026-09-18 16:59:53] epoch=1/10 batch=120/125 loss=1.2385 loss1=0.0648 loss2=1.1456 loss3=0.0282 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=69.031 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9739 ais_confident_mean=82.641 peak_vram=5.67GB
+[2026-09-18 16:59:57] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:00:09] AUC1=0.850981 AP1=0.295109
+[2026-09-18 17:00:09] AUC2=0.838143 AP2=0.225256
+[2026-09-18 17:00:50] mAP@0.1=6.30%
+[2026-09-18 17:00:50] mAP@0.2=4.21%
+[2026-09-18 17:00:50] mAP@0.3=3.21%
+[2026-09-18 17:00:50] mAP@0.4=2.31%
+[2026-09-18 17:00:50] mAP@0.5=1.57%
+[2026-09-18 17:00:50] average_mAP=3.52%
+[2026-09-18 17:01:06] epoch=1/10 batch=125/125 loss=1.3066 loss1=0.0697 loss2=1.2157 loss3=0.0212 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=64.203 ais_k_min=1 ais_k_max=238 ais_omega_mean=0.9721 ais_confident_mean=80.188 peak_vram=5.67GB
+[2026-09-18 17:01:06] epoch_summary=1/10 batches=125 avg_loss1=0.2108 avg_loss2=1.6178 avg_loss3=0.0549 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=50.520 ais_omega_mean=0.9296 ais_confident_mean=71.368 peak_vram=5.67GB
+[2026-09-18 17:01:07] epoch=2 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 17:01:26] epoch=2/10 batch=10/125 loss=1.1965 loss1=0.0803 loss2=1.0926 loss3=0.0237 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=56.047 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9694 ais_confident_mean=81.125 peak_vram=6.37GB
+[2026-09-18 17:01:28] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:01:40] AUC1=0.851113 AP1=0.282548
+[2026-09-18 17:01:40] AUC2=0.839875 AP2=0.224202
+[2026-09-18 17:02:21] mAP@0.1=6.41%
+[2026-09-18 17:02:21] mAP@0.2=3.93%
+[2026-09-18 17:02:21] mAP@0.3=2.70%
+[2026-09-18 17:02:21] mAP@0.4=1.72%
+[2026-09-18 17:02:21] mAP@0.5=1.29%
+[2026-09-18 17:02:21] average_mAP=3.21%
+[2026-09-18 17:02:38] epoch=2/10 batch=20/125 loss=1.2249 loss1=0.0702 loss2=1.1353 loss3=0.0194 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=75.156 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9690 ais_confident_mean=106.031 peak_vram=6.37GB
+[2026-09-18 17:02:39] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:02:52] AUC1=0.850241 AP1=0.285871
+[2026-09-18 17:02:52] AUC2=0.837502 AP2=0.221226
+[2026-09-18 17:03:33] mAP@0.1=7.60%
+[2026-09-18 17:03:33] mAP@0.2=5.49%
+[2026-09-18 17:03:33] mAP@0.3=4.10%
+[2026-09-18 17:03:33] mAP@0.4=2.97%
+[2026-09-18 17:03:33] mAP@0.5=2.57%
+[2026-09-18 17:03:33] average_mAP=4.55%
+[2026-09-18 17:03:50] epoch=2/10 batch=30/125 loss=1.1629 loss1=0.0666 loss2=1.0700 loss3=0.0263 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=58.609 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9732 ais_confident_mean=86.438 peak_vram=6.37GB
+[2026-09-18 17:03:52] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:04:05] AUC1=0.852277 AP1=0.307908
+[2026-09-18 17:04:05] AUC2=0.840582 AP2=0.234828
+[2026-09-18 17:04:45] mAP@0.1=8.09%
+[2026-09-18 17:04:45] mAP@0.2=6.21%
+[2026-09-18 17:04:45] mAP@0.3=4.92%
+[2026-09-18 17:04:45] mAP@0.4=3.72%
+[2026-09-18 17:04:45] mAP@0.5=2.57%
+[2026-09-18 17:04:45] average_mAP=5.10%
+[2026-09-18 17:05:04] epoch=2/10 batch=40/125 loss=1.1969 loss1=0.0602 loss2=1.1131 loss3=0.0236 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=76.031 ais_k_min=1 ais_k_max=253 ais_omega_mean=0.9743 ais_confident_mean=96.594 peak_vram=6.37GB
+[2026-09-18 17:05:05] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:05:18] AUC1=0.857244 AP1=0.304427
+[2026-09-18 17:05:18] AUC2=0.845257 AP2=0.239311
+[2026-09-18 17:05:58] mAP@0.1=7.98%
+[2026-09-18 17:05:58] mAP@0.2=5.98%
+[2026-09-18 17:05:58] mAP@0.3=4.13%
+[2026-09-18 17:05:58] mAP@0.4=2.72%
+[2026-09-18 17:05:58] mAP@0.5=2.13%
+[2026-09-18 17:05:58] average_mAP=4.59%
+[2026-09-18 17:06:17] epoch=2/10 batch=50/125 loss=1.1062 loss1=0.0842 loss2=1.0015 loss3=0.0205 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=73.391 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9676 ais_confident_mean=94.781 peak_vram=6.37GB
+[2026-09-18 17:06:19] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:06:31] AUC1=0.861182 AP1=0.310744
+[2026-09-18 17:06:31] AUC2=0.847422 AP2=0.248726
+[2026-09-18 17:07:12] mAP@0.1=7.51%
+[2026-09-18 17:07:12] mAP@0.2=6.48%
+[2026-09-18 17:07:12] mAP@0.3=4.78%
+[2026-09-18 17:07:12] mAP@0.4=2.82%
+[2026-09-18 17:07:12] mAP@0.5=2.06%
+[2026-09-18 17:07:12] average_mAP=4.73%
+[2026-09-18 17:07:30] epoch=2/10 batch=60/125 loss=1.0950 loss1=0.0772 loss2=1.0026 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=63.469 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9622 ais_confident_mean=83.500 peak_vram=6.37GB
+[2026-09-18 17:07:32] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:07:45] AUC1=0.859175 AP1=0.297953
+[2026-09-18 17:07:45] AUC2=0.844808 AP2=0.240579
+[2026-09-18 17:08:26] mAP@0.1=9.33%
+[2026-09-18 17:08:26] mAP@0.2=7.56%
+[2026-09-18 17:08:26] mAP@0.3=5.12%
+[2026-09-18 17:08:26] mAP@0.4=4.05%
+[2026-09-18 17:08:26] mAP@0.5=3.59%
+[2026-09-18 17:08:26] average_mAP=5.93%
+[2026-09-18 17:08:50] epoch=2/10 batch=70/125 loss=1.1362 loss1=0.1047 loss2=1.0137 loss3=0.0179 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=52.984 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9695 ais_confident_mean=80.562 peak_vram=6.37GB
+[2026-09-18 17:08:52] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:09:05] AUC1=0.861084 AP1=0.311102
+[2026-09-18 17:09:05] AUC2=0.851166 AP2=0.248324
+[2026-09-18 17:09:45] mAP@0.1=8.05%
+[2026-09-18 17:09:45] mAP@0.2=7.12%
+[2026-09-18 17:09:45] mAP@0.3=4.32%
+[2026-09-18 17:09:45] mAP@0.4=3.19%
+[2026-09-18 17:09:45] mAP@0.5=2.57%
+[2026-09-18 17:09:45] average_mAP=5.05%
+[2026-09-18 17:10:03] epoch=2/10 batch=80/125 loss=1.1178 loss1=0.0789 loss2=1.0230 loss3=0.0159 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=59.172 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9767 ais_confident_mean=78.141 peak_vram=6.37GB
+[2026-09-18 17:10:05] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:10:18] AUC1=0.860088 AP1=0.319676
+[2026-09-18 17:10:18] AUC2=0.850718 AP2=0.252558
+[2026-09-18 17:10:59] mAP@0.1=9.61%
+[2026-09-18 17:10:59] mAP@0.2=8.06%
+[2026-09-18 17:10:59] mAP@0.3=5.23%
+[2026-09-18 17:10:59] mAP@0.4=3.89%
+[2026-09-18 17:10:59] mAP@0.5=2.86%
+[2026-09-18 17:10:59] average_mAP=5.93%
+[2026-09-18 17:11:17] epoch=2/10 batch=90/125 loss=1.0824 loss1=0.0821 loss2=0.9863 loss3=0.0140 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=67.859 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9881 ais_confident_mean=96.875 peak_vram=6.37GB
+[2026-09-18 17:11:18] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:11:31] AUC1=0.860381 AP1=0.296070
+[2026-09-18 17:11:31] AUC2=0.843914 AP2=0.239895
+[2026-09-18 17:12:11] mAP@0.1=8.26%
+[2026-09-18 17:12:11] mAP@0.2=6.33%
+[2026-09-18 17:12:11] mAP@0.3=3.37%
+[2026-09-18 17:12:11] mAP@0.4=1.99%
+[2026-09-18 17:12:11] mAP@0.5=1.55%
+[2026-09-18 17:12:11] average_mAP=4.30%
+[2026-09-18 17:12:29] epoch=2/10 batch=100/125 loss=0.9511 loss1=0.0609 loss2=0.8712 loss3=0.0191 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=72.562 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9838 ais_confident_mean=91.906 peak_vram=6.37GB
+[2026-09-18 17:12:31] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:12:43] AUC1=0.860753 AP1=0.316318
+[2026-09-18 17:12:43] AUC2=0.845671 AP2=0.244842
+[2026-09-18 17:13:24] mAP@0.1=8.15%
+[2026-09-18 17:13:24] mAP@0.2=6.71%
+[2026-09-18 17:13:24] mAP@0.3=3.37%
+[2026-09-18 17:13:24] mAP@0.4=2.69%
+[2026-09-18 17:13:24] mAP@0.5=2.09%
+[2026-09-18 17:13:24] average_mAP=4.60%
+[2026-09-18 17:13:42] epoch=2/10 batch=110/125 loss=0.9891 loss1=0.0787 loss2=0.8900 loss3=0.0205 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=64.672 ais_k_min=1 ais_k_max=251 ais_omega_mean=0.9845 ais_confident_mean=82.828 peak_vram=6.37GB
+[2026-09-18 17:13:44] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:13:57] AUC1=0.863923 AP1=0.320249
+[2026-09-18 17:13:57] AUC2=0.851538 AP2=0.254666
+[2026-09-18 17:14:37] mAP@0.1=10.09%
+[2026-09-18 17:14:37] mAP@0.2=7.90%
+[2026-09-18 17:14:37] mAP@0.3=3.63%
+[2026-09-18 17:14:37] mAP@0.4=2.85%
+[2026-09-18 17:14:37] mAP@0.5=2.00%
+[2026-09-18 17:14:37] average_mAP=5.30%
+[2026-09-18 17:14:56] epoch=2/10 batch=120/125 loss=0.9197 loss1=0.0415 loss2=0.8645 loss3=0.0136 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.984 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9875 ais_confident_mean=96.766 peak_vram=6.37GB
+[2026-09-18 17:14:58] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:15:11] AUC1=0.867541 AP1=0.307957
+[2026-09-18 17:15:11] AUC2=0.854816 AP2=0.263295
+[2026-09-18 17:15:51] mAP@0.1=10.76%
+[2026-09-18 17:15:51] mAP@0.2=9.16%
+[2026-09-18 17:15:51] mAP@0.3=4.95%
+[2026-09-18 17:15:51] mAP@0.4=4.24%
+[2026-09-18 17:15:51] mAP@0.5=3.36%
+[2026-09-18 17:15:51] average_mAP=6.50%
+[2026-09-18 17:16:01] epoch=2/10 batch=125/125 loss=0.9877 loss1=0.0506 loss2=0.9184 loss3=0.0186 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=70.672 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9805 ais_confident_mean=80.000 peak_vram=6.37GB
+[2026-09-18 17:16:01] epoch_summary=2/10 batches=125 avg_loss1=0.0746 avg_loss2=1.0433 avg_loss3=0.0197 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=67.162 ais_omega_mean=0.9722 ais_confident_mean=91.973 peak_vram=6.37GB
+[2026-09-18 17:16:03] epoch=3 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 17:16:20] epoch=3/10 batch=10/125 loss=0.9575 loss1=0.0414 loss2=0.8984 loss3=0.0177 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.672 ais_k_min=9 ais_k_max=239 ais_omega_mean=0.9720 ais_confident_mean=118.844 peak_vram=6.37GB
+[2026-09-18 17:16:22] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:16:35] AUC1=0.864207 AP1=0.297864
+[2026-09-18 17:16:35] AUC2=0.850755 AP2=0.258511
+[2026-09-18 17:17:16] mAP@0.1=8.88%
+[2026-09-18 17:17:16] mAP@0.2=6.34%
+[2026-09-18 17:17:16] mAP@0.3=3.23%
+[2026-09-18 17:17:16] mAP@0.4=2.77%
+[2026-09-18 17:17:16] mAP@0.5=1.63%
+[2026-09-18 17:17:16] average_mAP=4.57%
+[2026-09-18 17:17:32] epoch=3/10 batch=20/125 loss=0.9146 loss1=0.0220 loss2=0.8737 loss3=0.0189 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=81.250 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9777 ais_confident_mean=121.188 peak_vram=6.37GB
+[2026-09-18 17:17:34] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:17:46] AUC1=0.862550 AP1=0.293567
+[2026-09-18 17:17:46] AUC2=0.850098 AP2=0.249455
+[2026-09-18 17:18:27] mAP@0.1=9.67%
+[2026-09-18 17:18:27] mAP@0.2=6.61%
+[2026-09-18 17:18:27] mAP@0.3=5.23%
+[2026-09-18 17:18:27] mAP@0.4=3.84%
+[2026-09-18 17:18:27] mAP@0.5=3.44%
+[2026-09-18 17:18:27] average_mAP=5.76%
+[2026-09-18 17:18:43] epoch=3/10 batch=30/125 loss=0.9956 loss1=0.0583 loss2=0.9210 loss3=0.0164 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=62.688 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9862 ais_confident_mean=88.844 peak_vram=6.37GB
+[2026-09-18 17:18:45] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:18:58] AUC1=0.866860 AP1=0.300836
+[2026-09-18 17:18:58] AUC2=0.851956 AP2=0.254163
+[2026-09-18 17:19:38] mAP@0.1=11.66%
+[2026-09-18 17:19:38] mAP@0.2=8.27%
+[2026-09-18 17:19:38] mAP@0.3=5.40%
+[2026-09-18 17:19:38] mAP@0.4=3.14%
+[2026-09-18 17:19:38] mAP@0.5=1.64%
+[2026-09-18 17:19:38] average_mAP=6.02%
+[2026-09-18 17:19:55] epoch=3/10 batch=40/125 loss=0.8623 loss1=0.0364 loss2=0.8108 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=70.234 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9814 ais_confident_mean=92.656 peak_vram=6.37GB
+[2026-09-18 17:19:57] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:20:09] AUC1=0.868017 AP1=0.298379
+[2026-09-18 17:20:09] AUC2=0.855145 AP2=0.264722
+[2026-09-18 17:20:50] mAP@0.1=10.82%
+[2026-09-18 17:20:50] mAP@0.2=7.74%
+[2026-09-18 17:20:50] mAP@0.3=4.84%
+[2026-09-18 17:20:50] mAP@0.4=3.73%
+[2026-09-18 17:20:50] mAP@0.5=2.97%
+[2026-09-18 17:20:50] average_mAP=6.02%
+[2026-09-18 17:21:08] epoch=3/10 batch=50/125 loss=0.8608 loss1=0.0279 loss2=0.8199 loss3=0.0130 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=72.594 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9845 ais_confident_mean=92.781 peak_vram=6.37GB
+[2026-09-18 17:21:10] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:21:23] AUC1=0.870354 AP1=0.301046
+[2026-09-18 17:21:23] AUC2=0.855759 AP2=0.268084
+[2026-09-18 17:22:04] mAP@0.1=11.79%
+[2026-09-18 17:22:04] mAP@0.2=9.94%
+[2026-09-18 17:22:04] mAP@0.3=6.09%
+[2026-09-18 17:22:04] mAP@0.4=5.04%
+[2026-09-18 17:22:04] mAP@0.5=3.59%
+[2026-09-18 17:22:04] average_mAP=7.29%
+[2026-09-18 17:22:22] epoch=3/10 batch=60/125 loss=0.7641 loss1=0.0444 loss2=0.7015 loss3=0.0183 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.625 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9910 ais_confident_mean=107.062 peak_vram=6.37GB
+[2026-09-18 17:22:24] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:22:37] AUC1=0.866181 AP1=0.308507
+[2026-09-18 17:22:37] AUC2=0.855772 AP2=0.266942
+[2026-09-18 17:23:18] mAP@0.1=11.85%
+[2026-09-18 17:23:18] mAP@0.2=9.50%
+[2026-09-18 17:23:18] mAP@0.3=6.67%
+[2026-09-18 17:23:18] mAP@0.4=4.70%
+[2026-09-18 17:23:18] mAP@0.5=3.06%
+[2026-09-18 17:23:18] average_mAP=7.16%
+[2026-09-18 17:23:34] epoch=3/10 batch=70/125 loss=0.7534 loss1=0.0231 loss2=0.7183 loss3=0.0120 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=63.328 ais_k_min=1 ais_k_max=251 ais_omega_mean=0.9811 ais_confident_mean=104.828 peak_vram=6.37GB
+[2026-09-18 17:23:36] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:23:49] AUC1=0.864633 AP1=0.302220
+[2026-09-18 17:23:49] AUC2=0.853976 AP2=0.272396
+[2026-09-18 17:24:29] mAP@0.1=12.45%
+[2026-09-18 17:24:29] mAP@0.2=9.57%
+[2026-09-18 17:24:29] mAP@0.3=7.59%
+[2026-09-18 17:24:29] mAP@0.4=5.59%
+[2026-09-18 17:24:29] mAP@0.5=4.34%
+[2026-09-18 17:24:29] average_mAP=7.91%
+[2026-09-18 17:24:46] epoch=3/10 batch=80/125 loss=0.8325 loss1=0.0297 loss2=0.7889 loss3=0.0139 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=66.906 ais_k_min=1 ais_k_max=244 ais_omega_mean=0.9902 ais_confident_mean=85.609 peak_vram=6.37GB
+[2026-09-18 17:24:48] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:25:01] AUC1=0.863464 AP1=0.312411
+[2026-09-18 17:25:01] AUC2=0.849443 AP2=0.262315
+[2026-09-18 17:25:41] mAP@0.1=11.81%
+[2026-09-18 17:25:41] mAP@0.2=7.74%
+[2026-09-18 17:25:41] mAP@0.3=4.91%
+[2026-09-18 17:25:41] mAP@0.4=2.85%
+[2026-09-18 17:25:41] mAP@0.5=1.68%
+[2026-09-18 17:25:41] average_mAP=5.80%
+[2026-09-18 17:25:57] epoch=3/10 batch=90/125 loss=1.1788 loss1=0.1476 loss2=1.0178 loss3=0.0134 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=57.766 ais_k_min=1 ais_k_max=254 ais_omega_mean=0.9734 ais_confident_mean=66.141 peak_vram=6.37GB
+[2026-09-18 17:25:59] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:26:12] AUC1=0.855116 AP1=0.292393
+[2026-09-18 17:26:12] AUC2=0.851778 AP2=0.255081
+[2026-09-18 17:26:52] mAP@0.1=11.46%
+[2026-09-18 17:26:52] mAP@0.2=7.54%
+[2026-09-18 17:26:52] mAP@0.3=5.02%
+[2026-09-18 17:26:52] mAP@0.4=4.26%
+[2026-09-18 17:26:52] mAP@0.5=3.60%
+[2026-09-18 17:26:52] average_mAP=6.38%
+[2026-09-18 17:27:09] epoch=3/10 batch=100/125 loss=0.8174 loss1=0.0671 loss2=0.7396 loss3=0.0108 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=55.047 ais_k_min=1 ais_k_max=251 ais_omega_mean=0.9840 ais_confident_mean=64.516 peak_vram=6.37GB
+[2026-09-18 17:27:10] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:27:23] AUC1=0.863269 AP1=0.274684
+[2026-09-18 17:27:23] AUC2=0.850137 AP2=0.237527
+[2026-09-18 17:28:05] mAP@0.1=14.11%
+[2026-09-18 17:28:05] mAP@0.2=10.98%
+[2026-09-18 17:28:05] mAP@0.3=6.96%
+[2026-09-18 17:28:05] mAP@0.4=4.35%
+[2026-09-18 17:28:05] mAP@0.5=3.24%
+[2026-09-18 17:28:05] average_mAP=7.93%
+[2026-09-18 17:28:21] epoch=3/10 batch=110/125 loss=0.7291 loss1=0.0215 loss2=0.6946 loss3=0.0130 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=57.859 ais_k_min=1 ais_k_max=240 ais_omega_mean=0.9888 ais_confident_mean=83.391 peak_vram=6.37GB
+[2026-09-18 17:28:22] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:28:35] AUC1=0.860004 AP1=0.268457
+[2026-09-18 17:28:35] AUC2=0.849618 AP2=0.240913
+[2026-09-18 17:29:16] mAP@0.1=13.26%
+[2026-09-18 17:29:16] mAP@0.2=10.13%
+[2026-09-18 17:29:16] mAP@0.3=6.44%
+[2026-09-18 17:29:16] mAP@0.4=4.22%
+[2026-09-18 17:29:16] mAP@0.5=3.77%
+[2026-09-18 17:29:16] average_mAP=7.56%
+[2026-09-18 17:29:32] epoch=3/10 batch=120/125 loss=0.8317 loss1=0.0727 loss2=0.7440 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=79.281 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9767 ais_confident_mean=102.844 peak_vram=6.37GB
+[2026-09-18 17:29:34] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:29:46] AUC1=0.863720 AP1=0.291543
+[2026-09-18 17:29:46] AUC2=0.852789 AP2=0.254096
+[2026-09-18 17:30:27] mAP@0.1=12.60%
+[2026-09-18 17:30:27] mAP@0.2=9.81%
+[2026-09-18 17:30:27] mAP@0.3=7.25%
+[2026-09-18 17:30:27] mAP@0.4=5.06%
+[2026-09-18 17:30:27] mAP@0.5=4.31%
+[2026-09-18 17:30:27] average_mAP=7.80%
+[2026-09-18 17:30:34] epoch=3/10 batch=125/125 loss=0.7622 loss1=0.0634 loss2=0.6844 loss3=0.0144 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=63.859 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9830 ais_confident_mean=88.062 peak_vram=6.37GB
+[2026-09-18 17:30:34] epoch_summary=3/10 batches=125 avg_loss1=0.0515 avg_loss2=0.7756 avg_loss3=0.0148 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=72.628 ais_omega_mean=0.9766 ais_confident_mean=100.144 peak_vram=6.37GB
+[2026-09-18 17:30:36] epoch=4 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 17:30:54] epoch=4/10 batch=10/125 loss=0.8516 loss1=0.0233 loss2=0.8146 loss3=0.0137 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=76.969 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9859 ais_confident_mean=114.703 peak_vram=6.37GB
+[2026-09-18 17:30:55] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:31:08] AUC1=0.867382 AP1=0.309182
+[2026-09-18 17:31:08] AUC2=0.853083 AP2=0.270168
+[2026-09-18 17:31:49] mAP@0.1=11.14%
+[2026-09-18 17:31:49] mAP@0.2=8.53%
+[2026-09-18 17:31:49] mAP@0.3=6.01%
+[2026-09-18 17:31:49] mAP@0.4=4.23%
+[2026-09-18 17:31:49] mAP@0.5=2.40%
+[2026-09-18 17:31:49] average_mAP=6.46%
+[2026-09-18 17:32:05] epoch=4/10 batch=20/125 loss=0.6945 loss1=0.0296 loss2=0.6509 loss3=0.0140 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.250 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9770 ais_confident_mean=109.766 peak_vram=6.37GB
+[2026-09-18 17:32:07] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:32:19] AUC1=0.866655 AP1=0.307108
+[2026-09-18 17:32:19] AUC2=0.857535 AP2=0.272126
+[2026-09-18 17:33:00] mAP@0.1=11.04%
+[2026-09-18 17:33:00] mAP@0.2=8.62%
+[2026-09-18 17:33:00] mAP@0.3=5.37%
+[2026-09-18 17:33:00] mAP@0.4=4.56%
+[2026-09-18 17:33:00] mAP@0.5=3.64%
+[2026-09-18 17:33:00] average_mAP=6.65%
+[2026-09-18 17:33:15] epoch=4/10 batch=30/125 loss=0.7815 loss1=0.0350 loss2=0.7333 loss3=0.0132 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=94.875 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9687 ais_confident_mean=127.359 peak_vram=6.37GB
+[2026-09-18 17:33:17] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:33:30] AUC1=0.867938 AP1=0.297591
+[2026-09-18 17:33:30] AUC2=0.853390 AP2=0.271630
+[2026-09-18 17:34:10] mAP@0.1=11.38%
+[2026-09-18 17:34:10] mAP@0.2=8.47%
+[2026-09-18 17:34:10] mAP@0.3=6.20%
+[2026-09-18 17:34:10] mAP@0.4=4.91%
+[2026-09-18 17:34:10] mAP@0.5=3.88%
+[2026-09-18 17:34:10] average_mAP=6.97%
+[2026-09-18 17:34:26] epoch=4/10 batch=40/125 loss=0.6609 loss1=0.0208 loss2=0.6260 loss3=0.0141 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=81.250 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9868 ais_confident_mean=107.484 peak_vram=6.37GB
+[2026-09-18 17:34:28] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:34:41] AUC1=0.868356 AP1=0.309849
+[2026-09-18 17:34:41] AUC2=0.853938 AP2=0.281659
+[2026-09-18 17:35:21] mAP@0.1=11.49%
+[2026-09-18 17:35:21] mAP@0.2=8.65%
+[2026-09-18 17:35:21] mAP@0.3=5.76%
+[2026-09-18 17:35:21] mAP@0.4=4.59%
+[2026-09-18 17:35:21] mAP@0.5=2.83%
+[2026-09-18 17:35:21] average_mAP=6.66%
+[2026-09-18 17:35:37] epoch=4/10 batch=50/125 loss=0.7396 loss1=0.0165 loss2=0.7102 loss3=0.0130 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=67.031 ais_k_min=1 ais_k_max=241 ais_omega_mean=0.9899 ais_confident_mean=85.547 peak_vram=6.37GB
+[2026-09-18 17:35:39] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:35:51] AUC1=0.868551 AP1=0.309321
+[2026-09-18 17:35:51] AUC2=0.853971 AP2=0.270916
+[2026-09-18 17:36:32] mAP@0.1=12.57%
+[2026-09-18 17:36:32] mAP@0.2=9.98%
+[2026-09-18 17:36:32] mAP@0.3=7.14%
+[2026-09-18 17:36:32] mAP@0.4=5.48%
+[2026-09-18 17:36:32] mAP@0.5=3.65%
+[2026-09-18 17:36:32] average_mAP=7.76%
+[2026-09-18 17:36:48] epoch=4/10 batch=60/125 loss=0.8098 loss1=0.0479 loss2=0.7481 loss3=0.0137 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=99.891 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9551 ais_confident_mean=139.875 peak_vram=6.37GB
+[2026-09-18 17:36:50] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:37:03] AUC1=0.865547 AP1=0.312328
+[2026-09-18 17:37:03] AUC2=0.850045 AP2=0.266612
+[2026-09-18 17:37:44] mAP@0.1=10.52%
+[2026-09-18 17:37:44] mAP@0.2=8.22%
+[2026-09-18 17:37:44] mAP@0.3=5.86%
+[2026-09-18 17:37:44] mAP@0.4=4.24%
+[2026-09-18 17:37:44] mAP@0.5=2.99%
+[2026-09-18 17:37:44] average_mAP=6.37%
+[2026-09-18 17:38:00] epoch=4/10 batch=70/125 loss=0.6334 loss1=0.0135 loss2=0.6036 loss3=0.0163 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=71.500 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9898 ais_confident_mean=101.000 peak_vram=6.37GB
+[2026-09-18 17:38:02] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:38:14] AUC1=0.862031 AP1=0.287328
+[2026-09-18 17:38:14] AUC2=0.846215 AP2=0.248955
+[2026-09-18 17:38:55] mAP@0.1=11.32%
+[2026-09-18 17:38:55] mAP@0.2=8.08%
+[2026-09-18 17:38:55] mAP@0.3=5.33%
+[2026-09-18 17:38:55] mAP@0.4=3.88%
+[2026-09-18 17:38:55] mAP@0.5=3.00%
+[2026-09-18 17:38:55] average_mAP=6.32%
+[2026-09-18 17:39:11] epoch=4/10 batch=80/125 loss=0.5778 loss1=0.0207 loss2=0.5434 loss3=0.0138 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=86.109 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9843 ais_confident_mean=118.516 peak_vram=6.37GB
+[2026-09-18 17:39:13] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:39:25] AUC1=0.866534 AP1=0.290130
+[2026-09-18 17:39:25] AUC2=0.853983 AP2=0.262347
+[2026-09-18 17:40:06] mAP@0.1=12.01%
+[2026-09-18 17:40:06] mAP@0.2=8.73%
+[2026-09-18 17:40:06] mAP@0.3=5.96%
+[2026-09-18 17:40:06] mAP@0.4=4.16%
+[2026-09-18 17:40:06] mAP@0.5=3.79%
+[2026-09-18 17:40:06] average_mAP=6.93%
+[2026-09-18 17:40:22] epoch=4/10 batch=90/125 loss=0.6153 loss1=0.0082 loss2=0.5927 loss3=0.0144 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=92.562 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9918 ais_confident_mean=125.906 peak_vram=6.37GB
+[2026-09-18 17:40:23] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:40:36] AUC1=0.867013 AP1=0.288285
+[2026-09-18 17:40:36] AUC2=0.852798 AP2=0.260719
+[2026-09-18 17:41:17] mAP@0.1=13.30%
+[2026-09-18 17:41:17] mAP@0.2=8.39%
+[2026-09-18 17:41:17] mAP@0.3=4.78%
+[2026-09-18 17:41:17] mAP@0.4=3.53%
+[2026-09-18 17:41:17] mAP@0.5=2.55%
+[2026-09-18 17:41:17] average_mAP=6.51%
+[2026-09-18 17:41:33] epoch=4/10 batch=100/125 loss=0.6011 loss1=0.0481 loss2=0.5390 loss3=0.0140 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=80.359 ais_k_min=1 ais_k_max=251 ais_omega_mean=0.9836 ais_confident_mean=108.734 peak_vram=6.37GB
+[2026-09-18 17:41:34] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:41:47] AUC1=0.864146 AP1=0.297700
+[2026-09-18 17:41:47] AUC2=0.846264 AP2=0.259984
+[2026-09-18 17:42:27] mAP@0.1=11.49%
+[2026-09-18 17:42:27] mAP@0.2=7.15%
+[2026-09-18 17:42:27] mAP@0.3=4.06%
+[2026-09-18 17:42:27] mAP@0.4=2.59%
+[2026-09-18 17:42:27] mAP@0.5=1.99%
+[2026-09-18 17:42:27] average_mAP=5.46%
+[2026-09-18 17:42:43] epoch=4/10 batch=110/125 loss=0.6083 loss1=0.0193 loss2=0.5750 loss3=0.0140 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.031 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9804 ais_confident_mean=95.453 peak_vram=6.37GB
+[2026-09-18 17:42:45] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:42:58] AUC1=0.865124 AP1=0.296059
+[2026-09-18 17:42:58] AUC2=0.847829 AP2=0.263299
+[2026-09-18 17:43:39] mAP@0.1=11.03%
+[2026-09-18 17:43:39] mAP@0.2=7.64%
+[2026-09-18 17:43:39] mAP@0.3=4.54%
+[2026-09-18 17:43:39] mAP@0.4=3.06%
+[2026-09-18 17:43:39] mAP@0.5=2.82%
+[2026-09-18 17:43:39] average_mAP=5.82%
+[2026-09-18 17:43:55] epoch=4/10 batch=120/125 loss=0.6093 loss1=0.0365 loss2=0.5631 loss3=0.0097 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.391 ais_k_min=1 ais_k_max=237 ais_omega_mean=0.9916 ais_confident_mean=98.750 peak_vram=6.37GB
+[2026-09-18 17:43:57] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:44:09] AUC1=0.867821 AP1=0.296964
+[2026-09-18 17:44:09] AUC2=0.853538 AP2=0.268009
+[2026-09-18 17:44:50] mAP@0.1=11.76%
+[2026-09-18 17:44:50] mAP@0.2=8.73%
+[2026-09-18 17:44:50] mAP@0.3=6.66%
+[2026-09-18 17:44:50] mAP@0.4=4.38%
+[2026-09-18 17:44:50] mAP@0.5=3.19%
+[2026-09-18 17:44:50] average_mAP=6.94%
+[2026-09-18 17:44:57] epoch=4/10 batch=125/125 loss=0.6510 loss1=0.0187 loss2=0.6182 loss3=0.0141 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-05 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.828 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9845 ais_confident_mean=112.828 peak_vram=6.37GB
+[2026-09-18 17:44:57] epoch_summary=4/10 batches=125 avg_loss1=0.0276 avg_loss2=0.6505 avg_loss3=0.0138 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=76.966 ais_omega_mean=0.9841 ais_confident_mean=105.940 peak_vram=6.37GB
+[2026-09-18 17:44:59] epoch=5 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 17:45:16] epoch=5/10 batch=10/125 loss=0.7560 loss1=0.0334 loss2=0.7075 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=78.828 ais_k_min=1 ais_k_max=254 ais_omega_mean=0.9855 ais_confident_mean=99.109 peak_vram=6.37GB
+[2026-09-18 17:45:18] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:45:31] AUC1=0.870460 AP1=0.300964
+[2026-09-18 17:45:31] AUC2=0.857407 AP2=0.271403
+[2026-09-18 17:46:11] mAP@0.1=10.97%
+[2026-09-18 17:46:11] mAP@0.2=7.84%
+[2026-09-18 17:46:11] mAP@0.3=5.89%
+[2026-09-18 17:46:11] mAP@0.4=4.42%
+[2026-09-18 17:46:11] mAP@0.5=3.80%
+[2026-09-18 17:46:11] average_mAP=6.58%
+[2026-09-18 17:46:28] epoch=5/10 batch=20/125 loss=0.8288 loss1=0.0185 loss2=0.7940 loss3=0.0164 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=62.547 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9878 ais_confident_mean=90.906 peak_vram=6.37GB
+[2026-09-18 17:46:30] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:46:42] AUC1=0.870623 AP1=0.301699
+[2026-09-18 17:46:42] AUC2=0.853813 AP2=0.269093
+[2026-09-18 17:47:23] mAP@0.1=10.51%
+[2026-09-18 17:47:23] mAP@0.2=7.69%
+[2026-09-18 17:47:23] mAP@0.3=5.59%
+[2026-09-18 17:47:23] mAP@0.4=4.12%
+[2026-09-18 17:47:23] mAP@0.5=3.30%
+[2026-09-18 17:47:23] average_mAP=6.24%
+[2026-09-18 17:47:40] epoch=5/10 batch=30/125 loss=0.8433 loss1=0.0414 loss2=0.7854 loss3=0.0166 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=81.078 ais_k_min=1 ais_k_max=251 ais_omega_mean=0.9846 ais_confident_mean=103.188 peak_vram=6.37GB
+[2026-09-18 17:47:42] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:47:54] AUC1=0.870467 AP1=0.305749
+[2026-09-18 17:47:54] AUC2=0.858163 AP2=0.273043
+[2026-09-18 17:48:35] mAP@0.1=11.17%
+[2026-09-18 17:48:35] mAP@0.2=7.69%
+[2026-09-18 17:48:35] mAP@0.3=5.91%
+[2026-09-18 17:48:35] mAP@0.4=3.62%
+[2026-09-18 17:48:35] mAP@0.5=2.34%
+[2026-09-18 17:48:35] average_mAP=6.14%
+[2026-09-18 17:48:50] epoch=5/10 batch=40/125 loss=0.7561 loss1=0.0129 loss2=0.7268 loss3=0.0164 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=80.156 ais_k_min=1 ais_k_max=245 ais_omega_mean=0.9893 ais_confident_mean=103.250 peak_vram=6.37GB
+[2026-09-18 17:48:52] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:49:05] AUC1=0.870366 AP1=0.307714
+[2026-09-18 17:49:05] AUC2=0.858886 AP2=0.272902
+[2026-09-18 17:49:45] mAP@0.1=10.97%
+[2026-09-18 17:49:45] mAP@0.2=7.79%
+[2026-09-18 17:49:45] mAP@0.3=5.46%
+[2026-09-18 17:49:45] mAP@0.4=3.79%
+[2026-09-18 17:49:45] mAP@0.5=2.35%
+[2026-09-18 17:49:45] average_mAP=6.07%
+[2026-09-18 17:50:00] epoch=5/10 batch=50/125 loss=0.7867 loss1=0.0311 loss2=0.7394 loss3=0.0162 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=87.438 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9837 ais_confident_mean=127.047 peak_vram=6.37GB
+[2026-09-18 17:50:02] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:50:15] AUC1=0.870404 AP1=0.306847
+[2026-09-18 17:50:15] AUC2=0.858217 AP2=0.272485
+[2026-09-18 17:50:55] mAP@0.1=11.19%
+[2026-09-18 17:50:55] mAP@0.2=7.71%
+[2026-09-18 17:50:55] mAP@0.3=5.95%
+[2026-09-18 17:50:55] mAP@0.4=3.56%
+[2026-09-18 17:50:55] mAP@0.5=2.44%
+[2026-09-18 17:50:55] average_mAP=6.17%
+[2026-09-18 17:51:11] epoch=5/10 batch=60/125 loss=0.8494 loss1=0.0304 loss2=0.8041 loss3=0.0149 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.094 ais_k_min=1 ais_k_max=250 ais_omega_mean=0.9861 ais_confident_mean=109.234 peak_vram=6.37GB
+[2026-09-18 17:51:13] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:51:26] AUC1=0.870529 AP1=0.306393
+[2026-09-18 17:51:26] AUC2=0.856272 AP2=0.270491
+[2026-09-18 17:52:06] mAP@0.1=11.41%
+[2026-09-18 17:52:06] mAP@0.2=8.88%
+[2026-09-18 17:52:06] mAP@0.3=5.87%
+[2026-09-18 17:52:06] mAP@0.4=4.49%
+[2026-09-18 17:52:06] mAP@0.5=3.76%
+[2026-09-18 17:52:06] average_mAP=6.88%
+[2026-09-18 17:52:23] epoch=5/10 batch=70/125 loss=0.8062 loss1=0.0205 loss2=0.7698 loss3=0.0159 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=68.688 ais_k_min=1 ais_k_max=224 ais_omega_mean=0.9879 ais_confident_mean=101.344 peak_vram=6.37GB
+[2026-09-18 17:52:25] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:52:38] AUC1=0.870451 AP1=0.305666
+[2026-09-18 17:52:38] AUC2=0.858382 AP2=0.271796
+[2026-09-18 17:53:18] mAP@0.1=11.22%
+[2026-09-18 17:53:18] mAP@0.2=8.20%
+[2026-09-18 17:53:18] mAP@0.3=5.48%
+[2026-09-18 17:53:18] mAP@0.4=3.65%
+[2026-09-18 17:53:18] mAP@0.5=2.49%
+[2026-09-18 17:53:18] average_mAP=6.21%
+[2026-09-18 17:53:34] epoch=5/10 batch=80/125 loss=0.8420 loss1=0.0482 loss2=0.7782 loss3=0.0156 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=81.141 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9816 ais_confident_mean=118.625 peak_vram=6.37GB
+[2026-09-18 17:53:36] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:53:49] AUC1=0.870334 AP1=0.305099
+[2026-09-18 17:53:49] AUC2=0.859172 AP2=0.273209
+[2026-09-18 17:54:29] mAP@0.1=11.38%
+[2026-09-18 17:54:29] mAP@0.2=8.24%
+[2026-09-18 17:54:29] mAP@0.3=6.01%
+[2026-09-18 17:54:29] mAP@0.4=3.86%
+[2026-09-18 17:54:29] mAP@0.5=2.75%
+[2026-09-18 17:54:29] average_mAP=6.45%
+[2026-09-18 17:54:46] epoch=5/10 batch=90/125 loss=0.7630 loss1=0.0238 loss2=0.7246 loss3=0.0146 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=73.750 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9868 ais_confident_mean=92.203 peak_vram=6.37GB
+[2026-09-18 17:54:48] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:55:00] AUC1=0.870542 AP1=0.306043
+[2026-09-18 17:55:00] AUC2=0.858278 AP2=0.271952
+[2026-09-18 17:55:41] mAP@0.1=11.61%
+[2026-09-18 17:55:41] mAP@0.2=9.09%
+[2026-09-18 17:55:41] mAP@0.3=6.09%
+[2026-09-18 17:55:41] mAP@0.4=4.32%
+[2026-09-18 17:55:41] mAP@0.5=3.45%
+[2026-09-18 17:55:41] average_mAP=6.91%
+[2026-09-18 17:55:57] epoch=5/10 batch=100/125 loss=0.7868 loss1=0.0194 loss2=0.7519 loss3=0.0156 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=83.094 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9890 ais_confident_mean=102.219 peak_vram=6.37GB
+[2026-09-18 17:55:59] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:56:12] AUC1=0.869861 AP1=0.305310
+[2026-09-18 17:56:12] AUC2=0.857622 AP2=0.270667
+[2026-09-18 17:56:52] mAP@0.1=11.11%
+[2026-09-18 17:56:52] mAP@0.2=7.94%
+[2026-09-18 17:56:52] mAP@0.3=6.10%
+[2026-09-18 17:56:52] mAP@0.4=3.70%
+[2026-09-18 17:56:52] mAP@0.5=2.50%
+[2026-09-18 17:56:52] average_mAP=6.27%
+[2026-09-18 17:57:09] epoch=5/10 batch=110/125 loss=0.7504 loss1=0.0336 loss2=0.7017 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=67.969 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9885 ais_confident_mean=103.484 peak_vram=6.37GB
+[2026-09-18 17:57:10] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:57:23] AUC1=0.869709 AP1=0.305566
+[2026-09-18 17:57:23] AUC2=0.857392 AP2=0.272415
+[2026-09-18 17:58:04] mAP@0.1=11.37%
+[2026-09-18 17:58:04] mAP@0.2=8.36%
+[2026-09-18 17:58:04] mAP@0.3=6.18%
+[2026-09-18 17:58:04] mAP@0.4=4.68%
+[2026-09-18 17:58:04] mAP@0.5=3.61%
+[2026-09-18 17:58:04] average_mAP=6.84%
+[2026-09-18 17:58:20] epoch=5/10 batch=120/125 loss=0.8765 loss1=0.0234 loss2=0.8384 loss3=0.0148 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=61.391 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9896 ais_confident_mean=77.906 peak_vram=6.37GB
+[2026-09-18 17:58:22] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:58:34] AUC1=0.871206 AP1=0.307997
+[2026-09-18 17:58:34] AUC2=0.856578 AP2=0.272043
+[2026-09-18 17:59:15] mAP@0.1=11.74%
+[2026-09-18 17:59:15] mAP@0.2=8.87%
+[2026-09-18 17:59:15] mAP@0.3=5.67%
+[2026-09-18 17:59:15] mAP@0.4=4.49%
+[2026-09-18 17:59:15] mAP@0.5=3.48%
+[2026-09-18 17:59:15] average_mAP=6.85%
+[2026-09-18 17:59:24] epoch=5/10 batch=125/125 loss=0.8714 loss1=0.0225 loss2=0.8333 loss3=0.0156 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=61.688 ais_k_min=1 ais_k_max=232 ais_omega_mean=0.9911 ais_confident_mean=78.297 peak_vram=6.37GB
+[2026-09-18 17:59:24] epoch_summary=5/10 batches=125 avg_loss1=0.0280 avg_loss2=0.7159 avg_loss3=0.0155 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=74.941 ais_omega_mean=0.9854 ais_confident_mean=102.057 peak_vram=6.37GB
+[2026-09-18 17:59:26] epoch=6 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 17:59:44] epoch=6/10 batch=10/125 loss=0.7957 loss1=0.0295 loss2=0.7503 loss3=0.0159 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=79.156 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9900 ais_confident_mean=110.094 peak_vram=6.37GB
+[2026-09-18 17:59:46] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 17:59:59] AUC1=0.871040 AP1=0.309415
+[2026-09-18 17:59:59] AUC2=0.855972 AP2=0.269924
+[2026-09-18 18:00:39] mAP@0.1=11.01%
+[2026-09-18 18:00:39] mAP@0.2=7.92%
+[2026-09-18 18:00:39] mAP@0.3=6.06%
+[2026-09-18 18:00:39] mAP@0.4=3.88%
+[2026-09-18 18:00:39] mAP@0.5=2.38%
+[2026-09-18 18:00:39] average_mAP=6.25%
+[2026-09-18 18:00:55] epoch=6/10 batch=20/125 loss=0.8191 loss1=0.0322 loss2=0.7714 loss3=0.0155 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=68.469 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9880 ais_confident_mean=93.797 peak_vram=6.37GB
+[2026-09-18 18:00:57] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:01:09] AUC1=0.870768 AP1=0.308756
+[2026-09-18 18:01:09] AUC2=0.856186 AP2=0.269528
+[2026-09-18 18:01:50] mAP@0.1=11.31%
+[2026-09-18 18:01:50] mAP@0.2=7.92%
+[2026-09-18 18:01:50] mAP@0.3=6.15%
+[2026-09-18 18:01:50] mAP@0.4=3.90%
+[2026-09-18 18:01:50] mAP@0.5=2.48%
+[2026-09-18 18:01:50] average_mAP=6.35%
+[2026-09-18 18:02:06] epoch=6/10 batch=30/125 loss=0.8541 loss1=0.0332 loss2=0.8058 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=68.562 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9905 ais_confident_mean=86.234 peak_vram=6.37GB
+[2026-09-18 18:02:07] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:02:20] AUC1=0.870649 AP1=0.309440
+[2026-09-18 18:02:20] AUC2=0.857391 AP2=0.270981
+[2026-09-18 18:03:00] mAP@0.1=11.22%
+[2026-09-18 18:03:00] mAP@0.2=8.11%
+[2026-09-18 18:03:00] mAP@0.3=5.88%
+[2026-09-18 18:03:00] mAP@0.4=3.94%
+[2026-09-18 18:03:00] mAP@0.5=2.52%
+[2026-09-18 18:03:00] average_mAP=6.33%
+[2026-09-18 18:03:16] epoch=6/10 batch=40/125 loss=0.7591 loss1=0.0208 loss2=0.7235 loss3=0.0148 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=76.594 ais_k_min=1 ais_k_max=250 ais_omega_mean=0.9818 ais_confident_mean=107.234 peak_vram=6.37GB
+[2026-09-18 18:03:18] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:03:30] AUC1=0.870658 AP1=0.309168
+[2026-09-18 18:03:30] AUC2=0.857741 AP2=0.271631
+[2026-09-18 18:04:11] mAP@0.1=11.57%
+[2026-09-18 18:04:11] mAP@0.2=9.02%
+[2026-09-18 18:04:11] mAP@0.3=6.19%
+[2026-09-18 18:04:11] mAP@0.4=4.66%
+[2026-09-18 18:04:11] mAP@0.5=3.70%
+[2026-09-18 18:04:11] average_mAP=7.03%
+[2026-09-18 18:04:28] epoch=6/10 batch=50/125 loss=0.5631 loss1=0.0197 loss2=0.5283 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=65.344 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9840 ais_confident_mean=96.641 peak_vram=6.37GB
+[2026-09-18 18:04:29] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:04:42] AUC1=0.870448 AP1=0.308759
+[2026-09-18 18:04:42] AUC2=0.858272 AP2=0.272694
+[2026-09-18 18:05:23] mAP@0.1=12.01%
+[2026-09-18 18:05:23] mAP@0.2=8.75%
+[2026-09-18 18:05:23] mAP@0.3=6.57%
+[2026-09-18 18:05:23] mAP@0.4=4.75%
+[2026-09-18 18:05:23] mAP@0.5=3.77%
+[2026-09-18 18:05:23] average_mAP=7.17%
+[2026-09-18 18:05:39] epoch=6/10 batch=60/125 loss=0.6422 loss1=0.0202 loss2=0.6073 loss3=0.0148 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=71.469 ais_k_min=1 ais_k_max=235 ais_omega_mean=0.9900 ais_confident_mean=99.969 peak_vram=6.37GB
+[2026-09-18 18:05:41] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:05:54] AUC1=0.870556 AP1=0.307753
+[2026-09-18 18:05:54] AUC2=0.858465 AP2=0.272427
+[2026-09-18 18:06:35] mAP@0.1=11.89%
+[2026-09-18 18:06:35] mAP@0.2=8.98%
+[2026-09-18 18:06:35] mAP@0.3=6.57%
+[2026-09-18 18:06:35] mAP@0.4=4.97%
+[2026-09-18 18:06:35] mAP@0.5=3.73%
+[2026-09-18 18:06:35] average_mAP=7.23%
+[2026-09-18 18:06:51] epoch=6/10 batch=70/125 loss=0.7224 loss1=0.0154 loss2=0.6915 loss3=0.0155 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=75.344 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9887 ais_confident_mean=102.344 peak_vram=6.37GB
+[2026-09-18 18:06:53] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:07:05] AUC1=0.870202 AP1=0.306973
+[2026-09-18 18:07:05] AUC2=0.857084 AP2=0.269414
+[2026-09-18 18:07:46] mAP@0.1=11.86%
+[2026-09-18 18:07:46] mAP@0.2=8.77%
+[2026-09-18 18:07:46] mAP@0.3=6.46%
+[2026-09-18 18:07:46] mAP@0.4=4.13%
+[2026-09-18 18:07:46] mAP@0.5=2.68%
+[2026-09-18 18:07:46] average_mAP=6.78%
+[2026-09-18 18:08:02] epoch=6/10 batch=80/125 loss=0.6968 loss1=0.0300 loss2=0.6513 loss3=0.0155 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.547 ais_k_min=1 ais_k_max=238 ais_omega_mean=0.9860 ais_confident_mean=96.656 peak_vram=6.37GB
+[2026-09-18 18:08:04] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:08:17] AUC1=0.870009 AP1=0.306789
+[2026-09-18 18:08:17] AUC2=0.857199 AP2=0.271118
+[2026-09-18 18:08:58] mAP@0.1=11.94%
+[2026-09-18 18:08:58] mAP@0.2=8.58%
+[2026-09-18 18:08:58] mAP@0.3=6.49%
+[2026-09-18 18:08:58] mAP@0.4=4.74%
+[2026-09-18 18:08:58] mAP@0.5=3.62%
+[2026-09-18 18:08:58] average_mAP=7.07%
+[2026-09-18 18:09:14] epoch=6/10 batch=90/125 loss=0.8300 loss1=0.0205 loss2=0.7949 loss3=0.0147 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=76.125 ais_k_min=3 ais_k_max=233 ais_omega_mean=0.9849 ais_confident_mean=107.562 peak_vram=6.37GB
+[2026-09-18 18:09:15] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:09:28] AUC1=0.869777 AP1=0.305325
+[2026-09-18 18:09:28] AUC2=0.856639 AP2=0.270992
+[2026-09-18 18:10:08] mAP@0.1=11.62%
+[2026-09-18 18:10:08] mAP@0.2=8.62%
+[2026-09-18 18:10:08] mAP@0.3=6.44%
+[2026-09-18 18:10:08] mAP@0.4=4.88%
+[2026-09-18 18:10:08] mAP@0.5=3.92%
+[2026-09-18 18:10:08] average_mAP=7.10%
+[2026-09-18 18:10:24] epoch=6/10 batch=100/125 loss=0.6521 loss1=0.0200 loss2=0.6169 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=71.844 ais_k_min=1 ais_k_max=231 ais_omega_mean=0.9859 ais_confident_mean=97.859 peak_vram=6.37GB
+[2026-09-18 18:10:26] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:10:38] AUC1=0.869936 AP1=0.305650
+[2026-09-18 18:10:38] AUC2=0.856569 AP2=0.270272
+[2026-09-18 18:11:19] mAP@0.1=11.42%
+[2026-09-18 18:11:19] mAP@0.2=8.33%
+[2026-09-18 18:11:19] mAP@0.3=6.23%
+[2026-09-18 18:11:19] mAP@0.4=4.64%
+[2026-09-18 18:11:19] mAP@0.5=3.74%
+[2026-09-18 18:11:19] average_mAP=6.87%
+[2026-09-18 18:11:35] epoch=6/10 batch=110/125 loss=0.7331 loss1=0.0245 loss2=0.6931 loss3=0.0155 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=81.750 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9854 ais_confident_mean=101.391 peak_vram=6.37GB
+[2026-09-18 18:11:37] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:11:49] AUC1=0.870141 AP1=0.306998
+[2026-09-18 18:11:49] AUC2=0.856893 AP2=0.270289
+[2026-09-18 18:12:30] mAP@0.1=11.59%
+[2026-09-18 18:12:30] mAP@0.2=8.52%
+[2026-09-18 18:12:30] mAP@0.3=6.54%
+[2026-09-18 18:12:30] mAP@0.4=4.19%
+[2026-09-18 18:12:30] mAP@0.5=2.74%
+[2026-09-18 18:12:30] average_mAP=6.72%
+[2026-09-18 18:12:46] epoch=6/10 batch=120/125 loss=0.6953 loss1=0.0209 loss2=0.6592 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=90.891 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9879 ais_confident_mean=120.391 peak_vram=6.37GB
+[2026-09-18 18:12:48] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:13:01] AUC1=0.870097 AP1=0.306207
+[2026-09-18 18:13:01] AUC2=0.857085 AP2=0.271896
+[2026-09-18 18:13:41] mAP@0.1=11.46%
+[2026-09-18 18:13:41] mAP@0.2=8.29%
+[2026-09-18 18:13:41] mAP@0.3=6.41%
+[2026-09-18 18:13:41] mAP@0.4=4.63%
+[2026-09-18 18:13:41] mAP@0.5=3.73%
+[2026-09-18 18:13:41] average_mAP=6.90%
+[2026-09-18 18:13:48] epoch=6/10 batch=125/125 loss=0.7450 loss1=0.0112 loss2=0.7188 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=78.953 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9911 ais_confident_mean=106.359 peak_vram=6.37GB
+[2026-09-18 18:13:48] epoch_summary=6/10 batches=125 avg_loss1=0.0255 avg_loss2=0.6813 avg_loss3=0.0152 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=74.892 ais_omega_mean=0.9865 ais_confident_mean=102.008 peak_vram=6.37GB
+[2026-09-18 18:13:50] epoch=7 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 18:14:08] epoch=7/10 batch=10/125 loss=0.7195 loss1=0.0197 loss2=0.6846 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.281 ais_k_min=4 ais_k_max=255 ais_omega_mean=0.9834 ais_confident_mean=101.531 peak_vram=6.37GB
+[2026-09-18 18:14:09] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:14:22] AUC1=0.870392 AP1=0.307190
+[2026-09-18 18:14:22] AUC2=0.856428 AP2=0.270895
+[2026-09-18 18:15:03] mAP@0.1=11.34%
+[2026-09-18 18:15:03] mAP@0.2=8.29%
+[2026-09-18 18:15:03] mAP@0.3=6.21%
+[2026-09-18 18:15:03] mAP@0.4=4.41%
+[2026-09-18 18:15:03] mAP@0.5=3.52%
+[2026-09-18 18:15:03] average_mAP=6.75%
+[2026-09-18 18:15:19] epoch=7/10 batch=20/125 loss=0.7581 loss1=0.0303 loss2=0.7125 loss3=0.0154 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=83.344 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9810 ais_confident_mean=109.391 peak_vram=6.37GB
+[2026-09-18 18:15:20] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:15:33] AUC1=0.869568 AP1=0.306969
+[2026-09-18 18:15:33] AUC2=0.856714 AP2=0.270818
+[2026-09-18 18:16:14] mAP@0.1=11.31%
+[2026-09-18 18:16:14] mAP@0.2=7.87%
+[2026-09-18 18:16:14] mAP@0.3=6.06%
+[2026-09-18 18:16:14] mAP@0.4=4.51%
+[2026-09-18 18:16:14] mAP@0.5=3.60%
+[2026-09-18 18:16:14] average_mAP=6.67%
+[2026-09-18 18:16:30] epoch=7/10 batch=30/125 loss=0.7698 loss1=0.0281 loss2=0.7267 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.609 ais_k_min=1 ais_k_max=254 ais_omega_mean=0.9870 ais_confident_mean=106.672 peak_vram=6.37GB
+[2026-09-18 18:16:32] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:16:45] AUC1=0.869706 AP1=0.306262
+[2026-09-18 18:16:45] AUC2=0.856598 AP2=0.272024
+[2026-09-18 18:17:25] mAP@0.1=11.50%
+[2026-09-18 18:17:25] mAP@0.2=8.34%
+[2026-09-18 18:17:25] mAP@0.3=6.26%
+[2026-09-18 18:17:25] mAP@0.4=4.42%
+[2026-09-18 18:17:25] mAP@0.5=3.35%
+[2026-09-18 18:17:25] average_mAP=6.77%
+[2026-09-18 18:17:40] epoch=7/10 batch=40/125 loss=0.7842 loss1=0.0282 loss2=0.7407 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=72.719 ais_k_min=1 ais_k_max=236 ais_omega_mean=0.9921 ais_confident_mean=101.969 peak_vram=6.37GB
+[2026-09-18 18:17:42] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:17:55] AUC1=0.870245 AP1=0.304586
+[2026-09-18 18:17:55] AUC2=0.856289 AP2=0.270537
+[2026-09-18 18:18:36] mAP@0.1=11.36%
+[2026-09-18 18:18:36] mAP@0.2=8.35%
+[2026-09-18 18:18:36] mAP@0.3=6.28%
+[2026-09-18 18:18:36] mAP@0.4=4.29%
+[2026-09-18 18:18:36] mAP@0.5=3.10%
+[2026-09-18 18:18:36] average_mAP=6.68%
+[2026-09-18 18:18:51] epoch=7/10 batch=50/125 loss=0.7009 loss1=0.0200 loss2=0.6650 loss3=0.0160 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=83.297 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9905 ais_confident_mean=115.453 peak_vram=6.37GB
+[2026-09-18 18:18:53] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:19:06] AUC1=0.870318 AP1=0.305080
+[2026-09-18 18:19:06] AUC2=0.857306 AP2=0.271178
+[2026-09-18 18:19:47] mAP@0.1=11.35%
+[2026-09-18 18:19:47] mAP@0.2=8.06%
+[2026-09-18 18:19:47] mAP@0.3=6.29%
+[2026-09-18 18:19:47] mAP@0.4=4.08%
+[2026-09-18 18:19:47] mAP@0.5=2.52%
+[2026-09-18 18:19:47] average_mAP=6.46%
+[2026-09-18 18:20:03] epoch=7/10 batch=60/125 loss=0.6877 loss1=0.0516 loss2=0.6209 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=72.656 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9694 ais_confident_mean=114.656 peak_vram=6.37GB
+[2026-09-18 18:20:05] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:20:17] AUC1=0.869900 AP1=0.305562
+[2026-09-18 18:20:17] AUC2=0.856866 AP2=0.270736
+[2026-09-18 18:20:58] mAP@0.1=11.31%
+[2026-09-18 18:20:58] mAP@0.2=8.19%
+[2026-09-18 18:20:58] mAP@0.3=6.18%
+[2026-09-18 18:20:58] mAP@0.4=4.05%
+[2026-09-18 18:20:58] mAP@0.5=2.63%
+[2026-09-18 18:20:58] average_mAP=6.47%
+[2026-09-18 18:21:14] epoch=7/10 batch=70/125 loss=0.7187 loss1=0.0349 loss2=0.6684 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.688 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9873 ais_confident_mean=113.594 peak_vram=6.37GB
+[2026-09-18 18:21:16] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:21:29] AUC1=0.869631 AP1=0.306573
+[2026-09-18 18:21:29] AUC2=0.857082 AP2=0.270575
+[2026-09-18 18:22:09] mAP@0.1=11.95%
+[2026-09-18 18:22:09] mAP@0.2=8.61%
+[2026-09-18 18:22:09] mAP@0.3=6.64%
+[2026-09-18 18:22:09] mAP@0.4=4.11%
+[2026-09-18 18:22:09] mAP@0.5=2.67%
+[2026-09-18 18:22:09] average_mAP=6.79%
+[2026-09-18 18:22:25] epoch=7/10 batch=80/125 loss=0.6356 loss1=0.0357 loss2=0.5853 loss3=0.0146 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=79.344 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9870 ais_confident_mean=104.797 peak_vram=6.37GB
+[2026-09-18 18:22:27] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:22:40] AUC1=0.868958 AP1=0.305965
+[2026-09-18 18:22:40] AUC2=0.856799 AP2=0.271579
+[2026-09-18 18:23:21] mAP@0.1=11.81%
+[2026-09-18 18:23:21] mAP@0.2=8.75%
+[2026-09-18 18:23:21] mAP@0.3=6.45%
+[2026-09-18 18:23:21] mAP@0.4=4.81%
+[2026-09-18 18:23:21] mAP@0.5=3.31%
+[2026-09-18 18:23:21] average_mAP=7.03%
+[2026-09-18 18:23:36] epoch=7/10 batch=90/125 loss=0.6996 loss1=0.0265 loss2=0.6592 loss3=0.0139 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.578 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9820 ais_confident_mean=103.953 peak_vram=6.37GB
+[2026-09-18 18:23:38] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:23:51] AUC1=0.868399 AP1=0.305033
+[2026-09-18 18:23:51] AUC2=0.856154 AP2=0.272967
+[2026-09-18 18:24:31] mAP@0.1=11.57%
+[2026-09-18 18:24:31] mAP@0.2=8.45%
+[2026-09-18 18:24:31] mAP@0.3=6.20%
+[2026-09-18 18:24:31] mAP@0.4=4.65%
+[2026-09-18 18:24:31] mAP@0.5=3.21%
+[2026-09-18 18:24:31] average_mAP=6.82%
+[2026-09-18 18:24:55] epoch=7/10 batch=100/125 loss=0.7173 loss1=0.0122 loss2=0.6902 loss3=0.0149 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=78.234 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9905 ais_confident_mean=102.031 peak_vram=6.37GB
+[2026-09-18 18:24:56] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:25:09] AUC1=0.868409 AP1=0.304617
+[2026-09-18 18:25:09] AUC2=0.855996 AP2=0.271811
+[2026-09-18 18:25:49] mAP@0.1=11.62%
+[2026-09-18 18:25:49] mAP@0.2=8.16%
+[2026-09-18 18:25:49] mAP@0.3=6.45%
+[2026-09-18 18:25:49] mAP@0.4=4.60%
+[2026-09-18 18:25:49] mAP@0.5=3.69%
+[2026-09-18 18:25:49] average_mAP=6.90%
+[2026-09-18 18:26:05] epoch=7/10 batch=110/125 loss=0.7089 loss1=0.0172 loss2=0.6760 loss3=0.0157 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=79.250 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9889 ais_confident_mean=106.719 peak_vram=6.37GB
+[2026-09-18 18:26:07] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:26:20] AUC1=0.868705 AP1=0.304629
+[2026-09-18 18:26:20] AUC2=0.856351 AP2=0.271610
+[2026-09-18 18:27:00] mAP@0.1=11.53%
+[2026-09-18 18:27:00] mAP@0.2=8.27%
+[2026-09-18 18:27:00] mAP@0.3=6.49%
+[2026-09-18 18:27:00] mAP@0.4=4.10%
+[2026-09-18 18:27:00] mAP@0.5=2.61%
+[2026-09-18 18:27:00] average_mAP=6.60%
+[2026-09-18 18:27:16] epoch=7/10 batch=120/125 loss=0.7203 loss1=0.0297 loss2=0.6759 loss3=0.0148 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=68.109 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9862 ais_confident_mean=112.094 peak_vram=6.37GB
+[2026-09-18 18:27:18] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:27:31] AUC1=0.868590 AP1=0.304664
+[2026-09-18 18:27:31] AUC2=0.856082 AP2=0.271602
+[2026-09-18 18:28:11] mAP@0.1=11.91%
+[2026-09-18 18:28:11] mAP@0.2=8.13%
+[2026-09-18 18:28:11] mAP@0.3=6.05%
+[2026-09-18 18:28:11] mAP@0.4=4.56%
+[2026-09-18 18:28:11] mAP@0.5=3.68%
+[2026-09-18 18:28:11] average_mAP=6.87%
+[2026-09-18 18:28:18] epoch=7/10 batch=125/125 loss=0.7553 loss1=0.0189 loss2=0.7218 loss3=0.0146 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=74.234 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9832 ais_confident_mean=102.188 peak_vram=6.37GB
+[2026-09-18 18:28:18] epoch_summary=7/10 batches=125 avg_loss1=0.0251 avg_loss2=0.6822 avg_loss3=0.0151 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=76.644 ais_omega_mean=0.9858 ais_confident_mean=103.402 peak_vram=6.37GB
+[2026-09-18 18:28:20] epoch=8 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 18:28:37] epoch=8/10 batch=10/125 loss=0.6876 loss1=0.0189 loss2=0.6524 loss3=0.0163 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=86.406 ais_k_min=1 ais_k_max=245 ais_omega_mean=0.9925 ais_confident_mean=116.531 peak_vram=6.37GB
+[2026-09-18 18:28:39] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:28:52] AUC1=0.870822 AP1=0.306040
+[2026-09-18 18:28:52] AUC2=0.855470 AP2=0.269528
+[2026-09-18 18:29:32] mAP@0.1=10.91%
+[2026-09-18 18:29:32] mAP@0.2=7.61%
+[2026-09-18 18:29:32] mAP@0.3=5.93%
+[2026-09-18 18:29:32] mAP@0.4=3.57%
+[2026-09-18 18:29:32] mAP@0.5=2.20%
+[2026-09-18 18:29:32] average_mAP=6.04%
+[2026-09-18 18:29:48] epoch=8/10 batch=20/125 loss=0.6551 loss1=0.0262 loss2=0.6130 loss3=0.0159 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=71.578 ais_k_min=1 ais_k_max=233 ais_omega_mean=0.9879 ais_confident_mean=93.703 peak_vram=6.37GB
+[2026-09-18 18:29:50] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:30:02] AUC1=0.870819 AP1=0.306897
+[2026-09-18 18:30:02] AUC2=0.857728 AP2=0.270916
+[2026-09-18 18:30:43] mAP@0.1=11.20%
+[2026-09-18 18:30:43] mAP@0.2=7.89%
+[2026-09-18 18:30:43] mAP@0.3=5.95%
+[2026-09-18 18:30:43] mAP@0.4=3.92%
+[2026-09-18 18:30:43] mAP@0.5=2.69%
+[2026-09-18 18:30:43] average_mAP=6.33%
+[2026-09-18 18:30:59] epoch=8/10 batch=30/125 loss=0.6807 loss1=0.0216 loss2=0.6447 loss3=0.0144 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=81.625 ais_k_min=2 ais_k_max=254 ais_omega_mean=0.9866 ais_confident_mean=99.578 peak_vram=6.37GB
+[2026-09-18 18:31:01] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:31:14] AUC1=0.871333 AP1=0.308745
+[2026-09-18 18:31:14] AUC2=0.857418 AP2=0.271791
+[2026-09-18 18:31:55] mAP@0.1=11.55%
+[2026-09-18 18:31:55] mAP@0.2=9.08%
+[2026-09-18 18:31:55] mAP@0.3=6.45%
+[2026-09-18 18:31:55] mAP@0.4=4.51%
+[2026-09-18 18:31:55] mAP@0.5=2.84%
+[2026-09-18 18:31:55] average_mAP=6.89%
+[2026-09-18 18:32:13] epoch=8/10 batch=40/125 loss=0.7583 loss1=0.0219 loss2=0.7207 loss3=0.0158 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=70.609 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9876 ais_confident_mean=98.000 peak_vram=6.37GB
+[2026-09-18 18:32:14] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:32:27] AUC1=0.870722 AP1=0.308306
+[2026-09-18 18:32:27] AUC2=0.858221 AP2=0.272412
+[2026-09-18 18:33:08] mAP@0.1=11.21%
+[2026-09-18 18:33:08] mAP@0.2=7.89%
+[2026-09-18 18:33:08] mAP@0.3=6.03%
+[2026-09-18 18:33:08] mAP@0.4=4.00%
+[2026-09-18 18:33:08] mAP@0.5=2.51%
+[2026-09-18 18:33:08] average_mAP=6.33%
+[2026-09-18 18:33:24] epoch=8/10 batch=50/125 loss=0.6440 loss1=0.0136 loss2=0.6144 loss3=0.0160 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=101.922 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9899 ais_confident_mean=120.531 peak_vram=6.37GB
+[2026-09-18 18:33:26] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:33:39] AUC1=0.870343 AP1=0.306930
+[2026-09-18 18:33:39] AUC2=0.857784 AP2=0.272221
+[2026-09-18 18:34:20] mAP@0.1=11.54%
+[2026-09-18 18:34:20] mAP@0.2=8.01%
+[2026-09-18 18:34:20] mAP@0.3=6.35%
+[2026-09-18 18:34:20] mAP@0.4=4.07%
+[2026-09-18 18:34:20] mAP@0.5=2.69%
+[2026-09-18 18:34:20] average_mAP=6.53%
+[2026-09-18 18:34:36] epoch=8/10 batch=60/125 loss=0.6238 loss1=0.0225 loss2=0.5866 loss3=0.0147 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=67.844 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9875 ais_confident_mean=91.188 peak_vram=6.37GB
+[2026-09-18 18:34:37] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:34:50] AUC1=0.870145 AP1=0.305687
+[2026-09-18 18:34:50] AUC2=0.858120 AP2=0.272853
+[2026-09-18 18:35:31] mAP@0.1=11.93%
+[2026-09-18 18:35:31] mAP@0.2=8.90%
+[2026-09-18 18:35:31] mAP@0.3=6.70%
+[2026-09-18 18:35:31] mAP@0.4=4.77%
+[2026-09-18 18:35:31] mAP@0.5=3.32%
+[2026-09-18 18:35:31] average_mAP=7.12%
+[2026-09-18 18:35:46] epoch=8/10 batch=70/125 loss=0.7254 loss1=0.0386 loss2=0.6722 loss3=0.0146 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=78.391 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9846 ais_confident_mean=103.438 peak_vram=6.37GB
+[2026-09-18 18:35:48] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:36:01] AUC1=0.870193 AP1=0.306002
+[2026-09-18 18:36:01] AUC2=0.858106 AP2=0.274148
+[2026-09-18 18:36:42] mAP@0.1=12.06%
+[2026-09-18 18:36:42] mAP@0.2=8.86%
+[2026-09-18 18:36:42] mAP@0.3=6.55%
+[2026-09-18 18:36:42] mAP@0.4=4.73%
+[2026-09-18 18:36:42] mAP@0.5=3.78%
+[2026-09-18 18:36:42] average_mAP=7.19%
+[2026-09-18 18:36:57] epoch=8/10 batch=80/125 loss=0.6585 loss1=0.0156 loss2=0.6277 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=74.000 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9888 ais_confident_mean=104.281 peak_vram=6.37GB
+[2026-09-18 18:36:59] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:37:12] AUC1=0.870208 AP1=0.307794
+[2026-09-18 18:37:12] AUC2=0.857386 AP2=0.274221
+[2026-09-18 18:37:52] mAP@0.1=11.30%
+[2026-09-18 18:37:52] mAP@0.2=8.11%
+[2026-09-18 18:37:52] mAP@0.3=6.29%
+[2026-09-18 18:37:52] mAP@0.4=4.62%
+[2026-09-18 18:37:52] mAP@0.5=3.81%
+[2026-09-18 18:37:52] average_mAP=6.82%
+[2026-09-18 18:38:08] epoch=8/10 batch=90/125 loss=0.7626 loss1=0.0310 loss2=0.7164 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.547 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9772 ais_confident_mean=115.312 peak_vram=6.37GB
+[2026-09-18 18:38:10] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:38:23] AUC1=0.869993 AP1=0.308264
+[2026-09-18 18:38:23] AUC2=0.857403 AP2=0.274279
+[2026-09-18 18:39:03] mAP@0.1=11.92%
+[2026-09-18 18:39:03] mAP@0.2=8.70%
+[2026-09-18 18:39:03] mAP@0.3=6.54%
+[2026-09-18 18:39:03] mAP@0.4=4.73%
+[2026-09-18 18:39:03] mAP@0.5=3.64%
+[2026-09-18 18:39:03] average_mAP=7.10%
+[2026-09-18 18:39:19] epoch=8/10 batch=100/125 loss=0.7081 loss1=0.0275 loss2=0.6653 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=80.828 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9844 ais_confident_mean=102.688 peak_vram=6.37GB
+[2026-09-18 18:39:21] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:39:34] AUC1=0.869743 AP1=0.307255
+[2026-09-18 18:39:34] AUC2=0.856644 AP2=0.273414
+[2026-09-18 18:40:15] mAP@0.1=11.86%
+[2026-09-18 18:40:15] mAP@0.2=8.64%
+[2026-09-18 18:40:15] mAP@0.3=6.55%
+[2026-09-18 18:40:15] mAP@0.4=4.80%
+[2026-09-18 18:40:15] mAP@0.5=3.85%
+[2026-09-18 18:40:15] average_mAP=7.14%
+[2026-09-18 18:40:31] epoch=8/10 batch=110/125 loss=0.7547 loss1=0.0271 loss2=0.7129 loss3=0.0148 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=86.469 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9844 ais_confident_mean=121.969 peak_vram=6.37GB
+[2026-09-18 18:40:33] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:40:45] AUC1=0.869177 AP1=0.306155
+[2026-09-18 18:40:45] AUC2=0.855933 AP2=0.273404
+[2026-09-18 18:41:26] mAP@0.1=11.68%
+[2026-09-18 18:41:26] mAP@0.2=8.49%
+[2026-09-18 18:41:26] mAP@0.3=6.46%
+[2026-09-18 18:41:26] mAP@0.4=4.61%
+[2026-09-18 18:41:26] mAP@0.5=3.76%
+[2026-09-18 18:41:26] average_mAP=7.00%
+[2026-09-18 18:41:42] epoch=8/10 batch=120/125 loss=0.6949 loss1=0.0257 loss2=0.6536 loss3=0.0156 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=62.438 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9845 ais_confident_mean=85.984 peak_vram=6.37GB
+[2026-09-18 18:41:44] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:41:56] AUC1=0.868721 AP1=0.303828
+[2026-09-18 18:41:56] AUC2=0.855266 AP2=0.271018
+[2026-09-18 18:42:37] mAP@0.1=11.91%
+[2026-09-18 18:42:37] mAP@0.2=8.51%
+[2026-09-18 18:42:37] mAP@0.3=6.62%
+[2026-09-18 18:42:37] mAP@0.4=4.01%
+[2026-09-18 18:42:37] mAP@0.5=2.61%
+[2026-09-18 18:42:37] average_mAP=6.73%
+[2026-09-18 18:42:44] epoch=8/10 batch=125/125 loss=0.7165 loss1=0.0166 loss2=0.6851 loss3=0.0148 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-06 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=74.297 ais_k_min=1 ais_k_max=238 ais_omega_mean=0.9897 ais_confident_mean=97.172 peak_vram=6.37GB
+[2026-09-18 18:42:44] epoch_summary=8/10 batches=125 avg_loss1=0.0259 avg_loss2=0.6829 avg_loss3=0.0153 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=75.318 ais_omega_mean=0.9866 ais_confident_mean=101.973 peak_vram=6.37GB
+[2026-09-18 18:42:46] epoch=9 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 18:43:04] epoch=9/10 batch=10/125 loss=0.7242 loss1=0.0145 loss2=0.6952 loss3=0.0145 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=72.734 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9883 ais_confident_mean=95.188 peak_vram=6.37GB
+[2026-09-18 18:43:06] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:43:19] AUC1=0.871318 AP1=0.308910
+[2026-09-18 18:43:19] AUC2=0.857646 AP2=0.271943
+[2026-09-18 18:43:59] mAP@0.1=11.43%
+[2026-09-18 18:43:59] mAP@0.2=9.04%
+[2026-09-18 18:43:59] mAP@0.3=6.41%
+[2026-09-18 18:43:59] mAP@0.4=4.49%
+[2026-09-18 18:43:59] mAP@0.5=2.83%
+[2026-09-18 18:43:59] average_mAP=6.84%
+[2026-09-18 18:44:15] epoch=9/10 batch=20/125 loss=0.7306 loss1=0.0220 loss2=0.6938 loss3=0.0147 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=78.297 ais_k_min=1 ais_k_max=251 ais_omega_mean=0.9865 ais_confident_mean=110.297 peak_vram=6.37GB
+[2026-09-18 18:44:17] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:44:29] AUC1=0.871277 AP1=0.308502
+[2026-09-18 18:44:29] AUC2=0.857969 AP2=0.272108
+[2026-09-18 18:45:10] mAP@0.1=11.43%
+[2026-09-18 18:45:10] mAP@0.2=8.66%
+[2026-09-18 18:45:10] mAP@0.3=6.28%
+[2026-09-18 18:45:10] mAP@0.4=4.39%
+[2026-09-18 18:45:10] mAP@0.5=2.97%
+[2026-09-18 18:45:10] average_mAP=6.74%
+[2026-09-18 18:45:26] epoch=9/10 batch=30/125 loss=0.6826 loss1=0.0222 loss2=0.6455 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=66.016 ais_k_min=1 ais_k_max=254 ais_omega_mean=0.9892 ais_confident_mean=86.984 peak_vram=6.37GB
+[2026-09-18 18:45:28] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:45:41] AUC1=0.871147 AP1=0.308431
+[2026-09-18 18:45:41] AUC2=0.858273 AP2=0.272230
+[2026-09-18 18:46:21] mAP@0.1=11.32%
+[2026-09-18 18:46:21] mAP@0.2=8.64%
+[2026-09-18 18:46:21] mAP@0.3=6.20%
+[2026-09-18 18:46:21] mAP@0.4=4.38%
+[2026-09-18 18:46:21] mAP@0.5=3.01%
+[2026-09-18 18:46:21] average_mAP=6.71%
+[2026-09-18 18:46:37] epoch=9/10 batch=40/125 loss=0.8307 loss1=0.0298 loss2=0.7858 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=64.938 ais_k_min=1 ais_k_max=252 ais_omega_mean=0.9844 ais_confident_mean=86.141 peak_vram=6.37GB
+[2026-09-18 18:46:39] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:46:52] AUC1=0.870925 AP1=0.307940
+[2026-09-18 18:46:52] AUC2=0.858472 AP2=0.272168
+[2026-09-18 18:47:32] mAP@0.1=11.56%
+[2026-09-18 18:47:32] mAP@0.2=8.75%
+[2026-09-18 18:47:32] mAP@0.3=6.22%
+[2026-09-18 18:47:32] mAP@0.4=4.73%
+[2026-09-18 18:47:32] mAP@0.5=3.87%
+[2026-09-18 18:47:32] average_mAP=7.02%
+[2026-09-18 18:47:48] epoch=9/10 batch=50/125 loss=0.7867 loss1=0.0256 loss2=0.7460 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=79.531 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9894 ais_confident_mean=103.922 peak_vram=6.37GB
+[2026-09-18 18:47:50] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:48:02] AUC1=0.870785 AP1=0.307799
+[2026-09-18 18:48:02] AUC2=0.858552 AP2=0.272217
+[2026-09-18 18:48:43] mAP@0.1=11.58%
+[2026-09-18 18:48:43] mAP@0.2=8.74%
+[2026-09-18 18:48:43] mAP@0.3=6.28%
+[2026-09-18 18:48:43] mAP@0.4=4.71%
+[2026-09-18 18:48:43] mAP@0.5=3.87%
+[2026-09-18 18:48:43] average_mAP=7.04%
+[2026-09-18 18:48:59] epoch=9/10 batch=60/125 loss=0.6342 loss1=0.0175 loss2=0.6015 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=72.922 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9885 ais_confident_mean=103.266 peak_vram=6.37GB
+[2026-09-18 18:49:01] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:49:13] AUC1=0.870708 AP1=0.307654
+[2026-09-18 18:49:13] AUC2=0.858544 AP2=0.272136
+[2026-09-18 18:49:54] mAP@0.1=11.40%
+[2026-09-18 18:49:54] mAP@0.2=8.49%
+[2026-09-18 18:49:54] mAP@0.3=6.18%
+[2026-09-18 18:49:54] mAP@0.4=4.20%
+[2026-09-18 18:49:54] mAP@0.5=2.83%
+[2026-09-18 18:49:54] average_mAP=6.62%
+[2026-09-18 18:50:10] epoch=9/10 batch=70/125 loss=0.6583 loss1=0.0166 loss2=0.6265 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=71.125 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9907 ais_confident_mean=98.062 peak_vram=6.37GB
+[2026-09-18 18:50:12] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:50:24] AUC1=0.870647 AP1=0.307759
+[2026-09-18 18:50:24] AUC2=0.858578 AP2=0.272403
+[2026-09-18 18:51:05] mAP@0.1=11.37%
+[2026-09-18 18:51:05] mAP@0.2=8.47%
+[2026-09-18 18:51:05] mAP@0.3=6.18%
+[2026-09-18 18:51:05] mAP@0.4=4.19%
+[2026-09-18 18:51:05] mAP@0.5=2.83%
+[2026-09-18 18:51:05] average_mAP=6.61%
+[2026-09-18 18:51:21] epoch=9/10 batch=80/125 loss=0.7345 loss1=0.0151 loss2=0.7043 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=81.000 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9928 ais_confident_mean=110.141 peak_vram=6.37GB
+[2026-09-18 18:51:22] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:51:35] AUC1=0.870611 AP1=0.307825
+[2026-09-18 18:51:35] AUC2=0.858627 AP2=0.272678
+[2026-09-18 18:52:15] mAP@0.1=11.42%
+[2026-09-18 18:52:15] mAP@0.2=8.44%
+[2026-09-18 18:52:15] mAP@0.3=6.32%
+[2026-09-18 18:52:15] mAP@0.4=4.75%
+[2026-09-18 18:52:15] mAP@0.5=3.91%
+[2026-09-18 18:52:15] average_mAP=6.97%
+[2026-09-18 18:52:31] epoch=9/10 batch=90/125 loss=0.7653 loss1=0.0514 loss2=0.6990 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=83.094 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9878 ais_confident_mean=105.594 peak_vram=6.37GB
+[2026-09-18 18:52:33] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:52:45] AUC1=0.870581 AP1=0.307863
+[2026-09-18 18:52:45] AUC2=0.858624 AP2=0.272824
+[2026-09-18 18:53:25] mAP@0.1=11.41%
+[2026-09-18 18:53:25] mAP@0.2=8.44%
+[2026-09-18 18:53:25] mAP@0.3=6.34%
+[2026-09-18 18:53:25] mAP@0.4=4.78%
+[2026-09-18 18:53:25] mAP@0.5=3.92%
+[2026-09-18 18:53:25] average_mAP=6.98%
+[2026-09-18 18:53:41] epoch=9/10 batch=100/125 loss=0.7374 loss1=0.0370 loss2=0.6854 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.719 ais_k_min=1 ais_k_max=254 ais_omega_mean=0.9867 ais_confident_mean=111.859 peak_vram=6.37GB
+[2026-09-18 18:53:43] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:53:56] AUC1=0.870611 AP1=0.307808
+[2026-09-18 18:53:56] AUC2=0.858773 AP2=0.273042
+[2026-09-18 18:54:36] mAP@0.1=11.47%
+[2026-09-18 18:54:36] mAP@0.2=8.48%
+[2026-09-18 18:54:36] mAP@0.3=6.37%
+[2026-09-18 18:54:36] mAP@0.4=4.79%
+[2026-09-18 18:54:36] mAP@0.5=3.93%
+[2026-09-18 18:54:36] average_mAP=7.01%
+[2026-09-18 18:54:52] epoch=9/10 batch=110/125 loss=0.7257 loss1=0.0247 loss2=0.6859 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=78.234 ais_k_min=1 ais_k_max=251 ais_omega_mean=0.9807 ais_confident_mean=109.656 peak_vram=6.37GB
+[2026-09-18 18:54:54] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:55:06] AUC1=0.870647 AP1=0.307780
+[2026-09-18 18:55:06] AUC2=0.858854 AP2=0.273079
+[2026-09-18 18:55:47] mAP@0.1=11.53%
+[2026-09-18 18:55:47] mAP@0.2=8.56%
+[2026-09-18 18:55:47] mAP@0.3=6.41%
+[2026-09-18 18:55:47] mAP@0.4=4.84%
+[2026-09-18 18:55:47] mAP@0.5=3.97%
+[2026-09-18 18:55:47] average_mAP=7.06%
+[2026-09-18 18:56:03] epoch=9/10 batch=120/125 loss=0.7020 loss1=0.0149 loss2=0.6720 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=84.047 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9866 ais_confident_mean=112.547 peak_vram=6.37GB
+[2026-09-18 18:56:05] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:56:17] AUC1=0.870644 AP1=0.307523
+[2026-09-18 18:56:18] AUC2=0.858817 AP2=0.273070
+[2026-09-18 18:56:58] mAP@0.1=11.53%
+[2026-09-18 18:56:58] mAP@0.2=8.51%
+[2026-09-18 18:56:58] mAP@0.3=6.38%
+[2026-09-18 18:56:58] mAP@0.4=4.81%
+[2026-09-18 18:56:58] mAP@0.5=3.97%
+[2026-09-18 18:56:58] average_mAP=7.04%
+[2026-09-18 18:57:05] epoch=9/10 batch=125/125 loss=0.7026 loss1=0.0323 loss2=0.6551 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=85.250 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9816 ais_confident_mean=102.500 peak_vram=6.37GB
+[2026-09-18 18:57:05] epoch_summary=9/10 batches=125 avg_loss1=0.0257 avg_loss2=0.6846 avg_loss3=0.0150 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=74.491 ais_omega_mean=0.9867 ais_confident_mean=101.264 peak_vram=6.37GB
+[2026-09-18 18:57:07] epoch=10 a_topk_temperature_schedule=constant c_topk_temperature=1.000000 a_topk_temperature=1.000000
+[2026-09-18 18:57:25] epoch=10/10 batch=10/125 loss=0.6724 loss1=0.0181 loss2=0.6398 loss3=0.0145 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=57.859 ais_k_min=1 ais_k_max=207 ais_omega_mean=0.9884 ais_confident_mean=79.328 peak_vram=6.37GB
+[2026-09-18 18:57:27] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:57:39] AUC1=0.871337 AP1=0.308805
+[2026-09-18 18:57:39] AUC2=0.857666 AP2=0.272154
+[2026-09-18 18:58:20] mAP@0.1=11.66%
+[2026-09-18 18:58:20] mAP@0.2=9.11%
+[2026-09-18 18:58:20] mAP@0.3=6.43%
+[2026-09-18 18:58:20] mAP@0.4=4.52%
+[2026-09-18 18:58:20] mAP@0.5=3.03%
+[2026-09-18 18:58:20] average_mAP=6.95%
+[2026-09-18 18:58:38] epoch=10/10 batch=20/125 loss=0.7179 loss1=0.0169 loss2=0.6862 loss3=0.0147 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=75.719 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9872 ais_confident_mean=100.594 peak_vram=6.37GB
+[2026-09-18 18:58:39] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 18:58:52] AUC1=0.871291 AP1=0.308692
+[2026-09-18 18:58:52] AUC2=0.858066 AP2=0.272550
+[2026-09-18 18:59:33] mAP@0.1=11.49%
+[2026-09-18 18:59:33] mAP@0.2=8.68%
+[2026-09-18 18:59:33] mAP@0.3=6.33%
+[2026-09-18 18:59:33] mAP@0.4=4.42%
+[2026-09-18 18:59:33] mAP@0.5=2.98%
+[2026-09-18 18:59:33] average_mAP=6.78%
+[2026-09-18 18:59:49] epoch=10/10 batch=30/125 loss=0.6829 loss1=0.0275 loss2=0.6404 loss3=0.0150 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=65.453 ais_k_min=1 ais_k_max=254 ais_omega_mean=0.9898 ais_confident_mean=85.234 peak_vram=6.37GB
+[2026-09-18 18:59:51] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:00:03] AUC1=0.871201 AP1=0.308319
+[2026-09-18 19:00:03] AUC2=0.858329 AP2=0.272606
+[2026-09-18 19:00:44] mAP@0.1=11.37%
+[2026-09-18 19:00:44] mAP@0.2=8.52%
+[2026-09-18 19:00:44] mAP@0.3=6.22%
+[2026-09-18 19:00:44] mAP@0.4=4.39%
+[2026-09-18 19:00:44] mAP@0.5=2.94%
+[2026-09-18 19:00:44] average_mAP=6.69%
+[2026-09-18 19:01:00] epoch=10/10 batch=40/125 loss=0.7063 loss1=0.0186 loss2=0.6726 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=65.172 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9897 ais_confident_mean=92.859 peak_vram=6.37GB
+[2026-09-18 19:01:02] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:01:15] AUC1=0.871120 AP1=0.308034
+[2026-09-18 19:01:15] AUC2=0.858478 AP2=0.272547
+[2026-09-18 19:01:56] mAP@0.1=11.25%
+[2026-09-18 19:01:56] mAP@0.2=8.57%
+[2026-09-18 19:01:56] mAP@0.3=6.07%
+[2026-09-18 19:01:56] mAP@0.4=4.61%
+[2026-09-18 19:01:56] mAP@0.5=3.77%
+[2026-09-18 19:01:56] average_mAP=6.85%
+[2026-09-18 19:02:12] epoch=10/10 batch=50/125 loss=0.8093 loss1=0.0328 loss2=0.7612 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=96.125 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9775 ais_confident_mean=132.266 peak_vram=6.37GB
+[2026-09-18 19:02:14] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:02:27] AUC1=0.871035 AP1=0.308102
+[2026-09-18 19:02:27] AUC2=0.858538 AP2=0.272382
+[2026-09-18 19:03:08] mAP@0.1=11.52%
+[2026-09-18 19:03:08] mAP@0.2=8.70%
+[2026-09-18 19:03:08] mAP@0.3=6.20%
+[2026-09-18 19:03:08] mAP@0.4=4.19%
+[2026-09-18 19:03:08] mAP@0.5=2.82%
+[2026-09-18 19:03:08] average_mAP=6.69%
+[2026-09-18 19:03:24] epoch=10/10 batch=60/125 loss=0.7146 loss1=0.0208 loss2=0.6785 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=84.438 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9865 ais_confident_mean=123.406 peak_vram=6.37GB
+[2026-09-18 19:03:26] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:03:39] AUC1=0.870977 AP1=0.308078
+[2026-09-18 19:03:39] AUC2=0.858543 AP2=0.272346
+[2026-09-18 19:04:20] mAP@0.1=11.34%
+[2026-09-18 19:04:20] mAP@0.2=8.50%
+[2026-09-18 19:04:20] mAP@0.3=6.21%
+[2026-09-18 19:04:20] mAP@0.4=4.21%
+[2026-09-18 19:04:20] mAP@0.5=2.83%
+[2026-09-18 19:04:20] average_mAP=6.62%
+[2026-09-18 19:04:36] epoch=10/10 batch=70/125 loss=0.6837 loss1=0.0352 loss2=0.6333 loss3=0.0153 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=82.312 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9835 ais_confident_mean=104.797 peak_vram=6.37GB
+[2026-09-18 19:04:38] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:04:51] AUC1=0.870958 AP1=0.307958
+[2026-09-18 19:04:51] AUC2=0.858561 AP2=0.272463
+[2026-09-18 19:05:31] mAP@0.1=11.39%
+[2026-09-18 19:05:31] mAP@0.2=8.49%
+[2026-09-18 19:05:31] mAP@0.3=6.22%
+[2026-09-18 19:05:31] mAP@0.4=4.73%
+[2026-09-18 19:05:31] mAP@0.5=3.89%
+[2026-09-18 19:05:31] average_mAP=6.94%
+[2026-09-18 19:05:48] epoch=10/10 batch=80/125 loss=0.7107 loss1=0.0333 loss2=0.6621 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=88.375 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9886 ais_confident_mean=119.719 peak_vram=6.37GB
+[2026-09-18 19:05:49] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:06:02] AUC1=0.870953 AP1=0.307905
+[2026-09-18 19:06:02] AUC2=0.858500 AP2=0.272640
+[2026-09-18 19:06:43] mAP@0.1=11.35%
+[2026-09-18 19:06:43] mAP@0.2=8.49%
+[2026-09-18 19:06:43] mAP@0.3=6.21%
+[2026-09-18 19:06:43] mAP@0.4=4.72%
+[2026-09-18 19:06:43] mAP@0.5=3.89%
+[2026-09-18 19:06:43] average_mAP=6.93%
+[2026-09-18 19:07:00] epoch=10/10 batch=90/125 loss=0.7214 loss1=0.0254 loss2=0.6807 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=77.344 ais_k_min=1 ais_k_max=255 ais_omega_mean=0.9832 ais_confident_mean=105.625 peak_vram=6.37GB
+[2026-09-18 19:07:02] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:07:14] AUC1=0.870947 AP1=0.308069
+[2026-09-18 19:07:14] AUC2=0.858635 AP2=0.272898
+[2026-09-18 19:07:55] mAP@0.1=11.37%
+[2026-09-18 19:07:55] mAP@0.2=8.51%
+[2026-09-18 19:07:55] mAP@0.3=6.23%
+[2026-09-18 19:07:55] mAP@0.4=4.75%
+[2026-09-18 19:07:55] mAP@0.5=3.78%
+[2026-09-18 19:07:55] average_mAP=6.93%
+[2026-09-18 19:08:11] epoch=10/10 batch=100/125 loss=0.6877 loss1=0.0163 loss2=0.6562 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=71.953 ais_k_min=1 ais_k_max=254 ais_omega_mean=0.9891 ais_confident_mean=103.891 peak_vram=6.37GB
+[2026-09-18 19:08:13] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:08:25] AUC1=0.871001 AP1=0.308094
+[2026-09-18 19:08:25] AUC2=0.858912 AP2=0.273258
+[2026-09-18 19:09:06] mAP@0.1=11.29%
+[2026-09-18 19:09:06] mAP@0.2=8.34%
+[2026-09-18 19:09:06] mAP@0.3=6.31%
+[2026-09-18 19:09:06] mAP@0.4=4.74%
+[2026-09-18 19:09:06] mAP@0.5=3.78%
+[2026-09-18 19:09:06] average_mAP=6.89%
+[2026-09-18 19:09:22] epoch=10/10 batch=110/125 loss=0.7205 loss1=0.0111 loss2=0.6941 loss3=0.0152 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=78.656 ais_k_min=2 ais_k_max=255 ais_omega_mean=0.9903 ais_confident_mean=115.344 peak_vram=6.37GB
+[2026-09-18 19:09:24] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:09:37] AUC1=0.871017 AP1=0.308080
+[2026-09-18 19:09:37] AUC2=0.858995 AP2=0.273454
+[2026-09-18 19:10:18] mAP@0.1=11.37%
+[2026-09-18 19:10:18] mAP@0.2=8.43%
+[2026-09-18 19:10:18] mAP@0.3=6.35%
+[2026-09-18 19:10:18] mAP@0.4=4.78%
+[2026-09-18 19:10:18] mAP@0.5=3.80%
+[2026-09-18 19:10:18] average_mAP=6.95%
+[2026-09-18 19:10:34] epoch=10/10 batch=120/125 loss=0.6518 loss1=0.0201 loss2=0.6167 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=73.484 ais_k_min=3 ais_k_max=251 ais_omega_mean=0.9869 ais_confident_mean=102.750 peak_vram=6.37GB
+[2026-09-18 19:10:36] temporal_eval_active=False evaluation_mode=original
+[2026-09-18 19:10:48] AUC1=0.871015 AP1=0.307938
+[2026-09-18 19:10:48] AUC2=0.859009 AP2=0.273595
+[2026-09-18 19:11:29] mAP@0.1=11.34%
+[2026-09-18 19:11:29] mAP@0.2=8.47%
+[2026-09-18 19:11:29] mAP@0.3=6.39%
+[2026-09-18 19:11:29] mAP@0.4=4.78%
+[2026-09-18 19:11:29] mAP@0.5=3.80%
+[2026-09-18 19:11:29] average_mAP=6.95%
+[2026-09-18 19:11:37] epoch=10/10 batch=125/125 loss=0.6900 loss1=0.0190 loss2=0.6559 loss3=0.0151 loss_smooth_c=0.000000 weighted_smooth_c=0.000000 loss_smooth_a=0.000000 weighted_smooth_a=0.000000 lr=2.00e-07 c_topk_temperature=1.000000 a_topk_temperature=1.000000 ais_k_mean=68.188 ais_k_min=1 ais_k_max=253 ais_omega_mean=0.9861 ais_confident_mean=99.688 peak_vram=6.37GB
+[2026-09-18 19:11:37] epoch_summary=10/10 batches=125 avg_loss1=0.0249 avg_loss2=0.6836 avg_loss3=0.0151 avg_loss_ranking_c=0.000000 avg_weighted_ranking_c=0.000000 avg_loss_smooth_c=0.000000 avg_weighted_smooth_c=0.000000 avg_loss_smooth_a=0.000000 avg_weighted_smooth_a=0.000000 ais_k_mean=74.174 ais_omega_mean=0.9868 ais_confident_mean=100.728 peak_vram=6.37GB
+[2026-09-18 19:11:40] model_saved=outputs/t4_20260917_r1/ais.pth

@@ -1,0 +1,55 @@
+{
+  "logs": {
+    "train.txt": {
+      "sha256": "cdc5544c9178a9d0bb47335cb0b94731d021ce6ded8af86fa2547a47acddb92a",
+      "best_test_metrics": {
+        "AUC1": 0.851512775324067,
+        "AP1": 0.2624513416651758,
+        "AUC2": 0.8391973082688291,
+        "AP2": 0.24408141140648276,
+        "mAP": 5.085377724413371,
+        "epoch": 8,
+        "global_step": 995
+      }
+    },
+    "cnn_memory.txt": {
+      "sha256": "720f358a5161aeecc8752c9f37f190bf6116f805e4eaa54ad0556baea35dd413",
+      "best_test_metrics": {
+        "AUC1": 0.875759235588305,
+        "AP1": 0.3365380681325896,
+        "AUC2": 0.8631724371788482,
+        "AP2": 0.29196739163262275,
+        "mAP": 6.564297503975314,
+        "epoch": 7,
+        "global_step": 870
+      }
+    },
+    "joint_mse_cnn.txt": {
+      "sha256": "4f02348bf9e8561db68e47361b676c8369e83fff6a50134212e66e57866b512f",
+      "best_test_metrics": {
+        "AUC1": 0.8742835718082438,
+        "AP1": 0.32058116486264726,
+        "AUC2": 0.8549298309926323,
+        "AP2": 0.2623419151006837,
+        "mAP": 7.119906906408728,
+        "epoch": 3,
+        "global_step": 300
+      }
+    }
+  },
+  "feature_origin": "Authors released CLIP features; user clarified this turn",
+  "corrected_input": "clip",
+  "lgt_online": true,
+  "kaggle_cells_validated": 4,
+  "protected_files_unchanged": 21,
+  "corrected_gpu_training": false,
+  "cpu_tests_passed": 26,
+  "checks": [
+    "original evaluator parity",
+    "CLIP LGT forward and gradient routing",
+    "post-LGT explicit input support",
+    "GRF v1/v2 resume",
+    "defaults and Kaggle command parser"
+  ],
+  "gpu_training_after_fix": false
+}

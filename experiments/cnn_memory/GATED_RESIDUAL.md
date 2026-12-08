@@ -159,8 +159,6 @@ cờ memory/MSE sẽ báo lỗi; dùng các cell trên. Checkpoint các phương
 `enhancement_active` khi nạp; checkpoint mới dùng format v2. Khi resume GRF v1,
 thay cờ `--memory-start-epoch` bằng `--cnn-start-epoch` và bỏ các cờ memory/MSE.
 
-MSC là thí nghiệm độc lập: phần prototype mà nó cần đã được chuyển về
-`experiments/msc_branch/prototype_*.py`, giữ nguyên phép tính/checkpoint của MSC.
 Notebook và log cũ được giữ làm tư liệu; chỉ dùng các cell setup của notebook
 cũ rồi thay cell train bằng lệnh trong tài liệu này. Code cũ có trong Git history.
 Evaluator vẫn dùng raw score, repeat 16, AUC1/AP1, AUC2/AP2 và mAP; không video gate.

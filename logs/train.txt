@@ -1,0 +1,1667 @@
+[2026-11-02 04:17:10] device=cuda amp=False epochs=10 seed=234 batch_size=64 accumulation=1 actions=all topk_pooling=mean experiment=cnn_memory aux_mode=gated_residual input_features=post_lgt lgt_applied=False gpu_name='Tesla T4'
+[2026-11-02 04:17:10] experiment=cnn_memory data={"train_normal": 8000, "train_abnormal": 8100, "test_clips": 290, "test_frames": 1109888}
+[2026-11-02 04:17:10] args={"attn_window": 8, "aux_branch": "c", "aux_mode": "gated_residual", "batch_size": 64, "cnn_channels": 128, "cnn_kernel": 3, "cnn_start_epoch": 1, "eval_steps": 10, "gt_label_path": "list/gt_label_ucf.npy", "gt_path": "list/gt_ucf.npy", "gt_segment_path": "list/gt_segment_ucf.npy", "input_features": "post_lgt", "lr": 2e-05, "max_epoch": 10, "output_dir": "outputs/cnn_grf_c_k3_ch128_s234_20261102_r2", "preflight": false, "prompt_postfix": 10, "prompt_prefix": 10, "resume": null, "scheduler_milestones": [4, 8], "scheduler_rate": 0.1, "seed": 234, "test_list": "/kaggle/working/ucf_CLIP_rgbtest_kaggle.csv", "train_list": "/kaggle/working/ucf_CLIP_rgb_kaggle.csv", "visual_layers": 2, "visual_length": 256}
+[2026-11-02 04:17:10] pooling=original_hard_topk loss3=original_text_separation selection_metric=AUC1 selection_split=test selection_start_epoch=1 epoch_policy=continuous_training_no_best_reload
+[2026-11-02 04:18:04] cached_lgt_features=True online_lgt=False lgt_trainable=False ca_and_cnn_share_input=True
+[2026-11-02 04:18:04] feature_fusion=gated_residual enabled=True conv_layers=1 cnn_channels=128 kernel=3 stride=1 dilation=1 padding=1 gate_bias_init=-2.0 cnn_lr=2e-05 objective=vadclip_original auxiliary_classifier=False mse=False a_features=original_h visual_prompt_weights=original_c
+[2026-11-02 04:18:04] epoch=1 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2e-05]
+[2026-11-02 04:18:29] epoch=1/10 batch=10/125 loss=3.2867 loss1=0.6639 loss2=2.5250 loss3=0.0978 lr=2.00e-05 global_step=10 peak_vram=3.33GB
+[2026-11-02 04:18:29] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:18:29] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:18:41] AUC1=0.593631 AP1=0.098916
+[2026-11-02 04:18:41] AUC2=0.646068 AP2=0.118773
+[2026-11-02 04:19:25] mAP@0.1=1.64%
+[2026-11-02 04:19:25] mAP@0.2=1.15%
+[2026-11-02 04:19:25] mAP@0.3=0.49%
+[2026-11-02 04:19:25] mAP@0.4=0.36%
+[2026-11-02 04:19:25] mAP@0.5=0.32%
+[2026-11-02 04:19:25] average_mAP=0.79%
+[2026-11-02 04:19:25] epoch=1 global_step=10 best_checkpoint_eligible=True
+[2026-11-02 04:19:26] saved_best={"AUC1": 0.593630852591818, "AP1": 0.09891589815528765, "AUC2": 0.6460680353507544, "AP2": 0.1187729455528399, "mAP": 0.7913726682397947, "epoch": 1, "global_step": 10}
+[2026-11-02 04:19:51] epoch=1/10 batch=20/125 loss=2.9501 loss1=0.6328 loss2=2.2237 loss3=0.0936 lr=2.00e-05 global_step=20 peak_vram=3.33GB
+[2026-11-02 04:19:51] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:19:51] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:20:02] AUC1=0.671029 AP1=0.136540
+[2026-11-02 04:20:02] AUC2=0.751723 AP2=0.147246
+[2026-11-02 04:20:46] mAP@0.1=1.75%
+[2026-11-02 04:20:46] mAP@0.2=0.93%
+[2026-11-02 04:20:46] mAP@0.3=0.59%
+[2026-11-02 04:20:46] mAP@0.4=0.53%
+[2026-11-02 04:20:46] mAP@0.5=0.30%
+[2026-11-02 04:20:46] average_mAP=0.82%
+[2026-11-02 04:20:46] epoch=1 global_step=20 best_checkpoint_eligible=True
+[2026-11-02 04:20:47] saved_best={"AUC1": 0.6710294679178506, "AP1": 0.136539759247997, "AUC2": 0.7517229472044383, "AP2": 0.14724625174113204, "mAP": 0.8177616968956712, "epoch": 1, "global_step": 20}
+[2026-11-02 04:21:12] epoch=1/10 batch=30/125 loss=2.5064 loss1=0.6133 loss2=1.8121 loss3=0.0811 lr=2.00e-05 global_step=30 peak_vram=3.33GB
+[2026-11-02 04:21:12] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:21:12] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:21:24] AUC1=0.712440 AP1=0.157606
+[2026-11-02 04:21:24] AUC2=0.757491 AP2=0.155702
+[2026-11-02 04:22:06] mAP@0.1=2.06%
+[2026-11-02 04:22:06] mAP@0.2=1.80%
+[2026-11-02 04:22:06] mAP@0.3=0.77%
+[2026-11-02 04:22:06] mAP@0.4=0.72%
+[2026-11-02 04:22:06] mAP@0.5=0.36%
+[2026-11-02 04:22:06] average_mAP=1.14%
+[2026-11-02 04:22:06] epoch=1 global_step=30 best_checkpoint_eligible=True
+[2026-11-02 04:22:07] saved_best={"AUC1": 0.7124395184273165, "AP1": 0.15760562356281763, "AUC2": 0.75749087412511, "AP2": 0.15570183722827183, "mAP": 1.14490553423555, "epoch": 1, "global_step": 30}
+[2026-11-02 04:22:33] epoch=1/10 batch=40/125 loss=2.3402 loss1=0.6037 loss2=1.6717 loss3=0.0648 lr=2.00e-05 global_step=40 peak_vram=3.33GB
+[2026-11-02 04:22:33] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:22:33] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:22:46] AUC1=0.736924 AP1=0.170798
+[2026-11-02 04:22:46] AUC2=0.732997 AP2=0.166767
+[2026-11-02 04:23:27] mAP@0.1=2.64%
+[2026-11-02 04:23:27] mAP@0.2=1.81%
+[2026-11-02 04:23:27] mAP@0.3=1.17%
+[2026-11-02 04:23:27] mAP@0.4=0.88%
+[2026-11-02 04:23:27] mAP@0.5=0.52%
+[2026-11-02 04:23:27] average_mAP=1.41%
+[2026-11-02 04:23:27] epoch=1 global_step=40 best_checkpoint_eligible=True
+[2026-11-02 04:23:28] saved_best={"AUC1": 0.736924376930707, "AP1": 0.17079846498628362, "AUC2": 0.7329969374918299, "AP2": 0.16676684190188126, "mAP": 1.40592108444658, "epoch": 1, "global_step": 40}
+[2026-11-02 04:23:53] epoch=1/10 batch=50/125 loss=2.4322 loss1=0.6226 loss2=1.7565 loss3=0.0531 lr=2.00e-05 global_step=50 peak_vram=3.33GB
+[2026-11-02 04:23:53] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:23:53] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:24:06] AUC1=0.748409 AP1=0.179384
+[2026-11-02 04:24:06] AUC2=0.795847 AP2=0.219814
+[2026-11-02 04:24:48] mAP@0.1=3.49%
+[2026-11-02 04:24:48] mAP@0.2=2.48%
+[2026-11-02 04:24:48] mAP@0.3=1.23%
+[2026-11-02 04:24:48] mAP@0.4=0.84%
+[2026-11-02 04:24:48] mAP@0.5=0.55%
+[2026-11-02 04:24:48] average_mAP=1.72%
+[2026-11-02 04:24:48] epoch=1 global_step=50 best_checkpoint_eligible=True
+[2026-11-02 04:24:49] saved_best={"AUC1": 0.7484090804185357, "AP1": 0.17938422240657498, "AUC2": 0.7958473483568366, "AP2": 0.21981375448467594, "mAP": 1.7183811010379693, "epoch": 1, "global_step": 50}
+[2026-11-02 04:25:15] epoch=1/10 batch=60/125 loss=2.2721 loss1=0.6093 loss2=1.6216 loss3=0.0412 lr=2.00e-05 global_step=60 peak_vram=3.33GB
+[2026-11-02 04:25:15] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:25:15] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:25:28] AUC1=0.758871 AP1=0.185739
+[2026-11-02 04:25:28] AUC2=0.804338 AP2=0.247770
+[2026-11-02 04:26:10] mAP@0.1=4.33%
+[2026-11-02 04:26:10] mAP@0.2=3.09%
+[2026-11-02 04:26:10] mAP@0.3=2.10%
+[2026-11-02 04:26:10] mAP@0.4=1.76%
+[2026-11-02 04:26:10] mAP@0.5=1.36%
+[2026-11-02 04:26:10] average_mAP=2.53%
+[2026-11-02 04:26:10] epoch=1 global_step=60 best_checkpoint_eligible=True
+[2026-11-02 04:26:10] saved_best={"AUC1": 0.7588708945304633, "AP1": 0.18573935584201734, "AUC2": 0.8043382399451995, "AP2": 0.2477695675050107, "mAP": 2.5277098956021247, "epoch": 1, "global_step": 60}
+[2026-11-02 04:26:41] epoch=1/10 batch=70/125 loss=2.1713 loss1=0.5828 loss2=1.5556 loss3=0.0329 lr=2.00e-05 global_step=70 peak_vram=3.33GB
+[2026-11-02 04:26:41] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:26:41] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:26:53] AUC1=0.766430 AP1=0.189513
+[2026-11-02 04:26:53] AUC2=0.789949 AP2=0.236356
+[2026-11-02 04:27:34] mAP@0.1=5.88%
+[2026-11-02 04:27:34] mAP@0.2=4.61%
+[2026-11-02 04:27:34] mAP@0.3=3.22%
+[2026-11-02 04:27:34] mAP@0.4=2.79%
+[2026-11-02 04:27:34] mAP@0.5=0.87%
+[2026-11-02 04:27:34] average_mAP=3.48%
+[2026-11-02 04:27:34] epoch=1 global_step=70 best_checkpoint_eligible=True
+[2026-11-02 04:27:35] saved_best={"AUC1": 0.7664300905282282, "AP1": 0.18951260208335932, "AUC2": 0.7899488123549709, "AP2": 0.23635600553106367, "mAP": 3.475668545899537, "epoch": 1, "global_step": 70}
+[2026-11-02 04:28:03] epoch=1/10 batch=80/125 loss=2.0134 loss1=0.5631 loss2=1.4230 loss3=0.0273 lr=2.00e-05 global_step=80 peak_vram=3.33GB
+[2026-11-02 04:28:03] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:28:03] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:28:16] AUC1=0.775010 AP1=0.195177
+[2026-11-02 04:28:16] AUC2=0.803285 AP2=0.226333
+[2026-11-02 04:28:56] mAP@0.1=4.75%
+[2026-11-02 04:28:56] mAP@0.2=3.58%
+[2026-11-02 04:28:56] mAP@0.3=2.00%
+[2026-11-02 04:28:56] mAP@0.4=1.06%
+[2026-11-02 04:28:56] mAP@0.5=0.44%
+[2026-11-02 04:28:56] average_mAP=2.36%
+[2026-11-02 04:28:56] epoch=1 global_step=80 best_checkpoint_eligible=True
+[2026-11-02 04:28:57] saved_best={"AUC1": 0.7750104112273941, "AP1": 0.19517700216249717, "AUC2": 0.8032853055078041, "AP2": 0.22633251719593053, "mAP": 2.3648554804779636, "epoch": 1, "global_step": 80}
+[2026-11-02 04:29:21] epoch=1/10 batch=90/125 loss=2.1353 loss1=0.5573 loss2=1.5553 loss3=0.0227 lr=2.00e-05 global_step=90 peak_vram=3.33GB
+[2026-11-02 04:29:21] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:29:21] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:29:33] AUC1=0.780825 AP1=0.199575
+[2026-11-02 04:29:33] AUC2=0.804023 AP2=0.229827
+[2026-11-02 04:30:14] mAP@0.1=6.57%
+[2026-11-02 04:30:14] mAP@0.2=4.97%
+[2026-11-02 04:30:14] mAP@0.3=3.42%
+[2026-11-02 04:30:14] mAP@0.4=2.91%
+[2026-11-02 04:30:14] mAP@0.5=0.75%
+[2026-11-02 04:30:14] average_mAP=3.72%
+[2026-11-02 04:30:14] epoch=1 global_step=90 best_checkpoint_eligible=True
+[2026-11-02 04:30:15] saved_best={"AUC1": 0.780824864316715, "AP1": 0.1995749774650407, "AUC2": 0.8040227036893659, "AP2": 0.22982668644200702, "mAP": 3.7228085105813826, "epoch": 1, "global_step": 90}
+[2026-11-02 04:30:41] epoch=1/10 batch=100/125 loss=2.0335 loss1=0.5411 loss2=1.4729 loss3=0.0196 lr=2.00e-05 global_step=100 peak_vram=3.33GB
+[2026-11-02 04:30:41] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:30:41] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:30:54] AUC1=0.785812 AP1=0.202353
+[2026-11-02 04:30:54] AUC2=0.819275 AP2=0.241592
+[2026-11-02 04:31:35] mAP@0.1=7.49%
+[2026-11-02 04:31:35] mAP@0.2=5.44%
+[2026-11-02 04:31:35] mAP@0.3=4.13%
+[2026-11-02 04:31:35] mAP@0.4=3.38%
+[2026-11-02 04:31:35] mAP@0.5=2.80%
+[2026-11-02 04:31:35] average_mAP=4.65%
+[2026-11-02 04:31:35] epoch=1 global_step=100 best_checkpoint_eligible=True
+[2026-11-02 04:31:35] saved_best={"AUC1": 0.7858120051571718, "AP1": 0.20235323009890174, "AUC2": 0.8192747014321247, "AP2": 0.2415924899507442, "mAP": 4.649068779186619, "epoch": 1, "global_step": 100}
+[2026-11-02 04:32:02] epoch=1/10 batch=110/125 loss=1.9763 loss1=0.5254 loss2=1.4328 loss3=0.0180 lr=2.00e-05 global_step=110 peak_vram=3.33GB
+[2026-11-02 04:32:02] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:32:02] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:32:15] AUC1=0.791642 AP1=0.205544
+[2026-11-02 04:32:15] AUC2=0.825175 AP2=0.241549
+[2026-11-02 04:32:55] mAP@0.1=7.77%
+[2026-11-02 04:32:55] mAP@0.2=5.70%
+[2026-11-02 04:32:55] mAP@0.3=4.33%
+[2026-11-02 04:32:55] mAP@0.4=3.65%
+[2026-11-02 04:32:55] mAP@0.5=3.22%
+[2026-11-02 04:32:55] average_mAP=4.94%
+[2026-11-02 04:32:55] epoch=1 global_step=110 best_checkpoint_eligible=True
+[2026-11-02 04:32:56] saved_best={"AUC1": 0.7916422043660698, "AP1": 0.20554403171578503, "AUC2": 0.8251754641748204, "AP2": 0.24154881791605926, "mAP": 4.935180242154619, "epoch": 1, "global_step": 110}
+[2026-11-02 04:33:20] epoch=1/10 batch=120/125 loss=2.0009 loss1=0.5298 loss2=1.4542 loss3=0.0169 lr=2.00e-05 global_step=120 peak_vram=3.33GB
+[2026-11-02 04:33:20] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:33:20] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:33:32] AUC1=0.797351 AP1=0.208318
+[2026-11-02 04:33:32] AUC2=0.817568 AP2=0.229510
+[2026-11-02 04:34:12] mAP@0.1=7.31%
+[2026-11-02 04:34:12] mAP@0.2=5.73%
+[2026-11-02 04:34:12] mAP@0.3=4.36%
+[2026-11-02 04:34:12] mAP@0.4=3.54%
+[2026-11-02 04:34:12] mAP@0.5=1.10%
+[2026-11-02 04:34:12] average_mAP=4.41%
+[2026-11-02 04:34:12] epoch=1 global_step=120 best_checkpoint_eligible=True
+[2026-11-02 04:34:13] saved_best={"AUC1": 0.7973510543549254, "AP1": 0.20831777720829242, "AUC2": 0.8175677684495282, "AP2": 0.22950952780602324, "mAP": 4.407094320772515, "epoch": 1, "global_step": 120}
+[2026-11-02 04:34:27] epoch=1/10 batch=125/125 loss=1.9054 loss1=0.5071 loss2=1.3864 loss3=0.0119 lr=2.00e-05 global_step=125 peak_vram=3.33GB
+[2026-11-02 04:34:27] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:34:27] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:34:40] AUC1=0.800372 AP1=0.210238
+[2026-11-02 04:34:40] AUC2=0.819033 AP2=0.225848
+[2026-11-02 04:35:19] mAP@0.1=6.83%
+[2026-11-02 04:35:19] mAP@0.2=5.60%
+[2026-11-02 04:35:19] mAP@0.3=4.13%
+[2026-11-02 04:35:19] mAP@0.4=3.28%
+[2026-11-02 04:35:19] mAP@0.5=2.51%
+[2026-11-02 04:35:19] average_mAP=4.47%
+[2026-11-02 04:35:19] epoch=1 global_step=125 best_checkpoint_eligible=True
+[2026-11-02 04:35:20] saved_best={"AUC1": 0.8003715593425282, "AP1": 0.21023770658267704, "AUC2": 0.8190330021896273, "AP2": 0.2258475217115687, "mAP": 4.4714925337530165, "epoch": 1, "global_step": 125}
+[2026-11-02 04:35:20] epoch_summary=1/10 batches=125 avg_loss1=0.5907 avg_loss2=1.7389 avg_loss3=0.0494 avg_loss=2.3790 peak_vram=3.33GB
+[2026-11-02 04:35:21] completed_epoch=1 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 04:35:21] epoch=2 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2e-05]
+[2026-11-02 04:35:31] epoch=2/10 batch=10/125 loss=1.8488 loss1=0.5081 loss2=1.3291 loss3=0.0117 lr=2.00e-05 global_step=135 peak_vram=3.33GB
+[2026-11-02 04:35:31] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:35:31] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:35:43] AUC1=0.804834 AP1=0.213193
+[2026-11-02 04:35:43] AUC2=0.814701 AP2=0.218087
+[2026-11-02 04:36:23] mAP@0.1=7.14%
+[2026-11-02 04:36:23] mAP@0.2=6.34%
+[2026-11-02 04:36:23] mAP@0.3=4.88%
+[2026-11-02 04:36:23] mAP@0.4=4.10%
+[2026-11-02 04:36:23] mAP@0.5=2.27%
+[2026-11-02 04:36:23] average_mAP=4.95%
+[2026-11-02 04:36:23] epoch=2 global_step=135 best_checkpoint_eligible=True
+[2026-11-02 04:36:24] saved_best={"AUC1": 0.8048335519755339, "AP1": 0.213193392631081, "AUC2": 0.8147010876229597, "AP2": 0.2180871520037355, "mAP": 4.946077625385017, "epoch": 2, "global_step": 135}
+[2026-11-02 04:36:39] epoch=2/10 batch=20/125 loss=1.7630 loss1=0.4579 loss2=1.2936 loss3=0.0115 lr=2.00e-05 global_step=145 peak_vram=3.33GB
+[2026-11-02 04:36:39] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:36:39] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:36:52] AUC1=0.806877 AP1=0.214924
+[2026-11-02 04:36:52] AUC2=0.820641 AP2=0.224999
+[2026-11-02 04:37:31] mAP@0.1=9.25%
+[2026-11-02 04:37:31] mAP@0.2=8.43%
+[2026-11-02 04:37:31] mAP@0.3=6.87%
+[2026-11-02 04:37:31] mAP@0.4=5.91%
+[2026-11-02 04:37:31] mAP@0.5=2.11%
+[2026-11-02 04:37:31] average_mAP=6.52%
+[2026-11-02 04:37:31] epoch=2 global_step=145 best_checkpoint_eligible=True
+[2026-11-02 04:37:32] saved_best={"AUC1": 0.8068767379291445, "AP1": 0.21492383591246914, "AUC2": 0.820640727047525, "AP2": 0.22499881731416213, "mAP": 6.5154960384416825, "epoch": 2, "global_step": 145}
+[2026-11-02 04:37:44] epoch=2/10 batch=30/125 loss=1.8391 loss1=0.4556 loss2=1.3727 loss3=0.0108 lr=2.00e-05 global_step=155 peak_vram=3.33GB
+[2026-11-02 04:37:44] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:37:44] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:37:57] AUC1=0.809768 AP1=0.216005
+[2026-11-02 04:37:57] AUC2=0.829076 AP2=0.234163
+[2026-11-02 04:38:36] mAP@0.1=8.65%
+[2026-11-02 04:38:36] mAP@0.2=7.93%
+[2026-11-02 04:38:36] mAP@0.3=5.67%
+[2026-11-02 04:38:36] mAP@0.4=4.44%
+[2026-11-02 04:38:36] mAP@0.5=2.86%
+[2026-11-02 04:38:36] average_mAP=5.91%
+[2026-11-02 04:38:36] epoch=2 global_step=155 best_checkpoint_eligible=True
+[2026-11-02 04:38:37] saved_best={"AUC1": 0.8097677146778335, "AP1": 0.21600474471280423, "AUC2": 0.8290757608773787, "AP2": 0.23416259030250317, "mAP": 5.908394724574817, "epoch": 2, "global_step": 155}
+[2026-11-02 04:38:48] epoch=2/10 batch=40/125 loss=1.8398 loss1=0.4354 loss2=1.3950 loss3=0.0094 lr=2.00e-05 global_step=165 peak_vram=3.33GB
+[2026-11-02 04:38:48] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:38:48] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:39:01] AUC1=0.813866 AP1=0.217622
+[2026-11-02 04:39:01] AUC2=0.828901 AP2=0.240765
+[2026-11-02 04:39:41] mAP@0.1=8.03%
+[2026-11-02 04:39:41] mAP@0.2=6.92%
+[2026-11-02 04:39:41] mAP@0.3=5.27%
+[2026-11-02 04:39:41] mAP@0.4=3.99%
+[2026-11-02 04:39:41] mAP@0.5=2.93%
+[2026-11-02 04:39:41] average_mAP=5.43%
+[2026-11-02 04:39:41] epoch=2 global_step=165 best_checkpoint_eligible=True
+[2026-11-02 04:39:42] saved_best={"AUC1": 0.813866384258942, "AP1": 0.21762235862450713, "AUC2": 0.8289010808993663, "AP2": 0.2407646373537431, "mAP": 5.428311433162003, "epoch": 2, "global_step": 165}
+[2026-11-02 04:39:57] epoch=2/10 batch=50/125 loss=1.8886 loss1=0.4480 loss2=1.4327 loss3=0.0079 lr=2.00e-05 global_step=175 peak_vram=3.33GB
+[2026-11-02 04:39:57] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:39:57] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:40:09] AUC1=0.816901 AP1=0.218251
+[2026-11-02 04:40:09] AUC2=0.830394 AP2=0.242379
+[2026-11-02 04:40:49] mAP@0.1=8.87%
+[2026-11-02 04:40:49] mAP@0.2=7.48%
+[2026-11-02 04:40:49] mAP@0.3=6.04%
+[2026-11-02 04:40:49] mAP@0.4=4.66%
+[2026-11-02 04:40:49] mAP@0.5=1.41%
+[2026-11-02 04:40:49] average_mAP=5.69%
+[2026-11-02 04:40:49] epoch=2 global_step=175 best_checkpoint_eligible=True
+[2026-11-02 04:40:50] saved_best={"AUC1": 0.8169014364587586, "AP1": 0.21825062913047244, "AUC2": 0.8303940646603131, "AP2": 0.2423786287781457, "mAP": 5.693339949801372, "epoch": 2, "global_step": 175}
+[2026-11-02 04:41:04] epoch=2/10 batch=60/125 loss=1.5977 loss1=0.3335 loss2=1.2509 loss3=0.0133 lr=2.00e-05 global_step=185 peak_vram=3.33GB
+[2026-11-02 04:41:04] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:41:04] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:41:16] AUC1=0.817813 AP1=0.217994
+[2026-11-02 04:41:16] AUC2=0.837435 AP2=0.246554
+[2026-11-02 04:41:56] mAP@0.1=6.85%
+[2026-11-02 04:41:56] mAP@0.2=6.19%
+[2026-11-02 04:41:56] mAP@0.3=4.17%
+[2026-11-02 04:41:56] mAP@0.4=1.79%
+[2026-11-02 04:41:56] mAP@0.5=1.57%
+[2026-11-02 04:41:56] average_mAP=4.11%
+[2026-11-02 04:41:56] epoch=2 global_step=185 best_checkpoint_eligible=True
+[2026-11-02 04:41:57] saved_best={"AUC1": 0.8178133678246975, "AP1": 0.21799414000637277, "AUC2": 0.8374351023854469, "AP2": 0.24655436097104796, "mAP": 4.114653659495357, "epoch": 2, "global_step": 185}
+[2026-11-02 04:42:10] epoch=2/10 batch=70/125 loss=1.6461 loss1=0.3769 loss2=1.2590 loss3=0.0102 lr=2.00e-05 global_step=195 peak_vram=3.33GB
+[2026-11-02 04:42:10] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:42:10] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:42:22] AUC1=0.818243 AP1=0.217975
+[2026-11-02 04:42:22] AUC2=0.833937 AP2=0.247194
+[2026-11-02 04:43:02] mAP@0.1=8.02%
+[2026-11-02 04:43:02] mAP@0.2=7.12%
+[2026-11-02 04:43:02] mAP@0.3=5.50%
+[2026-11-02 04:43:02] mAP@0.4=4.37%
+[2026-11-02 04:43:02] mAP@0.5=2.74%
+[2026-11-02 04:43:02] average_mAP=5.55%
+[2026-11-02 04:43:02] epoch=2 global_step=195 best_checkpoint_eligible=True
+[2026-11-02 04:43:03] saved_best={"AUC1": 0.8182432699455185, "AP1": 0.2179747100023947, "AUC2": 0.8339368405518338, "AP2": 0.24719445824457517, "mAP": 5.5511394489694, "epoch": 2, "global_step": 195}
+[2026-11-02 04:43:19] epoch=2/10 batch=80/125 loss=1.5694 loss1=0.3162 loss2=1.2451 loss3=0.0081 lr=2.00e-05 global_step=205 peak_vram=3.33GB
+[2026-11-02 04:43:19] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:43:19] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:43:31] AUC1=0.820762 AP1=0.219909
+[2026-11-02 04:43:31] AUC2=0.834003 AP2=0.247236
+[2026-11-02 04:44:12] mAP@0.1=8.64%
+[2026-11-02 04:44:12] mAP@0.2=7.90%
+[2026-11-02 04:44:12] mAP@0.3=5.85%
+[2026-11-02 04:44:12] mAP@0.4=4.31%
+[2026-11-02 04:44:12] mAP@0.5=2.63%
+[2026-11-02 04:44:12] average_mAP=5.86%
+[2026-11-02 04:44:12] epoch=2 global_step=205 best_checkpoint_eligible=True
+[2026-11-02 04:44:13] saved_best={"AUC1": 0.8207624680879533, "AP1": 0.21990899208931675, "AUC2": 0.8340030238154436, "AP2": 0.24723618399291483, "mAP": 5.864573432772539, "epoch": 2, "global_step": 205}
+[2026-11-02 04:44:29] epoch=2/10 batch=90/125 loss=1.6148 loss1=0.3522 loss2=1.2538 loss3=0.0088 lr=2.00e-05 global_step=215 peak_vram=3.33GB
+[2026-11-02 04:44:29] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:44:29] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:44:42] AUC1=0.822871 AP1=0.221635
+[2026-11-02 04:44:42] AUC2=0.838277 AP2=0.247314
+[2026-11-02 04:45:23] mAP@0.1=8.35%
+[2026-11-02 04:45:23] mAP@0.2=7.59%
+[2026-11-02 04:45:23] mAP@0.3=5.89%
+[2026-11-02 04:45:23] mAP@0.4=4.58%
+[2026-11-02 04:45:23] mAP@0.5=2.91%
+[2026-11-02 04:45:23] average_mAP=5.87%
+[2026-11-02 04:45:23] epoch=2 global_step=215 best_checkpoint_eligible=True
+[2026-11-02 04:45:24] saved_best={"AUC1": 0.8228713438227815, "AP1": 0.2216353500358644, "AUC2": 0.8382772265198983, "AP2": 0.24731442687816124, "mAP": 5.865080649407679, "epoch": 2, "global_step": 215}
+[2026-11-02 04:45:44] epoch=2/10 batch=100/125 loss=1.6485 loss1=0.3186 loss2=1.3236 loss3=0.0063 lr=2.00e-05 global_step=225 peak_vram=3.33GB
+[2026-11-02 04:45:44] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:45:44] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:45:57] AUC1=0.824625 AP1=0.223242
+[2026-11-02 04:45:57] AUC2=0.837583 AP2=0.247081
+[2026-11-02 04:46:37] mAP@0.1=8.01%
+[2026-11-02 04:46:37] mAP@0.2=7.20%
+[2026-11-02 04:46:37] mAP@0.3=5.36%
+[2026-11-02 04:46:37] mAP@0.4=4.21%
+[2026-11-02 04:46:37] mAP@0.5=2.21%
+[2026-11-02 04:46:37] average_mAP=5.40%
+[2026-11-02 04:46:37] epoch=2 global_step=225 best_checkpoint_eligible=True
+[2026-11-02 04:46:38] saved_best={"AUC1": 0.8246249273408572, "AP1": 0.22324151114116575, "AUC2": 0.837582666872929, "AP2": 0.24708106767464375, "mAP": 5.397897589434436, "epoch": 2, "global_step": 225}
+[2026-11-02 04:47:01] epoch=2/10 batch=110/125 loss=1.6104 loss1=0.2583 loss2=1.3440 loss3=0.0081 lr=2.00e-05 global_step=235 peak_vram=3.33GB
+[2026-11-02 04:47:01] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:47:01] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:47:13] AUC1=0.827386 AP1=0.226825
+[2026-11-02 04:47:13] AUC2=0.840633 AP2=0.254079
+[2026-11-02 04:47:53] mAP@0.1=8.41%
+[2026-11-02 04:47:53] mAP@0.2=7.69%
+[2026-11-02 04:47:53] mAP@0.3=5.62%
+[2026-11-02 04:47:53] mAP@0.4=4.41%
+[2026-11-02 04:47:53] mAP@0.5=2.73%
+[2026-11-02 04:47:53] average_mAP=5.77%
+[2026-11-02 04:47:53] epoch=2 global_step=235 best_checkpoint_eligible=True
+[2026-11-02 04:47:54] saved_best={"AUC1": 0.8273855728412558, "AP1": 0.2268249016949819, "AUC2": 0.8406326419802871, "AP2": 0.254079270127835, "mAP": 5.773081230141558, "epoch": 2, "global_step": 235}
+[2026-11-02 04:48:16] epoch=2/10 batch=120/125 loss=1.6086 loss1=0.3055 loss2=1.2944 loss3=0.0087 lr=2.00e-05 global_step=245 peak_vram=3.33GB
+[2026-11-02 04:48:16] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:48:16] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:48:28] AUC1=0.828729 AP1=0.228339
+[2026-11-02 04:48:28] AUC2=0.838644 AP2=0.252349
+[2026-11-02 04:49:09] mAP@0.1=8.95%
+[2026-11-02 04:49:09] mAP@0.2=7.95%
+[2026-11-02 04:49:09] mAP@0.3=6.11%
+[2026-11-02 04:49:09] mAP@0.4=5.21%
+[2026-11-02 04:49:09] mAP@0.5=3.18%
+[2026-11-02 04:49:09] average_mAP=6.28%
+[2026-11-02 04:49:09] epoch=2 global_step=245 best_checkpoint_eligible=True
+[2026-11-02 04:49:10] saved_best={"AUC1": 0.8287291268902869, "AP1": 0.2283393721138824, "AUC2": 0.8386441342464274, "AP2": 0.2523492095662965, "mAP": 6.280735745891867, "epoch": 2, "global_step": 245}
+[2026-11-02 04:49:24] epoch=2/10 batch=125/125 loss=1.4682 loss1=0.2436 loss2=1.2057 loss3=0.0189 lr=2.00e-05 global_step=250 peak_vram=3.33GB
+[2026-11-02 04:49:24] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:49:24] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:49:36] AUC1=0.829671 AP1=0.229519
+[2026-11-02 04:49:36] AUC2=0.841930 AP2=0.257684
+[2026-11-02 04:50:17] mAP@0.1=10.08%
+[2026-11-02 04:50:17] mAP@0.2=9.08%
+[2026-11-02 04:50:17] mAP@0.3=7.16%
+[2026-11-02 04:50:17] mAP@0.4=4.51%
+[2026-11-02 04:50:17] mAP@0.5=4.25%
+[2026-11-02 04:50:17] average_mAP=7.02%
+[2026-11-02 04:50:17] epoch=2 global_step=250 best_checkpoint_eligible=True
+[2026-11-02 04:50:18] saved_best={"AUC1": 0.8296712155444199, "AP1": 0.22951881258055706, "AUC2": 0.8419299131266368, "AP2": 0.25768372959148256, "mAP": 7.0176901207677265, "epoch": 2, "global_step": 250}
+[2026-11-02 04:50:18] epoch_summary=2/10 batches=125 avg_loss1=0.3659 avg_loss2=1.3228 avg_loss3=0.0114 avg_loss=1.7002 peak_vram=3.33GB
+[2026-11-02 04:50:19] completed_epoch=2 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 04:50:19] epoch=3 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2e-05]
+[2026-11-02 04:50:28] epoch=3/10 batch=10/125 loss=1.5942 loss1=0.2747 loss2=1.3091 loss3=0.0104 lr=2.00e-05 global_step=260 peak_vram=3.33GB
+[2026-11-02 04:50:28] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:50:28] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:50:41] AUC1=0.831594 AP1=0.231936
+[2026-11-02 04:50:41] AUC2=0.840746 AP2=0.258138
+[2026-11-02 04:51:22] mAP@0.1=9.47%
+[2026-11-02 04:51:22] mAP@0.2=8.63%
+[2026-11-02 04:51:22] mAP@0.3=6.63%
+[2026-11-02 04:51:22] mAP@0.4=5.36%
+[2026-11-02 04:51:22] mAP@0.5=3.77%
+[2026-11-02 04:51:22] average_mAP=6.77%
+[2026-11-02 04:51:22] epoch=3 global_step=260 best_checkpoint_eligible=True
+[2026-11-02 04:51:23] saved_best={"AUC1": 0.8315944518218543, "AP1": 0.2319358771642855, "AUC2": 0.8407460239386908, "AP2": 0.25813825655357087, "mAP": 6.772551701028979, "epoch": 3, "global_step": 260}
+[2026-11-02 04:51:33] epoch=3/10 batch=20/125 loss=1.6399 loss1=0.3443 loss2=1.2881 loss3=0.0076 lr=2.00e-05 global_step=270 peak_vram=3.33GB
+[2026-11-02 04:51:33] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:51:33] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:51:45] AUC1=0.834031 AP1=0.235582
+[2026-11-02 04:51:45] AUC2=0.838459 AP2=0.255652
+[2026-11-02 04:52:26] mAP@0.1=9.85%
+[2026-11-02 04:52:26] mAP@0.2=9.23%
+[2026-11-02 04:52:26] mAP@0.3=7.16%
+[2026-11-02 04:52:26] mAP@0.4=5.84%
+[2026-11-02 04:52:26] mAP@0.5=3.79%
+[2026-11-02 04:52:26] average_mAP=7.18%
+[2026-11-02 04:52:26] epoch=3 global_step=270 best_checkpoint_eligible=True
+[2026-11-02 04:52:27] saved_best={"AUC1": 0.8340305351112881, "AP1": 0.23558226615826827, "AUC2": 0.8384590363685829, "AP2": 0.2556517467524554, "mAP": 7.175502825372656, "epoch": 3, "global_step": 270}
+[2026-11-02 04:52:36] epoch=3/10 batch=30/125 loss=1.4913 loss1=0.2166 loss2=1.2668 loss3=0.0079 lr=2.00e-05 global_step=280 peak_vram=3.33GB
+[2026-11-02 04:52:36] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:52:36] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:52:48] AUC1=0.835151 AP1=0.237440
+[2026-11-02 04:52:48] AUC2=0.838782 AP2=0.260311
+[2026-11-02 04:53:29] mAP@0.1=10.34%
+[2026-11-02 04:53:29] mAP@0.2=9.62%
+[2026-11-02 04:53:29] mAP@0.3=7.68%
+[2026-11-02 04:53:29] mAP@0.4=5.06%
+[2026-11-02 04:53:29] mAP@0.5=4.71%
+[2026-11-02 04:53:29] average_mAP=7.48%
+[2026-11-02 04:53:29] epoch=3 global_step=280 best_checkpoint_eligible=True
+[2026-11-02 04:53:30] saved_best={"AUC1": 0.835151496073285, "AP1": 0.23744003446302941, "AUC2": 0.8387822739152633, "AP2": 0.2603109148862415, "mAP": 7.4798449134263, "epoch": 3, "global_step": 280}
+[2026-11-02 04:53:40] epoch=3/10 batch=40/125 loss=1.4734 loss1=0.2950 loss2=1.1673 loss3=0.0111 lr=2.00e-05 global_step=290 peak_vram=3.33GB
+[2026-11-02 04:53:40] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:53:40] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:53:52] AUC1=0.836181 AP1=0.238933
+[2026-11-02 04:53:52] AUC2=0.838059 AP2=0.257112
+[2026-11-02 04:54:34] mAP@0.1=10.06%
+[2026-11-02 04:54:34] mAP@0.2=9.17%
+[2026-11-02 04:54:34] mAP@0.3=7.40%
+[2026-11-02 04:54:34] mAP@0.4=4.74%
+[2026-11-02 04:54:34] mAP@0.5=4.41%
+[2026-11-02 04:54:34] average_mAP=7.16%
+[2026-11-02 04:54:34] epoch=3 global_step=290 best_checkpoint_eligible=True
+[2026-11-02 04:54:35] saved_best={"AUC1": 0.8361814533217888, "AP1": 0.2389328838663153, "AUC2": 0.838059186815749, "AP2": 0.25711156456045825, "mAP": 7.157722760345672, "epoch": 3, "global_step": 290}
+[2026-11-02 04:54:44] epoch=3/10 batch=50/125 loss=1.4294 loss1=0.1958 loss2=1.2243 loss3=0.0093 lr=2.00e-05 global_step=300 peak_vram=3.33GB
+[2026-11-02 04:54:44] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:54:44] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:54:56] AUC1=0.837386 AP1=0.240358
+[2026-11-02 04:54:56] AUC2=0.840787 AP2=0.257728
+[2026-11-02 04:55:38] mAP@0.1=10.64%
+[2026-11-02 04:55:38] mAP@0.2=8.87%
+[2026-11-02 04:55:38] mAP@0.3=7.32%
+[2026-11-02 04:55:38] mAP@0.4=4.91%
+[2026-11-02 04:55:38] mAP@0.5=4.72%
+[2026-11-02 04:55:38] average_mAP=7.29%
+[2026-11-02 04:55:38] epoch=3 global_step=300 best_checkpoint_eligible=True
+[2026-11-02 04:55:39] saved_best={"AUC1": 0.8373861090828547, "AP1": 0.2403581122691158, "AUC2": 0.8407873522781542, "AP2": 0.2577283396333038, "mAP": 7.292327436895924, "epoch": 3, "global_step": 300}
+[2026-11-02 04:55:48] epoch=3/10 batch=60/125 loss=1.4269 loss1=0.2923 loss2=1.1252 loss3=0.0094 lr=2.00e-05 global_step=310 peak_vram=3.33GB
+[2026-11-02 04:55:48] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:55:48] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:56:00] AUC1=0.838453 AP1=0.242016
+[2026-11-02 04:56:00] AUC2=0.840722 AP2=0.253034
+[2026-11-02 04:56:42] mAP@0.1=10.34%
+[2026-11-02 04:56:42] mAP@0.2=9.25%
+[2026-11-02 04:56:42] mAP@0.3=7.07%
+[2026-11-02 04:56:42] mAP@0.4=5.98%
+[2026-11-02 04:56:42] mAP@0.5=4.05%
+[2026-11-02 04:56:42] average_mAP=7.34%
+[2026-11-02 04:56:42] epoch=3 global_step=310 best_checkpoint_eligible=True
+[2026-11-02 04:56:42] saved_best={"AUC1": 0.8384526691946408, "AP1": 0.24201634447076112, "AUC2": 0.8407224918253737, "AP2": 0.25303448499679937, "mAP": 7.336937097219712, "epoch": 3, "global_step": 310}
+[2026-11-02 04:56:51] epoch=3/10 batch=70/125 loss=1.4850 loss1=0.2310 loss2=1.2432 loss3=0.0108 lr=2.00e-05 global_step=320 peak_vram=3.33GB
+[2026-11-02 04:56:51] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:56:51] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:57:04] AUC1=0.839355 AP1=0.242996
+[2026-11-02 04:57:04] AUC2=0.835475 AP2=0.248510
+[2026-11-02 04:57:45] mAP@0.1=9.33%
+[2026-11-02 04:57:45] mAP@0.2=7.55%
+[2026-11-02 04:57:45] mAP@0.3=5.85%
+[2026-11-02 04:57:45] mAP@0.4=4.71%
+[2026-11-02 04:57:45] mAP@0.5=3.64%
+[2026-11-02 04:57:45] average_mAP=6.22%
+[2026-11-02 04:57:45] epoch=3 global_step=320 best_checkpoint_eligible=True
+[2026-11-02 04:57:46] saved_best={"AUC1": 0.8393551897355188, "AP1": 0.24299623087439165, "AUC2": 0.835475339885094, "AP2": 0.24851043251274293, "mAP": 6.217413867624408, "epoch": 3, "global_step": 320}
+[2026-11-02 04:57:55] epoch=3/10 batch=80/125 loss=1.3384 loss1=0.2289 loss2=1.1002 loss3=0.0094 lr=2.00e-05 global_step=330 peak_vram=3.33GB
+[2026-11-02 04:57:55] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:57:55] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:58:07] AUC1=0.840943 AP1=0.245068
+[2026-11-02 04:58:07] AUC2=0.836504 AP2=0.248871
+[2026-11-02 04:58:48] mAP@0.1=10.22%
+[2026-11-02 04:58:48] mAP@0.2=8.32%
+[2026-11-02 04:58:48] mAP@0.3=6.86%
+[2026-11-02 04:58:48] mAP@0.4=5.82%
+[2026-11-02 04:58:48] mAP@0.5=4.48%
+[2026-11-02 04:58:48] average_mAP=7.14%
+[2026-11-02 04:58:48] epoch=3 global_step=330 best_checkpoint_eligible=True
+[2026-11-02 04:58:49] saved_best={"AUC1": 0.8409430766012488, "AP1": 0.24506764113441842, "AUC2": 0.8365044010807807, "AP2": 0.24887076076573783, "mAP": 7.142155797120273, "epoch": 3, "global_step": 330}
+[2026-11-02 04:58:58] epoch=3/10 batch=90/125 loss=1.2904 loss1=0.2360 loss2=1.0426 loss3=0.0117 lr=2.00e-05 global_step=340 peak_vram=3.33GB
+[2026-11-02 04:58:58] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 04:58:58] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 04:59:11] AUC1=0.841060 AP1=0.244352
+[2026-11-02 04:59:11] AUC2=0.835384 AP2=0.245226
+[2026-11-02 04:59:52] mAP@0.1=9.58%
+[2026-11-02 04:59:52] mAP@0.2=8.80%
+[2026-11-02 04:59:52] mAP@0.3=7.33%
+[2026-11-02 04:59:52] mAP@0.4=6.01%
+[2026-11-02 04:59:52] mAP@0.5=4.37%
+[2026-11-02 04:59:52] average_mAP=7.22%
+[2026-11-02 04:59:52] epoch=3 global_step=340 best_checkpoint_eligible=True
+[2026-11-02 04:59:52] saved_best={"AUC1": 0.8410598653026048, "AP1": 0.24435196919894298, "AUC2": 0.8353842535075078, "AP2": 0.2452260397641765, "mAP": 7.21829978981488, "epoch": 3, "global_step": 340}
+[2026-11-02 05:00:01] epoch=3/10 batch=100/125 loss=1.4321 loss1=0.2156 loss2=1.2037 loss3=0.0128 lr=2.00e-05 global_step=350 peak_vram=3.33GB
+[2026-11-02 05:00:01] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:00:01] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:00:14] AUC1=0.841882 AP1=0.244709
+[2026-11-02 05:00:14] AUC2=0.840485 AP2=0.254267
+[2026-11-02 05:00:55] mAP@0.1=8.55%
+[2026-11-02 05:00:55] mAP@0.2=7.54%
+[2026-11-02 05:00:55] mAP@0.3=6.21%
+[2026-11-02 05:00:55] mAP@0.4=4.93%
+[2026-11-02 05:00:55] mAP@0.5=4.18%
+[2026-11-02 05:00:55] average_mAP=6.28%
+[2026-11-02 05:00:55] epoch=3 global_step=350 best_checkpoint_eligible=True
+[2026-11-02 05:00:56] saved_best={"AUC1": 0.8418817102299269, "AP1": 0.24470920753393982, "AUC2": 0.8404847972504099, "AP2": 0.2542673489959483, "mAP": 6.2815023271515065, "epoch": 3, "global_step": 350}
+[2026-11-02 05:01:05] epoch=3/10 batch=110/125 loss=1.2272 loss1=0.1439 loss2=1.0732 loss3=0.0101 lr=2.00e-05 global_step=360 peak_vram=3.33GB
+[2026-11-02 05:01:05] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:01:05] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:01:17] AUC1=0.843763 AP1=0.247707
+[2026-11-02 05:01:17] AUC2=0.837790 AP2=0.245407
+[2026-11-02 05:01:58] mAP@0.1=9.23%
+[2026-11-02 05:01:58] mAP@0.2=7.47%
+[2026-11-02 05:01:58] mAP@0.3=6.18%
+[2026-11-02 05:01:58] mAP@0.4=5.31%
+[2026-11-02 05:01:58] mAP@0.5=4.36%
+[2026-11-02 05:01:58] average_mAP=6.51%
+[2026-11-02 05:01:58] epoch=3 global_step=360 best_checkpoint_eligible=True
+[2026-11-02 05:01:59] saved_best={"AUC1": 0.8437625831059563, "AP1": 0.24770737006757942, "AUC2": 0.8377899886028828, "AP2": 0.2454070443430474, "mAP": 6.510859215586277, "epoch": 3, "global_step": 360}
+[2026-11-02 05:02:08] epoch=3/10 batch=120/125 loss=1.2858 loss1=0.1892 loss2=1.0873 loss3=0.0094 lr=2.00e-05 global_step=370 peak_vram=3.33GB
+[2026-11-02 05:02:08] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:02:08] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:02:20] AUC1=0.843948 AP1=0.248324
+[2026-11-02 05:02:20] AUC2=0.833153 AP2=0.239183
+[2026-11-02 05:03:01] mAP@0.1=9.29%
+[2026-11-02 05:03:01] mAP@0.2=7.28%
+[2026-11-02 05:03:01] mAP@0.3=6.19%
+[2026-11-02 05:03:01] mAP@0.4=5.35%
+[2026-11-02 05:03:01] mAP@0.5=3.94%
+[2026-11-02 05:03:01] average_mAP=6.41%
+[2026-11-02 05:03:01] epoch=3 global_step=370 best_checkpoint_eligible=True
+[2026-11-02 05:03:01] saved_best={"AUC1": 0.8439477491909446, "AP1": 0.24832377351040394, "AUC2": 0.8331527211254843, "AP2": 0.23918284085160502, "mAP": 6.409108503601712, "epoch": 3, "global_step": 370}
+[2026-11-02 05:03:06] epoch=3/10 batch=125/125 loss=1.2564 loss1=0.1797 loss2=1.0631 loss3=0.0136 lr=2.00e-05 global_step=375 peak_vram=3.33GB
+[2026-11-02 05:03:06] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:03:06] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:03:18] AUC1=0.844148 AP1=0.248891
+[2026-11-02 05:03:18] AUC2=0.841673 AP2=0.247273
+[2026-11-02 05:03:59] mAP@0.1=9.60%
+[2026-11-02 05:03:59] mAP@0.2=8.63%
+[2026-11-02 05:03:59] mAP@0.3=7.01%
+[2026-11-02 05:03:59] mAP@0.4=5.87%
+[2026-11-02 05:03:59] mAP@0.5=3.83%
+[2026-11-02 05:03:59] average_mAP=6.99%
+[2026-11-02 05:03:59] epoch=3 global_step=375 best_checkpoint_eligible=True
+[2026-11-02 05:04:00] saved_best={"AUC1": 0.8441477873061345, "AP1": 0.24889104371343523, "AUC2": 0.8416729345572027, "AP2": 0.2472725267753979, "mAP": 6.988065497294447, "epoch": 3, "global_step": 375}
+[2026-11-02 05:04:00] epoch_summary=3/10 batches=125 avg_loss1=0.2319 avg_loss2=1.1727 avg_loss3=0.0115 avg_loss=1.4162 peak_vram=3.33GB
+[2026-11-02 05:04:01] completed_epoch=3 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 05:04:01] epoch=4 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2e-05]
+[2026-11-02 05:04:11] epoch=4/10 batch=10/125 loss=1.3023 loss1=0.1626 loss2=1.1272 loss3=0.0126 lr=2.00e-05 global_step=385 peak_vram=3.33GB
+[2026-11-02 05:04:11] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:04:11] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:04:23] AUC1=0.844379 AP1=0.249273
+[2026-11-02 05:04:23] AUC2=0.842368 AP2=0.254627
+[2026-11-02 05:05:05] mAP@0.1=8.93%
+[2026-11-02 05:05:05] mAP@0.2=7.45%
+[2026-11-02 05:05:05] mAP@0.3=5.74%
+[2026-11-02 05:05:05] mAP@0.4=4.79%
+[2026-11-02 05:05:05] mAP@0.5=3.42%
+[2026-11-02 05:05:05] average_mAP=6.07%
+[2026-11-02 05:05:05] epoch=4 global_step=385 best_checkpoint_eligible=True
+[2026-11-02 05:05:05] saved_best={"AUC1": 0.8443791549271299, "AP1": 0.24927277733535624, "AUC2": 0.842367812257049, "AP2": 0.2546265691892434, "mAP": 6.066374860491387, "epoch": 4, "global_step": 385}
+[2026-11-02 05:05:14] epoch=4/10 batch=20/125 loss=1.1477 loss1=0.1318 loss2=1.0064 loss3=0.0096 lr=2.00e-05 global_step=395 peak_vram=3.33GB
+[2026-11-02 05:05:14] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:05:14] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:05:27] AUC1=0.845048 AP1=0.249901
+[2026-11-02 05:05:27] AUC2=0.843141 AP2=0.253186
+[2026-11-02 05:06:08] mAP@0.1=9.44%
+[2026-11-02 05:06:08] mAP@0.2=7.07%
+[2026-11-02 05:06:08] mAP@0.3=5.27%
+[2026-11-02 05:06:08] mAP@0.4=4.53%
+[2026-11-02 05:06:08] mAP@0.5=3.41%
+[2026-11-02 05:06:08] average_mAP=5.94%
+[2026-11-02 05:06:08] epoch=4 global_step=395 best_checkpoint_eligible=True
+[2026-11-02 05:06:09] saved_best={"AUC1": 0.8450482540335333, "AP1": 0.24990060153515106, "AUC2": 0.8431406336704625, "AP2": 0.2531858264355874, "mAP": 5.942790799584679, "epoch": 4, "global_step": 395}
+[2026-11-02 05:06:18] epoch=4/10 batch=30/125 loss=1.1822 loss1=0.1505 loss2=1.0213 loss3=0.0104 lr=2.00e-05 global_step=405 peak_vram=3.33GB
+[2026-11-02 05:06:18] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:06:18] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:06:31] AUC1=0.846204 AP1=0.251422
+[2026-11-02 05:06:31] AUC2=0.848224 AP2=0.253792
+[2026-11-02 05:07:12] mAP@0.1=9.30%
+[2026-11-02 05:07:12] mAP@0.2=7.41%
+[2026-11-02 05:07:12] mAP@0.3=5.51%
+[2026-11-02 05:07:12] mAP@0.4=4.51%
+[2026-11-02 05:07:12] mAP@0.5=3.51%
+[2026-11-02 05:07:12] average_mAP=6.05%
+[2026-11-02 05:07:12] epoch=4 global_step=405 best_checkpoint_eligible=True
+[2026-11-02 05:07:13] saved_best={"AUC1": 0.8462041069345076, "AP1": 0.2514216500124163, "AUC2": 0.848223580896994, "AP2": 0.25379210724885315, "mAP": 6.047992815000486, "epoch": 4, "global_step": 405}
+[2026-11-02 05:07:22] epoch=4/10 batch=40/125 loss=1.3332 loss1=0.2184 loss2=1.1046 loss3=0.0102 lr=2.00e-05 global_step=415 peak_vram=3.33GB
+[2026-11-02 05:07:22] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:07:22] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:07:34] AUC1=0.845757 AP1=0.250930
+[2026-11-02 05:07:34] AUC2=0.838450 AP2=0.241732
+[2026-11-02 05:08:15] mAP@0.1=9.66%
+[2026-11-02 05:08:15] mAP@0.2=7.44%
+[2026-11-02 05:08:15] mAP@0.3=6.10%
+[2026-11-02 05:08:15] mAP@0.4=4.80%
+[2026-11-02 05:08:15] mAP@0.5=2.85%
+[2026-11-02 05:08:15] average_mAP=6.17%
+[2026-11-02 05:08:15] epoch=4 global_step=415 best_checkpoint_eligible=True
+[2026-11-02 05:08:23] epoch=4/10 batch=50/125 loss=1.4143 loss1=0.2131 loss2=1.1900 loss3=0.0112 lr=2.00e-05 global_step=425 peak_vram=3.33GB
+[2026-11-02 05:08:23] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:08:23] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:08:36] AUC1=0.846962 AP1=0.253398
+[2026-11-02 05:08:36] AUC2=0.840904 AP2=0.243647
+[2026-11-02 05:09:16] mAP@0.1=9.28%
+[2026-11-02 05:09:16] mAP@0.2=8.10%
+[2026-11-02 05:09:16] mAP@0.3=5.75%
+[2026-11-02 05:09:16] mAP@0.4=4.54%
+[2026-11-02 05:09:16] mAP@0.5=3.21%
+[2026-11-02 05:09:16] average_mAP=6.17%
+[2026-11-02 05:09:16] epoch=4 global_step=425 best_checkpoint_eligible=True
+[2026-11-02 05:09:17] saved_best={"AUC1": 0.8469615253028635, "AP1": 0.2533984714178939, "AUC2": 0.8409042565424292, "AP2": 0.2436472149583882, "mAP": 6.174583535620789, "epoch": 4, "global_step": 425}
+[2026-11-02 05:09:26] epoch=4/10 batch=60/125 loss=1.3119 loss1=0.1748 loss2=1.1221 loss3=0.0150 lr=2.00e-05 global_step=435 peak_vram=3.33GB
+[2026-11-02 05:09:26] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:09:26] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:09:38] AUC1=0.847526 AP1=0.254139
+[2026-11-02 05:09:38] AUC2=0.841448 AP2=0.240473
+[2026-11-02 05:10:19] mAP@0.1=8.42%
+[2026-11-02 05:10:19] mAP@0.2=6.80%
+[2026-11-02 05:10:19] mAP@0.3=5.33%
+[2026-11-02 05:10:19] mAP@0.4=3.58%
+[2026-11-02 05:10:19] mAP@0.5=2.39%
+[2026-11-02 05:10:19] average_mAP=5.30%
+[2026-11-02 05:10:19] epoch=4 global_step=435 best_checkpoint_eligible=True
+[2026-11-02 05:10:19] saved_best={"AUC1": 0.847526073051838, "AP1": 0.25413879413661145, "AUC2": 0.8414481814537184, "AP2": 0.2404730854216635, "mAP": 5.301915930100559, "epoch": 4, "global_step": 435}
+[2026-11-02 05:10:28] epoch=4/10 batch=70/125 loss=1.5074 loss1=0.2912 loss2=1.2022 loss3=0.0141 lr=2.00e-05 global_step=445 peak_vram=3.33GB
+[2026-11-02 05:10:28] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:10:28] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:10:40] AUC1=0.848722 AP1=0.255983
+[2026-11-02 05:10:40] AUC2=0.844886 AP2=0.246859
+[2026-11-02 05:11:21] mAP@0.1=9.11%
+[2026-11-02 05:11:21] mAP@0.2=6.76%
+[2026-11-02 05:11:21] mAP@0.3=5.30%
+[2026-11-02 05:11:21] mAP@0.4=4.47%
+[2026-11-02 05:11:21] mAP@0.5=3.37%
+[2026-11-02 05:11:21] average_mAP=5.80%
+[2026-11-02 05:11:21] epoch=4 global_step=445 best_checkpoint_eligible=True
+[2026-11-02 05:11:22] saved_best={"AUC1": 0.8487218586406649, "AP1": 0.2559826459638518, "AUC2": 0.8448862725390507, "AP2": 0.24685948212754177, "mAP": 5.801259989347675, "epoch": 4, "global_step": 445}
+[2026-11-02 05:11:31] epoch=4/10 batch=80/125 loss=1.1884 loss1=0.2067 loss2=0.9735 loss3=0.0082 lr=2.00e-05 global_step=455 peak_vram=3.33GB
+[2026-11-02 05:11:31] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:11:31] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:11:43] AUC1=0.848536 AP1=0.255944
+[2026-11-02 05:11:43] AUC2=0.843185 AP2=0.243823
+[2026-11-02 05:12:24] mAP@0.1=8.35%
+[2026-11-02 05:12:24] mAP@0.2=6.59%
+[2026-11-02 05:12:24] mAP@0.3=5.53%
+[2026-11-02 05:12:24] mAP@0.4=3.80%
+[2026-11-02 05:12:24] mAP@0.5=2.84%
+[2026-11-02 05:12:24] average_mAP=5.42%
+[2026-11-02 05:12:24] epoch=4 global_step=455 best_checkpoint_eligible=True
+[2026-11-02 05:12:33] epoch=4/10 batch=90/125 loss=1.2293 loss1=0.1699 loss2=1.0496 loss3=0.0098 lr=2.00e-05 global_step=465 peak_vram=3.33GB
+[2026-11-02 05:12:33] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:12:33] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:12:45] AUC1=0.849492 AP1=0.258028
+[2026-11-02 05:12:45] AUC2=0.845167 AP2=0.246348
+[2026-11-02 05:13:26] mAP@0.1=7.83%
+[2026-11-02 05:13:26] mAP@0.2=5.97%
+[2026-11-02 05:13:26] mAP@0.3=4.61%
+[2026-11-02 05:13:26] mAP@0.4=3.54%
+[2026-11-02 05:13:26] mAP@0.5=2.31%
+[2026-11-02 05:13:26] average_mAP=4.85%
+[2026-11-02 05:13:26] epoch=4 global_step=465 best_checkpoint_eligible=True
+[2026-11-02 05:13:26] saved_best={"AUC1": 0.8494918596516132, "AP1": 0.25802849360841607, "AUC2": 0.8451674928170463, "AP2": 0.24634804835583146, "mAP": 4.850129991198272, "epoch": 4, "global_step": 465}
+[2026-11-02 05:13:36] epoch=4/10 batch=100/125 loss=1.1472 loss1=0.1678 loss2=0.9696 loss3=0.0098 lr=2.00e-05 global_step=475 peak_vram=3.33GB
+[2026-11-02 05:13:36] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:13:36] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:13:48] AUC1=0.849720 AP1=0.258407
+[2026-11-02 05:13:48] AUC2=0.845636 AP2=0.245902
+[2026-11-02 05:14:28] mAP@0.1=7.23%
+[2026-11-02 05:14:28] mAP@0.2=5.70%
+[2026-11-02 05:14:28] mAP@0.3=4.11%
+[2026-11-02 05:14:28] mAP@0.4=3.23%
+[2026-11-02 05:14:28] mAP@0.5=2.29%
+[2026-11-02 05:14:28] average_mAP=4.51%
+[2026-11-02 05:14:28] epoch=4 global_step=475 best_checkpoint_eligible=True
+[2026-11-02 05:14:29] saved_best={"AUC1": 0.8497201950202378, "AP1": 0.25840691596527365, "AUC2": 0.8456356279148174, "AP2": 0.24590155799595698, "mAP": 4.512319740327234, "epoch": 4, "global_step": 475}
+[2026-11-02 05:14:38] epoch=4/10 batch=110/125 loss=1.2295 loss1=0.2197 loss2=0.9991 loss3=0.0107 lr=2.00e-05 global_step=485 peak_vram=3.33GB
+[2026-11-02 05:14:38] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:14:38] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:14:51] AUC1=0.850201 AP1=0.259355
+[2026-11-02 05:14:51] AUC2=0.843620 AP2=0.242055
+[2026-11-02 05:15:31] mAP@0.1=8.31%
+[2026-11-02 05:15:31] mAP@0.2=6.08%
+[2026-11-02 05:15:31] mAP@0.3=4.58%
+[2026-11-02 05:15:31] mAP@0.4=3.20%
+[2026-11-02 05:15:31] mAP@0.5=2.33%
+[2026-11-02 05:15:31] average_mAP=4.90%
+[2026-11-02 05:15:31] epoch=4 global_step=485 best_checkpoint_eligible=True
+[2026-11-02 05:15:32] saved_best={"AUC1": 0.850200833062037, "AP1": 0.25935497783212996, "AUC2": 0.8436201563030459, "AP2": 0.24205468321729132, "mAP": 4.90172957200672, "epoch": 4, "global_step": 485}
+[2026-11-02 05:15:41] epoch=4/10 batch=120/125 loss=1.0736 loss1=0.1764 loss2=0.8856 loss3=0.0117 lr=2.00e-05 global_step=495 peak_vram=3.33GB
+[2026-11-02 05:15:41] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:15:41] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:15:54] AUC1=0.850551 AP1=0.260253
+[2026-11-02 05:15:54] AUC2=0.846883 AP2=0.248548
+[2026-11-02 05:16:34] mAP@0.1=9.14%
+[2026-11-02 05:16:34] mAP@0.2=7.09%
+[2026-11-02 05:16:34] mAP@0.3=5.62%
+[2026-11-02 05:16:34] mAP@0.4=3.60%
+[2026-11-02 05:16:34] mAP@0.5=2.69%
+[2026-11-02 05:16:34] average_mAP=5.63%
+[2026-11-02 05:16:34] epoch=4 global_step=495 best_checkpoint_eligible=True
+[2026-11-02 05:16:35] saved_best={"AUC1": 0.8505508198565408, "AP1": 0.2602525612368957, "AUC2": 0.8468830029406473, "AP2": 0.2485475750544952, "mAP": 5.628472903642483, "epoch": 4, "global_step": 495}
+[2026-11-02 05:16:39] epoch=4/10 batch=125/125 loss=1.2338 loss1=0.1810 loss2=1.0450 loss3=0.0078 lr=2.00e-05 global_step=500 peak_vram=3.33GB
+[2026-11-02 05:16:39] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:16:39] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:16:52] AUC1=0.850541 AP1=0.260567
+[2026-11-02 05:16:52] AUC2=0.843776 AP2=0.243783
+[2026-11-02 05:17:32] mAP@0.1=8.22%
+[2026-11-02 05:17:32] mAP@0.2=6.64%
+[2026-11-02 05:17:32] mAP@0.3=5.19%
+[2026-11-02 05:17:32] mAP@0.4=3.39%
+[2026-11-02 05:17:32] mAP@0.5=2.28%
+[2026-11-02 05:17:32] average_mAP=5.15%
+[2026-11-02 05:17:32] epoch=4 global_step=500 best_checkpoint_eligible=True
+[2026-11-02 05:17:32] epoch_summary=4/10 batches=125 avg_loss1=0.1970 avg_loss2=1.0664 avg_loss3=0.0112 avg_loss=1.2746 peak_vram=3.33GB
+[2026-11-02 05:17:33] completed_epoch=4 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 05:17:33] epoch=5 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2.0000000000000003e-06]
+[2026-11-02 05:17:42] epoch=5/10 batch=10/125 loss=1.1123 loss1=0.1762 loss2=0.9266 loss3=0.0094 lr=2.00e-06 global_step=510 peak_vram=3.33GB
+[2026-11-02 05:17:42] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:17:42] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:17:54] AUC1=0.850657 AP1=0.260759
+[2026-11-02 05:17:54] AUC2=0.844549 AP2=0.244767
+[2026-11-02 05:18:34] mAP@0.1=8.09%
+[2026-11-02 05:18:34] mAP@0.2=6.51%
+[2026-11-02 05:18:34] mAP@0.3=5.02%
+[2026-11-02 05:18:34] mAP@0.4=3.27%
+[2026-11-02 05:18:34] mAP@0.5=2.29%
+[2026-11-02 05:18:34] average_mAP=5.03%
+[2026-11-02 05:18:34] epoch=5 global_step=510 best_checkpoint_eligible=True
+[2026-11-02 05:18:35] saved_best={"AUC1": 0.850656642591423, "AP1": 0.2607589087516068, "AUC2": 0.8445486606148346, "AP2": 0.24476691268684597, "mAP": 5.0348358829491024, "epoch": 5, "global_step": 510}
+[2026-11-02 05:18:43] epoch=5/10 batch=20/125 loss=1.0680 loss1=0.1654 loss2=0.8933 loss3=0.0093 lr=2.00e-06 global_step=520 peak_vram=3.33GB
+[2026-11-02 05:18:43] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:18:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:18:56] AUC1=0.850753 AP1=0.260888
+[2026-11-02 05:18:56] AUC2=0.845384 AP2=0.246226
+[2026-11-02 05:19:36] mAP@0.1=8.00%
+[2026-11-02 05:19:36] mAP@0.2=6.43%
+[2026-11-02 05:19:36] mAP@0.3=4.98%
+[2026-11-02 05:19:36] mAP@0.4=3.45%
+[2026-11-02 05:19:36] mAP@0.5=2.23%
+[2026-11-02 05:19:36] average_mAP=5.02%
+[2026-11-02 05:19:36] epoch=5 global_step=520 best_checkpoint_eligible=True
+[2026-11-02 05:19:36] saved_best={"AUC1": 0.8507526185686298, "AP1": 0.26088758415625857, "AUC2": 0.8453839755263278, "AP2": 0.246226214119753, "mAP": 5.019372438598339, "epoch": 5, "global_step": 520}
+[2026-11-02 05:19:45] epoch=5/10 batch=30/125 loss=1.1196 loss1=0.1590 loss2=0.9507 loss3=0.0100 lr=2.00e-06 global_step=530 peak_vram=3.33GB
+[2026-11-02 05:19:45] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:19:45] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:19:57] AUC1=0.850763 AP1=0.260889
+[2026-11-02 05:19:57] AUC2=0.845618 AP2=0.246483
+[2026-11-02 05:20:37] mAP@0.1=8.06%
+[2026-11-02 05:20:37] mAP@0.2=6.51%
+[2026-11-02 05:20:37] mAP@0.3=5.01%
+[2026-11-02 05:20:37] mAP@0.4=3.45%
+[2026-11-02 05:20:37] mAP@0.5=2.24%
+[2026-11-02 05:20:37] average_mAP=5.06%
+[2026-11-02 05:20:37] epoch=5 global_step=530 best_checkpoint_eligible=True
+[2026-11-02 05:20:38] saved_best={"AUC1": 0.8507627252733684, "AP1": 0.2608892537592221, "AUC2": 0.8456181845865023, "AP2": 0.24648338554581334, "mAP": 5.055576158863204, "epoch": 5, "global_step": 530}
+[2026-11-02 05:20:47] epoch=5/10 batch=40/125 loss=1.2378 loss1=0.1312 loss2=1.0968 loss3=0.0098 lr=2.00e-06 global_step=540 peak_vram=3.33GB
+[2026-11-02 05:20:47] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:20:47] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:20:59] AUC1=0.850768 AP1=0.260901
+[2026-11-02 05:20:59] AUC2=0.845515 AP2=0.246558
+[2026-11-02 05:21:40] mAP@0.1=7.99%
+[2026-11-02 05:21:40] mAP@0.2=6.56%
+[2026-11-02 05:21:40] mAP@0.3=5.08%
+[2026-11-02 05:21:40] mAP@0.4=3.46%
+[2026-11-02 05:21:40] mAP@0.5=2.24%
+[2026-11-02 05:21:40] average_mAP=5.07%
+[2026-11-02 05:21:40] epoch=5 global_step=540 best_checkpoint_eligible=True
+[2026-11-02 05:21:40] saved_best={"AUC1": 0.8507676986491546, "AP1": 0.2609009363520076, "AUC2": 0.8455145821980303, "AP2": 0.2465577424861696, "mAP": 5.066219874059941, "epoch": 5, "global_step": 540}
+[2026-11-02 05:21:49] epoch=5/10 batch=50/125 loss=1.0845 loss1=0.1513 loss2=0.9244 loss3=0.0088 lr=2.00e-06 global_step=550 peak_vram=3.33GB
+[2026-11-02 05:21:49] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:21:49] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:22:02] AUC1=0.850783 AP1=0.260983
+[2026-11-02 05:22:02] AUC2=0.845263 AP2=0.246836
+[2026-11-02 05:22:41] mAP@0.1=7.81%
+[2026-11-02 05:22:41] mAP@0.2=6.20%
+[2026-11-02 05:22:41] mAP@0.3=4.80%
+[2026-11-02 05:22:41] mAP@0.4=3.17%
+[2026-11-02 05:22:41] mAP@0.5=2.17%
+[2026-11-02 05:22:41] average_mAP=4.83%
+[2026-11-02 05:22:41] epoch=5 global_step=550 best_checkpoint_eligible=True
+[2026-11-02 05:22:42] saved_best={"AUC1": 0.850782806994868, "AP1": 0.26098295501682944, "AUC2": 0.845262691640574, "AP2": 0.24683558315336668, "mAP": 4.82920818045425, "epoch": 5, "global_step": 550}
+[2026-11-02 05:22:51] epoch=5/10 batch=60/125 loss=1.2426 loss1=0.2497 loss2=0.9844 loss3=0.0086 lr=2.00e-06 global_step=560 peak_vram=3.33GB
+[2026-11-02 05:22:51] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:22:51] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:23:03] AUC1=0.850813 AP1=0.261053
+[2026-11-02 05:23:03] AUC2=0.845126 AP2=0.246615
+[2026-11-02 05:23:44] mAP@0.1=7.80%
+[2026-11-02 05:23:44] mAP@0.2=6.21%
+[2026-11-02 05:23:44] mAP@0.3=4.75%
+[2026-11-02 05:23:44] mAP@0.4=3.13%
+[2026-11-02 05:23:44] mAP@0.5=2.15%
+[2026-11-02 05:23:44] average_mAP=4.81%
+[2026-11-02 05:23:44] epoch=5 global_step=560 best_checkpoint_eligible=True
+[2026-11-02 05:23:44] saved_best={"AUC1": 0.8508133653707232, "AP1": 0.2610530566092729, "AUC2": 0.8451257403144077, "AP2": 0.24661476476100264, "mAP": 4.80794322032863, "epoch": 5, "global_step": 560}
+[2026-11-02 05:23:53] epoch=5/10 batch=70/125 loss=1.2477 loss1=0.2667 loss2=0.9715 loss3=0.0095 lr=2.00e-06 global_step=570 peak_vram=3.33GB
+[2026-11-02 05:23:53] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:23:53] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:24:06] AUC1=0.850903 AP1=0.261201
+[2026-11-02 05:24:06] AUC2=0.845336 AP2=0.246635
+[2026-11-02 05:24:46] mAP@0.1=7.84%
+[2026-11-02 05:24:46] mAP@0.2=6.45%
+[2026-11-02 05:24:46] mAP@0.3=4.94%
+[2026-11-02 05:24:46] mAP@0.4=3.40%
+[2026-11-02 05:24:46] mAP@0.5=2.18%
+[2026-11-02 05:24:46] average_mAP=4.96%
+[2026-11-02 05:24:46] epoch=5 global_step=570 best_checkpoint_eligible=True
+[2026-11-02 05:24:46] saved_best={"AUC1": 0.8509027938328169, "AP1": 0.26120115965742097, "AUC2": 0.8453364210608476, "AP2": 0.24663527909760674, "mAP": 4.960219896339188, "epoch": 5, "global_step": 570}
+[2026-11-02 05:24:56] epoch=5/10 batch=80/125 loss=1.1201 loss1=0.1642 loss2=0.9453 loss3=0.0106 lr=2.00e-06 global_step=580 peak_vram=3.33GB
+[2026-11-02 05:24:56] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:24:56] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:25:08] AUC1=0.850882 AP1=0.261163
+[2026-11-02 05:25:08] AUC2=0.845840 AP2=0.247126
+[2026-11-02 05:25:48] mAP@0.1=7.99%
+[2026-11-02 05:25:48] mAP@0.2=6.28%
+[2026-11-02 05:25:48] mAP@0.3=5.00%
+[2026-11-02 05:25:48] mAP@0.4=3.40%
+[2026-11-02 05:25:48] mAP@0.5=2.21%
+[2026-11-02 05:25:48] average_mAP=4.98%
+[2026-11-02 05:25:48] epoch=5 global_step=580 best_checkpoint_eligible=True
+[2026-11-02 05:25:57] epoch=5/10 batch=90/125 loss=1.1960 loss1=0.1786 loss2=1.0075 loss3=0.0099 lr=2.00e-06 global_step=590 peak_vram=3.33GB
+[2026-11-02 05:25:57] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:25:57] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:26:10] AUC1=0.850816 AP1=0.261020
+[2026-11-02 05:26:10] AUC2=0.845682 AP2=0.246904
+[2026-11-02 05:26:50] mAP@0.1=8.01%
+[2026-11-02 05:26:50] mAP@0.2=6.31%
+[2026-11-02 05:26:50] mAP@0.3=5.00%
+[2026-11-02 05:26:50] mAP@0.4=3.46%
+[2026-11-02 05:26:50] mAP@0.5=2.25%
+[2026-11-02 05:26:50] average_mAP=5.01%
+[2026-11-02 05:26:50] epoch=5 global_step=590 best_checkpoint_eligible=True
+[2026-11-02 05:26:59] epoch=5/10 batch=100/125 loss=1.1871 loss1=0.1855 loss2=0.9918 loss3=0.0098 lr=2.00e-06 global_step=600 peak_vram=3.33GB
+[2026-11-02 05:26:59] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:26:59] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:27:11] AUC1=0.850734 AP1=0.260850
+[2026-11-02 05:27:11] AUC2=0.845570 AP2=0.246984
+[2026-11-02 05:27:51] mAP@0.1=7.89%
+[2026-11-02 05:27:51] mAP@0.2=6.19%
+[2026-11-02 05:27:51] mAP@0.3=5.02%
+[2026-11-02 05:27:51] mAP@0.4=3.46%
+[2026-11-02 05:27:51] mAP@0.5=2.21%
+[2026-11-02 05:27:51] average_mAP=4.95%
+[2026-11-02 05:27:51] epoch=5 global_step=600 best_checkpoint_eligible=True
+[2026-11-02 05:28:01] epoch=5/10 batch=110/125 loss=1.2973 loss1=0.2341 loss2=1.0534 loss3=0.0098 lr=2.00e-06 global_step=610 peak_vram=3.33GB
+[2026-11-02 05:28:01] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:28:01] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:28:13] AUC1=0.850757 AP1=0.260885
+[2026-11-02 05:28:13] AUC2=0.845412 AP2=0.246836
+[2026-11-02 05:28:53] mAP@0.1=7.87%
+[2026-11-02 05:28:53] mAP@0.2=6.16%
+[2026-11-02 05:28:53] mAP@0.3=5.00%
+[2026-11-02 05:28:53] mAP@0.4=3.44%
+[2026-11-02 05:28:53] mAP@0.5=2.20%
+[2026-11-02 05:28:53] average_mAP=4.93%
+[2026-11-02 05:28:53] epoch=5 global_step=610 best_checkpoint_eligible=True
+[2026-11-02 05:29:02] epoch=5/10 batch=120/125 loss=1.1645 loss1=0.1476 loss2=1.0075 loss3=0.0094 lr=2.00e-06 global_step=620 peak_vram=3.33GB
+[2026-11-02 05:29:02] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:29:02] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:29:15] AUC1=0.850857 AP1=0.261075
+[2026-11-02 05:29:15] AUC2=0.844856 AP2=0.246041
+[2026-11-02 05:29:55] mAP@0.1=8.04%
+[2026-11-02 05:29:55] mAP@0.2=6.31%
+[2026-11-02 05:29:55] mAP@0.3=5.01%
+[2026-11-02 05:29:55] mAP@0.4=3.46%
+[2026-11-02 05:29:55] mAP@0.5=2.30%
+[2026-11-02 05:29:55] average_mAP=5.03%
+[2026-11-02 05:29:55] epoch=5 global_step=620 best_checkpoint_eligible=True
+[2026-11-02 05:29:59] epoch=5/10 batch=125/125 loss=1.2053 loss1=0.2257 loss2=0.9700 loss3=0.0096 lr=2.00e-06 global_step=625 peak_vram=3.33GB
+[2026-11-02 05:29:59] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:29:59] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:30:12] AUC1=0.850886 AP1=0.261128
+[2026-11-02 05:30:12] AUC2=0.845017 AP2=0.246119
+[2026-11-02 05:30:51] mAP@0.1=7.97%
+[2026-11-02 05:30:51] mAP@0.2=6.31%
+[2026-11-02 05:30:51] mAP@0.3=5.01%
+[2026-11-02 05:30:51] mAP@0.4=3.44%
+[2026-11-02 05:30:51] mAP@0.5=2.29%
+[2026-11-02 05:30:51] average_mAP=5.00%
+[2026-11-02 05:30:51] epoch=5 global_step=625 best_checkpoint_eligible=True
+[2026-11-02 05:30:51] epoch_summary=5/10 batches=125 avg_loss1=0.1832 avg_loss2=1.0004 avg_loss3=0.0096 avg_loss=1.1932 peak_vram=3.33GB
+[2026-11-02 05:30:52] completed_epoch=5 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 05:30:52] epoch=6 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2.0000000000000003e-06]
+[2026-11-02 05:31:02] epoch=6/10 batch=10/125 loss=1.2013 loss1=0.1962 loss2=0.9962 loss3=0.0089 lr=2.00e-06 global_step=635 peak_vram=3.33GB
+[2026-11-02 05:31:02] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:31:02] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:31:14] AUC1=0.850915 AP1=0.261192
+[2026-11-02 05:31:14] AUC2=0.844841 AP2=0.246017
+[2026-11-02 05:31:54] mAP@0.1=7.91%
+[2026-11-02 05:31:54] mAP@0.2=6.16%
+[2026-11-02 05:31:54] mAP@0.3=5.03%
+[2026-11-02 05:31:54] mAP@0.4=3.41%
+[2026-11-02 05:31:54] mAP@0.5=2.31%
+[2026-11-02 05:31:54] average_mAP=4.96%
+[2026-11-02 05:31:54] epoch=6 global_step=635 best_checkpoint_eligible=True
+[2026-11-02 05:31:54] saved_best={"AUC1": 0.8509149737196393, "AP1": 0.2611923090416875, "AUC2": 0.8448412806604456, "AP2": 0.24601688713513353, "mAP": 4.963325852818016, "epoch": 6, "global_step": 635}
+[2026-11-02 05:32:04] epoch=6/10 batch=20/125 loss=1.2469 loss1=0.1825 loss2=1.0557 loss3=0.0087 lr=2.00e-06 global_step=645 peak_vram=3.33GB
+[2026-11-02 05:32:04] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:32:04] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:32:16] AUC1=0.850943 AP1=0.261247
+[2026-11-02 05:32:16] AUC2=0.844915 AP2=0.246403
+[2026-11-02 05:32:56] mAP@0.1=7.97%
+[2026-11-02 05:32:56] mAP@0.2=6.47%
+[2026-11-02 05:32:56] mAP@0.3=4.98%
+[2026-11-02 05:32:56] mAP@0.4=3.42%
+[2026-11-02 05:32:56] mAP@0.5=2.32%
+[2026-11-02 05:32:56] average_mAP=5.03%
+[2026-11-02 05:32:56] epoch=6 global_step=645 best_checkpoint_eligible=True
+[2026-11-02 05:32:57] saved_best={"AUC1": 0.850942730042234, "AP1": 0.261246717775469, "AUC2": 0.8449153680755515, "AP2": 0.24640254661549643, "mAP": 5.033317766707058, "epoch": 6, "global_step": 645}
+[2026-11-02 05:33:06] epoch=6/10 batch=30/125 loss=1.0413 loss1=0.1296 loss2=0.9026 loss3=0.0091 lr=2.00e-06 global_step=655 peak_vram=3.33GB
+[2026-11-02 05:33:06] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:33:06] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:33:18] AUC1=0.850989 AP1=0.261288
+[2026-11-02 05:33:18] AUC2=0.845155 AP2=0.246874
+[2026-11-02 05:33:58] mAP@0.1=8.01%
+[2026-11-02 05:33:58] mAP@0.2=6.24%
+[2026-11-02 05:33:58] mAP@0.3=5.00%
+[2026-11-02 05:33:58] mAP@0.4=3.43%
+[2026-11-02 05:33:58] mAP@0.5=2.33%
+[2026-11-02 05:33:58] average_mAP=5.00%
+[2026-11-02 05:33:58] epoch=6 global_step=655 best_checkpoint_eligible=True
+[2026-11-02 05:33:59] saved_best={"AUC1": 0.8509885682083892, "AP1": 0.26128755276147353, "AUC2": 0.8451552788266521, "AP2": 0.246873591035994, "mAP": 5.0024957054193795, "epoch": 6, "global_step": 655}
+[2026-11-02 05:34:08] epoch=6/10 batch=40/125 loss=1.1614 loss1=0.1205 loss2=1.0309 loss3=0.0100 lr=2.00e-06 global_step=665 peak_vram=3.33GB
+[2026-11-02 05:34:08] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:34:08] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:34:20] AUC1=0.850986 AP1=0.261244
+[2026-11-02 05:34:20] AUC2=0.845180 AP2=0.246863
+[2026-11-02 05:35:00] mAP@0.1=8.05%
+[2026-11-02 05:35:00] mAP@0.2=6.22%
+[2026-11-02 05:35:00] mAP@0.3=5.01%
+[2026-11-02 05:35:00] mAP@0.4=3.49%
+[2026-11-02 05:35:00] mAP@0.5=2.27%
+[2026-11-02 05:35:00] average_mAP=5.01%
+[2026-11-02 05:35:00] epoch=6 global_step=665 best_checkpoint_eligible=True
+[2026-11-02 05:35:09] epoch=6/10 batch=50/125 loss=1.1973 loss1=0.1147 loss2=1.0727 loss3=0.0099 lr=2.00e-06 global_step=675 peak_vram=3.33GB
+[2026-11-02 05:35:09] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:35:09] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:35:21] AUC1=0.850959 AP1=0.261269
+[2026-11-02 05:35:21] AUC2=0.844525 AP2=0.245594
+[2026-11-02 05:36:01] mAP@0.1=8.01%
+[2026-11-02 05:36:01] mAP@0.2=6.13%
+[2026-11-02 05:36:01] mAP@0.3=4.99%
+[2026-11-02 05:36:01] mAP@0.4=3.29%
+[2026-11-02 05:36:01] mAP@0.5=2.21%
+[2026-11-02 05:36:01] average_mAP=4.93%
+[2026-11-02 05:36:01] epoch=6 global_step=675 best_checkpoint_eligible=True
+[2026-11-02 05:36:10] epoch=6/10 batch=60/125 loss=1.1560 loss1=0.2049 loss2=0.9417 loss3=0.0093 lr=2.00e-06 global_step=685 peak_vram=3.33GB
+[2026-11-02 05:36:10] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:36:10] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:36:22] AUC1=0.850949 AP1=0.261266
+[2026-11-02 05:36:22] AUC2=0.843791 AP2=0.244945
+[2026-11-02 05:37:02] mAP@0.1=7.85%
+[2026-11-02 05:37:02] mAP@0.2=6.28%
+[2026-11-02 05:37:02] mAP@0.3=5.02%
+[2026-11-02 05:37:02] mAP@0.4=3.29%
+[2026-11-02 05:37:02] mAP@0.5=2.21%
+[2026-11-02 05:37:02] average_mAP=4.93%
+[2026-11-02 05:37:02] epoch=6 global_step=685 best_checkpoint_eligible=True
+[2026-11-02 05:37:11] epoch=6/10 batch=70/125 loss=1.3204 loss1=0.2738 loss2=1.0376 loss3=0.0091 lr=2.00e-06 global_step=695 peak_vram=3.33GB
+[2026-11-02 05:37:11] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:37:11] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:37:23] AUC1=0.850944 AP1=0.261251
+[2026-11-02 05:37:23] AUC2=0.843664 AP2=0.245042
+[2026-11-02 05:38:03] mAP@0.1=7.91%
+[2026-11-02 05:38:03] mAP@0.2=6.24%
+[2026-11-02 05:38:03] mAP@0.3=4.97%
+[2026-11-02 05:38:03] mAP@0.4=3.40%
+[2026-11-02 05:38:03] mAP@0.5=2.30%
+[2026-11-02 05:38:03] average_mAP=4.96%
+[2026-11-02 05:38:03] epoch=6 global_step=695 best_checkpoint_eligible=True
+[2026-11-02 05:38:12] epoch=6/10 batch=80/125 loss=1.2477 loss1=0.1720 loss2=1.0655 loss3=0.0101 lr=2.00e-06 global_step=705 peak_vram=3.33GB
+[2026-11-02 05:38:12] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:38:12] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:38:25] AUC1=0.850974 AP1=0.261283
+[2026-11-02 05:38:25] AUC2=0.844056 AP2=0.245918
+[2026-11-02 05:39:06] mAP@0.1=7.59%
+[2026-11-02 05:39:06] mAP@0.2=5.77%
+[2026-11-02 05:39:06] mAP@0.3=4.54%
+[2026-11-02 05:39:06] mAP@0.4=3.21%
+[2026-11-02 05:39:06] mAP@0.5=2.15%
+[2026-11-02 05:39:06] average_mAP=4.65%
+[2026-11-02 05:39:06] epoch=6 global_step=705 best_checkpoint_eligible=True
+[2026-11-02 05:39:16] epoch=6/10 batch=90/125 loss=1.0995 loss1=0.1397 loss2=0.9500 loss3=0.0098 lr=2.00e-06 global_step=715 peak_vram=3.33GB
+[2026-11-02 05:39:16] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:39:16] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:39:28] AUC1=0.851010 AP1=0.261304
+[2026-11-02 05:39:28] AUC2=0.843297 AP2=0.246083
+[2026-11-02 05:40:10] mAP@0.1=8.12%
+[2026-11-02 05:40:10] mAP@0.2=6.39%
+[2026-11-02 05:40:10] mAP@0.3=5.05%
+[2026-11-02 05:40:10] mAP@0.4=3.48%
+[2026-11-02 05:40:10] mAP@0.5=2.22%
+[2026-11-02 05:40:10] average_mAP=5.05%
+[2026-11-02 05:40:10] epoch=6 global_step=715 best_checkpoint_eligible=True
+[2026-11-02 05:40:10] saved_best={"AUC1": 0.8510100582776663, "AP1": 0.2613040432316529, "AUC2": 0.8432967484238516, "AP2": 0.24608326404673037, "mAP": 5.051862142756685, "epoch": 6, "global_step": 715}
+[2026-11-02 05:40:20] epoch=6/10 batch=100/125 loss=1.3014 loss1=0.2273 loss2=1.0653 loss3=0.0088 lr=2.00e-06 global_step=725 peak_vram=3.33GB
+[2026-11-02 05:40:20] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:40:20] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:40:32] AUC1=0.851056 AP1=0.261287
+[2026-11-02 05:40:32] AUC2=0.842060 AP2=0.245714
+[2026-11-02 05:41:13] mAP@0.1=7.96%
+[2026-11-02 05:41:13] mAP@0.2=6.26%
+[2026-11-02 05:41:13] mAP@0.3=5.10%
+[2026-11-02 05:41:13] mAP@0.4=3.45%
+[2026-11-02 05:41:13] mAP@0.5=2.29%
+[2026-11-02 05:41:13] average_mAP=5.01%
+[2026-11-02 05:41:13] epoch=6 global_step=725 best_checkpoint_eligible=True
+[2026-11-02 05:41:14] saved_best={"AUC1": 0.8510564279220414, "AP1": 0.26128679648464576, "AUC2": 0.8420600401241869, "AP2": 0.2457142501429153, "mAP": 5.012086378985576, "epoch": 6, "global_step": 725}
+[2026-11-02 05:41:24] epoch=6/10 batch=110/125 loss=1.1345 loss1=0.1155 loss2=1.0104 loss3=0.0086 lr=2.00e-06 global_step=735 peak_vram=3.33GB
+[2026-11-02 05:41:24] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:41:24] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:41:36] AUC1=0.851176 AP1=0.261466
+[2026-11-02 05:41:36] AUC2=0.840405 AP2=0.244327
+[2026-11-02 05:42:16] mAP@0.1=7.98%
+[2026-11-02 05:42:16] mAP@0.2=6.26%
+[2026-11-02 05:42:16] mAP@0.3=5.05%
+[2026-11-02 05:42:16] mAP@0.4=3.44%
+[2026-11-02 05:42:16] mAP@0.5=2.26%
+[2026-11-02 05:42:16] average_mAP=5.00%
+[2026-11-02 05:42:16] epoch=6 global_step=735 best_checkpoint_eligible=True
+[2026-11-02 05:42:17] saved_best={"AUC1": 0.8511759374953293, "AP1": 0.2614659009410863, "AUC2": 0.8404051765307641, "AP2": 0.24432730669221578, "mAP": 4.9990202613563275, "epoch": 6, "global_step": 735}
+[2026-11-02 05:42:27] epoch=6/10 batch=120/125 loss=1.1531 loss1=0.2022 loss2=0.9414 loss3=0.0095 lr=2.00e-06 global_step=745 peak_vram=3.33GB
+[2026-11-02 05:42:27] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:42:27] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:42:39] AUC1=0.851222 AP1=0.261533
+[2026-11-02 05:42:39] AUC2=0.840363 AP2=0.244198
+[2026-11-02 05:43:20] mAP@0.1=8.06%
+[2026-11-02 05:43:20] mAP@0.2=6.41%
+[2026-11-02 05:43:20] mAP@0.3=5.06%
+[2026-11-02 05:43:20] mAP@0.4=3.48%
+[2026-11-02 05:43:20] mAP@0.5=2.26%
+[2026-11-02 05:43:20] average_mAP=5.05%
+[2026-11-02 05:43:20] epoch=6 global_step=745 best_checkpoint_eligible=True
+[2026-11-02 05:43:21] saved_best={"AUC1": 0.8512220035437763, "AP1": 0.26153266590814456, "AUC2": 0.8403629475975191, "AP2": 0.24419777918096414, "mAP": 5.054631372845702, "epoch": 6, "global_step": 745}
+[2026-11-02 05:43:26] epoch=6/10 batch=125/125 loss=1.2574 loss1=0.2337 loss2=1.0135 loss3=0.0102 lr=2.00e-06 global_step=750 peak_vram=3.33GB
+[2026-11-02 05:43:26] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:43:26] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:43:38] AUC1=0.851213 AP1=0.261543
+[2026-11-02 05:43:38] AUC2=0.840875 AP2=0.244768
+[2026-11-02 05:44:19] mAP@0.1=8.09%
+[2026-11-02 05:44:19] mAP@0.2=6.30%
+[2026-11-02 05:44:19] mAP@0.3=5.05%
+[2026-11-02 05:44:19] mAP@0.4=3.47%
+[2026-11-02 05:44:19] mAP@0.5=2.23%
+[2026-11-02 05:44:19] average_mAP=5.03%
+[2026-11-02 05:44:19] epoch=6 global_step=750 best_checkpoint_eligible=True
+[2026-11-02 05:44:19] epoch_summary=6/10 batches=125 avg_loss1=0.1820 avg_loss2=0.9921 avg_loss3=0.0094 avg_loss=1.1835 peak_vram=3.33GB
+[2026-11-02 05:44:20] completed_epoch=6 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 05:44:20] epoch=7 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2.0000000000000003e-06]
+[2026-11-02 05:44:29] epoch=7/10 batch=10/125 loss=1.0513 loss1=0.1469 loss2=0.8938 loss3=0.0106 lr=2.00e-06 global_step=760 peak_vram=3.33GB
+[2026-11-02 05:44:29] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:44:29] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:44:41] AUC1=0.851203 AP1=0.261552
+[2026-11-02 05:44:41] AUC2=0.841043 AP2=0.245193
+[2026-11-02 05:45:23] mAP@0.1=7.83%
+[2026-11-02 05:45:23] mAP@0.2=5.75%
+[2026-11-02 05:45:23] mAP@0.3=4.58%
+[2026-11-02 05:45:23] mAP@0.4=3.41%
+[2026-11-02 05:45:23] mAP@0.5=2.35%
+[2026-11-02 05:45:23] average_mAP=4.78%
+[2026-11-02 05:45:23] epoch=7 global_step=760 best_checkpoint_eligible=True
+[2026-11-02 05:45:32] epoch=7/10 batch=20/125 loss=1.0509 loss1=0.1260 loss2=0.9156 loss3=0.0092 lr=2.00e-06 global_step=770 peak_vram=3.33GB
+[2026-11-02 05:45:32] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:45:32] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:45:45] AUC1=0.851191 AP1=0.261577
+[2026-11-02 05:45:45] AUC2=0.839931 AP2=0.244354
+[2026-11-02 05:46:26] mAP@0.1=8.06%
+[2026-11-02 05:46:26] mAP@0.2=6.35%
+[2026-11-02 05:46:26] mAP@0.3=5.09%
+[2026-11-02 05:46:26] mAP@0.4=3.50%
+[2026-11-02 05:46:26] mAP@0.5=2.27%
+[2026-11-02 05:46:26] average_mAP=5.05%
+[2026-11-02 05:46:26] epoch=7 global_step=770 best_checkpoint_eligible=True
+[2026-11-02 05:46:35] epoch=7/10 batch=30/125 loss=1.1104 loss1=0.2029 loss2=0.8987 loss3=0.0088 lr=2.00e-06 global_step=780 peak_vram=3.33GB
+[2026-11-02 05:46:35] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:46:35] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:46:48] AUC1=0.851149 AP1=0.261527
+[2026-11-02 05:46:48] AUC2=0.839312 AP2=0.243525
+[2026-11-02 05:47:28] mAP@0.1=8.01%
+[2026-11-02 05:47:28] mAP@0.2=6.31%
+[2026-11-02 05:47:28] mAP@0.3=5.09%
+[2026-11-02 05:47:28] mAP@0.4=3.49%
+[2026-11-02 05:47:28] mAP@0.5=2.25%
+[2026-11-02 05:47:28] average_mAP=5.03%
+[2026-11-02 05:47:28] epoch=7 global_step=780 best_checkpoint_eligible=True
+[2026-11-02 05:47:38] epoch=7/10 batch=40/125 loss=1.0168 loss1=0.1610 loss2=0.8480 loss3=0.0078 lr=2.00e-06 global_step=790 peak_vram=3.33GB
+[2026-11-02 05:47:38] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:47:38] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:47:50] AUC1=0.851111 AP1=0.261473
+[2026-11-02 05:47:50] AUC2=0.838411 AP2=0.242983
+[2026-11-02 05:48:31] mAP@0.1=7.79%
+[2026-11-02 05:48:31] mAP@0.2=6.10%
+[2026-11-02 05:48:31] mAP@0.3=4.95%
+[2026-11-02 05:48:31] mAP@0.4=3.17%
+[2026-11-02 05:48:31] mAP@0.5=2.28%
+[2026-11-02 05:48:31] average_mAP=4.86%
+[2026-11-02 05:48:31] epoch=7 global_step=790 best_checkpoint_eligible=True
+[2026-11-02 05:48:40] epoch=7/10 batch=50/125 loss=1.1741 loss1=0.1667 loss2=0.9988 loss3=0.0086 lr=2.00e-06 global_step=800 peak_vram=3.33GB
+[2026-11-02 05:48:40] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:48:40] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:48:53] AUC1=0.851111 AP1=0.261507
+[2026-11-02 05:48:53] AUC2=0.839437 AP2=0.244527
+[2026-11-02 05:49:33] mAP@0.1=7.98%
+[2026-11-02 05:49:33] mAP@0.2=6.18%
+[2026-11-02 05:49:33] mAP@0.3=5.02%
+[2026-11-02 05:49:33] mAP@0.4=3.39%
+[2026-11-02 05:49:33] mAP@0.5=2.29%
+[2026-11-02 05:49:33] average_mAP=4.97%
+[2026-11-02 05:49:34] epoch=7 global_step=800 best_checkpoint_eligible=True
+[2026-11-02 05:49:43] epoch=7/10 batch=60/125 loss=1.2532 loss1=0.2405 loss2=1.0026 loss3=0.0101 lr=2.00e-06 global_step=810 peak_vram=3.33GB
+[2026-11-02 05:49:43] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:49:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:49:55] AUC1=0.851097 AP1=0.261513
+[2026-11-02 05:49:55] AUC2=0.839758 AP2=0.244670
+[2026-11-02 05:50:36] mAP@0.1=8.02%
+[2026-11-02 05:50:36] mAP@0.2=6.12%
+[2026-11-02 05:50:36] mAP@0.3=5.01%
+[2026-11-02 05:50:36] mAP@0.4=3.47%
+[2026-11-02 05:50:36] mAP@0.5=2.20%
+[2026-11-02 05:50:36] average_mAP=4.96%
+[2026-11-02 05:50:36] epoch=7 global_step=810 best_checkpoint_eligible=True
+[2026-11-02 05:50:46] epoch=7/10 batch=70/125 loss=1.1089 loss1=0.1326 loss2=0.9668 loss3=0.0095 lr=2.00e-06 global_step=820 peak_vram=3.33GB
+[2026-11-02 05:50:46] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:50:46] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:50:58] AUC1=0.851104 AP1=0.261489
+[2026-11-02 05:50:58] AUC2=0.839056 AP2=0.243565
+[2026-11-02 05:51:39] mAP@0.1=8.10%
+[2026-11-02 05:51:39] mAP@0.2=6.22%
+[2026-11-02 05:51:39] mAP@0.3=5.06%
+[2026-11-02 05:51:39] mAP@0.4=3.52%
+[2026-11-02 05:51:39] mAP@0.5=2.29%
+[2026-11-02 05:51:39] average_mAP=5.04%
+[2026-11-02 05:51:39] epoch=7 global_step=820 best_checkpoint_eligible=True
+[2026-11-02 05:51:49] epoch=7/10 batch=80/125 loss=1.0332 loss1=0.1097 loss2=0.9149 loss3=0.0086 lr=2.00e-06 global_step=830 peak_vram=3.33GB
+[2026-11-02 05:51:49] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:51:49] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:52:01] AUC1=0.851105 AP1=0.261467
+[2026-11-02 05:52:01] AUC2=0.839238 AP2=0.243566
+[2026-11-02 05:52:42] mAP@0.1=7.84%
+[2026-11-02 05:52:42] mAP@0.2=6.12%
+[2026-11-02 05:52:42] mAP@0.3=4.94%
+[2026-11-02 05:52:42] mAP@0.4=3.30%
+[2026-11-02 05:52:42] mAP@0.5=2.21%
+[2026-11-02 05:52:42] average_mAP=4.88%
+[2026-11-02 05:52:42] epoch=7 global_step=830 best_checkpoint_eligible=True
+[2026-11-02 05:52:52] epoch=7/10 batch=90/125 loss=1.1532 loss1=0.1350 loss2=1.0091 loss3=0.0091 lr=2.00e-06 global_step=840 peak_vram=3.33GB
+[2026-11-02 05:52:52] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:52:52] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:53:04] AUC1=0.851090 AP1=0.261454
+[2026-11-02 05:53:04] AUC2=0.839614 AP2=0.244236
+[2026-11-02 05:53:45] mAP@0.1=8.32%
+[2026-11-02 05:53:45] mAP@0.2=6.34%
+[2026-11-02 05:53:45] mAP@0.3=5.09%
+[2026-11-02 05:53:45] mAP@0.4=3.56%
+[2026-11-02 05:53:45] mAP@0.5=2.34%
+[2026-11-02 05:53:45] average_mAP=5.13%
+[2026-11-02 05:53:45] epoch=7 global_step=840 best_checkpoint_eligible=True
+[2026-11-02 05:53:55] epoch=7/10 batch=100/125 loss=1.2366 loss1=0.1851 loss2=1.0423 loss3=0.0093 lr=2.00e-06 global_step=850 peak_vram=3.33GB
+[2026-11-02 05:53:55] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:53:55] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:54:07] AUC1=0.851128 AP1=0.261659
+[2026-11-02 05:54:07] AUC2=0.839335 AP2=0.243914
+[2026-11-02 05:54:48] mAP@0.1=8.34%
+[2026-11-02 05:54:48] mAP@0.2=6.34%
+[2026-11-02 05:54:48] mAP@0.3=5.11%
+[2026-11-02 05:54:48] mAP@0.4=3.43%
+[2026-11-02 05:54:48] mAP@0.5=2.22%
+[2026-11-02 05:54:48] average_mAP=5.09%
+[2026-11-02 05:54:48] epoch=7 global_step=850 best_checkpoint_eligible=True
+[2026-11-02 05:54:58] epoch=7/10 batch=110/125 loss=1.3446 loss1=0.2610 loss2=1.0743 loss3=0.0093 lr=2.00e-06 global_step=860 peak_vram=3.33GB
+[2026-11-02 05:54:58] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:54:58] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:55:10] AUC1=0.851167 AP1=0.261810
+[2026-11-02 05:55:10] AUC2=0.840266 AP2=0.245192
+[2026-11-02 05:55:52] mAP@0.1=8.37%
+[2026-11-02 05:55:52] mAP@0.2=6.30%
+[2026-11-02 05:55:52] mAP@0.3=5.03%
+[2026-11-02 05:55:52] mAP@0.4=3.49%
+[2026-11-02 05:55:52] mAP@0.5=2.27%
+[2026-11-02 05:55:52] average_mAP=5.09%
+[2026-11-02 05:55:52] epoch=7 global_step=860 best_checkpoint_eligible=True
+[2026-11-02 05:56:01] epoch=7/10 batch=120/125 loss=1.0343 loss1=0.1604 loss2=0.8643 loss3=0.0096 lr=2.00e-06 global_step=870 peak_vram=3.33GB
+[2026-11-02 05:56:01] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:56:01] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:56:14] AUC1=0.851130 AP1=0.261768
+[2026-11-02 05:56:14] AUC2=0.842088 AP2=0.246298
+[2026-11-02 05:56:55] mAP@0.1=8.32%
+[2026-11-02 05:56:55] mAP@0.2=6.23%
+[2026-11-02 05:56:55] mAP@0.3=5.02%
+[2026-11-02 05:56:55] mAP@0.4=3.48%
+[2026-11-02 05:56:55] mAP@0.5=2.22%
+[2026-11-02 05:56:55] average_mAP=5.06%
+[2026-11-02 05:56:55] epoch=7 global_step=870 best_checkpoint_eligible=True
+[2026-11-02 05:57:00] epoch=7/10 batch=125/125 loss=1.2094 loss1=0.2085 loss2=0.9914 loss3=0.0095 lr=2.00e-06 global_step=875 peak_vram=3.33GB
+[2026-11-02 05:57:00] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:57:00] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:57:12] AUC1=0.851139 AP1=0.261749
+[2026-11-02 05:57:12] AUC2=0.841960 AP2=0.246070
+[2026-11-02 05:57:53] mAP@0.1=8.25%
+[2026-11-02 05:57:53] mAP@0.2=6.18%
+[2026-11-02 05:57:53] mAP@0.3=5.01%
+[2026-11-02 05:57:53] mAP@0.4=3.46%
+[2026-11-02 05:57:53] mAP@0.5=2.25%
+[2026-11-02 05:57:53] average_mAP=5.03%
+[2026-11-02 05:57:53] epoch=7 global_step=875 best_checkpoint_eligible=True
+[2026-11-02 05:57:53] epoch_summary=7/10 batches=125 avg_loss1=0.1802 avg_loss2=0.9811 avg_loss3=0.0092 avg_loss=1.1706 peak_vram=3.33GB
+[2026-11-02 05:57:54] completed_epoch=7 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 05:57:54] epoch=8 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2.0000000000000003e-06]
+[2026-11-02 05:58:03] epoch=8/10 batch=10/125 loss=1.3805 loss1=0.2637 loss2=1.1081 loss3=0.0087 lr=2.00e-06 global_step=885 peak_vram=3.33GB
+[2026-11-02 05:58:03] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:58:03] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:58:16] AUC1=0.851189 AP1=0.261763
+[2026-11-02 05:58:16] AUC2=0.840158 AP2=0.245743
+[2026-11-02 05:58:57] mAP@0.1=7.97%
+[2026-11-02 05:58:57] mAP@0.2=6.08%
+[2026-11-02 05:58:57] mAP@0.3=4.97%
+[2026-11-02 05:58:57] mAP@0.4=3.33%
+[2026-11-02 05:58:57] mAP@0.5=2.25%
+[2026-11-02 05:58:57] average_mAP=4.92%
+[2026-11-02 05:58:57] epoch=8 global_step=885 best_checkpoint_eligible=True
+[2026-11-02 05:59:06] epoch=8/10 batch=20/125 loss=1.2446 loss1=0.1887 loss2=1.0471 loss3=0.0089 lr=2.00e-06 global_step=895 peak_vram=3.33GB
+[2026-11-02 05:59:06] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 05:59:06] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 05:59:18] AUC1=0.851220 AP1=0.261816
+[2026-11-02 05:59:18] AUC2=0.840229 AP2=0.245986
+[2026-11-02 05:59:59] mAP@0.1=8.25%
+[2026-11-02 05:59:59] mAP@0.2=6.29%
+[2026-11-02 05:59:59] mAP@0.3=5.03%
+[2026-11-02 05:59:59] mAP@0.4=3.43%
+[2026-11-02 05:59:59] mAP@0.5=2.24%
+[2026-11-02 05:59:59] average_mAP=5.05%
+[2026-11-02 05:59:59] epoch=8 global_step=895 best_checkpoint_eligible=True
+[2026-11-02 06:00:09] epoch=8/10 batch=30/125 loss=1.0980 loss1=0.1369 loss2=0.9520 loss3=0.0092 lr=2.00e-06 global_step=905 peak_vram=3.33GB
+[2026-11-02 06:00:09] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:00:09] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:00:21] AUC1=0.851223 AP1=0.261841
+[2026-11-02 06:00:21] AUC2=0.839418 AP2=0.244793
+[2026-11-02 06:01:02] mAP@0.1=8.37%
+[2026-11-02 06:01:02] mAP@0.2=6.28%
+[2026-11-02 06:01:02] mAP@0.3=5.10%
+[2026-11-02 06:01:02] mAP@0.4=3.48%
+[2026-11-02 06:01:02] mAP@0.5=2.26%
+[2026-11-02 06:01:02] average_mAP=5.10%
+[2026-11-02 06:01:02] epoch=8 global_step=905 best_checkpoint_eligible=True
+[2026-11-02 06:01:03] saved_best={"AUC1": 0.8512225166727916, "AP1": 0.26184061872008707, "AUC2": 0.8394176931495828, "AP2": 0.24479339198126035, "mAP": 5.098232132902269, "epoch": 8, "global_step": 905}
+[2026-11-02 06:01:12] epoch=8/10 batch=40/125 loss=1.4049 loss1=0.2446 loss2=1.1511 loss3=0.0093 lr=2.00e-06 global_step=915 peak_vram=3.33GB
+[2026-11-02 06:01:12] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:01:12] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:01:25] AUC1=0.851272 AP1=0.261943
+[2026-11-02 06:01:25] AUC2=0.838940 AP2=0.244194
+[2026-11-02 06:02:06] mAP@0.1=8.12%
+[2026-11-02 06:02:06] mAP@0.2=6.26%
+[2026-11-02 06:02:06] mAP@0.3=5.08%
+[2026-11-02 06:02:06] mAP@0.4=3.49%
+[2026-11-02 06:02:06] mAP@0.5=2.27%
+[2026-11-02 06:02:06] average_mAP=5.04%
+[2026-11-02 06:02:06] epoch=8 global_step=915 best_checkpoint_eligible=True
+[2026-11-02 06:02:06] saved_best={"AUC1": 0.8512715362944447, "AP1": 0.26194295758470554, "AUC2": 0.8389395130671247, "AP2": 0.2441939822826722, "mAP": 5.041100388966726, "epoch": 8, "global_step": 915}
+[2026-11-02 06:02:16] epoch=8/10 batch=50/125 loss=1.1481 loss1=0.2231 loss2=0.9154 loss3=0.0096 lr=2.00e-06 global_step=925 peak_vram=3.33GB
+[2026-11-02 06:02:16] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:02:16] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:02:28] AUC1=0.851255 AP1=0.261987
+[2026-11-02 06:02:28] AUC2=0.839277 AP2=0.244388
+[2026-11-02 06:03:09] mAP@0.1=7.78%
+[2026-11-02 06:03:09] mAP@0.2=5.68%
+[2026-11-02 06:03:09] mAP@0.3=4.57%
+[2026-11-02 06:03:09] mAP@0.4=3.33%
+[2026-11-02 06:03:09] mAP@0.5=2.28%
+[2026-11-02 06:03:09] average_mAP=4.73%
+[2026-11-02 06:03:09] epoch=8 global_step=925 best_checkpoint_eligible=True
+[2026-11-02 06:03:18] epoch=8/10 batch=60/125 loss=1.1234 loss1=0.1593 loss2=0.9552 loss3=0.0090 lr=2.00e-06 global_step=935 peak_vram=3.33GB
+[2026-11-02 06:03:18] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:03:18] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:03:30] AUC1=0.851235 AP1=0.261979
+[2026-11-02 06:03:30] AUC2=0.840379 AP2=0.245481
+[2026-11-02 06:04:11] mAP@0.1=8.32%
+[2026-11-02 06:04:11] mAP@0.2=6.24%
+[2026-11-02 06:04:11] mAP@0.3=5.10%
+[2026-11-02 06:04:11] mAP@0.4=3.50%
+[2026-11-02 06:04:11] mAP@0.5=2.28%
+[2026-11-02 06:04:11] average_mAP=5.09%
+[2026-11-02 06:04:11] epoch=8 global_step=935 best_checkpoint_eligible=True
+[2026-11-02 06:04:21] epoch=8/10 batch=70/125 loss=1.1717 loss1=0.2026 loss2=0.9610 loss3=0.0080 lr=2.00e-06 global_step=945 peak_vram=3.33GB
+[2026-11-02 06:04:21] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:04:21] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:04:33] AUC1=0.851212 AP1=0.261897
+[2026-11-02 06:04:33] AUC2=0.841573 AP2=0.246203
+[2026-11-02 06:05:14] mAP@0.1=7.89%
+[2026-11-02 06:05:14] mAP@0.2=5.98%
+[2026-11-02 06:05:14] mAP@0.3=4.92%
+[2026-11-02 06:05:14] mAP@0.4=3.33%
+[2026-11-02 06:05:14] mAP@0.5=2.20%
+[2026-11-02 06:05:14] average_mAP=4.86%
+[2026-11-02 06:05:14] epoch=8 global_step=945 best_checkpoint_eligible=True
+[2026-11-02 06:05:23] epoch=8/10 batch=80/125 loss=1.0819 loss1=0.1701 loss2=0.9039 loss3=0.0079 lr=2.00e-06 global_step=955 peak_vram=3.33GB
+[2026-11-02 06:05:23] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:05:23] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:05:35] AUC1=0.851256 AP1=0.261972
+[2026-11-02 06:05:35] AUC2=0.840944 AP2=0.245777
+[2026-11-02 06:06:16] mAP@0.1=8.05%
+[2026-11-02 06:06:16] mAP@0.2=6.09%
+[2026-11-02 06:06:16] mAP@0.3=4.90%
+[2026-11-02 06:06:16] mAP@0.4=3.13%
+[2026-11-02 06:06:16] mAP@0.5=2.20%
+[2026-11-02 06:06:16] average_mAP=4.87%
+[2026-11-02 06:06:16] epoch=8 global_step=955 best_checkpoint_eligible=True
+[2026-11-02 06:06:26] epoch=8/10 batch=90/125 loss=1.1325 loss1=0.1760 loss2=0.9473 loss3=0.0092 lr=2.00e-06 global_step=965 peak_vram=3.33GB
+[2026-11-02 06:06:26] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:06:26] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:06:38] AUC1=0.851312 AP1=0.262055
+[2026-11-02 06:06:38] AUC2=0.840202 AP2=0.245677
+[2026-11-02 06:07:19] mAP@0.1=8.22%
+[2026-11-02 06:07:19] mAP@0.2=6.12%
+[2026-11-02 06:07:19] mAP@0.3=4.96%
+[2026-11-02 06:07:19] mAP@0.4=3.39%
+[2026-11-02 06:07:19] mAP@0.5=2.20%
+[2026-11-02 06:07:19] average_mAP=4.98%
+[2026-11-02 06:07:19] epoch=8 global_step=965 best_checkpoint_eligible=True
+[2026-11-02 06:07:20] saved_best={"AUC1": 0.8513123626256227, "AP1": 0.26205500361313494, "AUC2": 0.8402019267487599, "AP2": 0.24567687277832478, "mAP": 4.978240894901666, "epoch": 8, "global_step": 965}
+[2026-11-02 06:07:30] epoch=8/10 batch=100/125 loss=1.0007 loss1=0.1569 loss2=0.8345 loss3=0.0094 lr=2.00e-06 global_step=975 peak_vram=3.33GB
+[2026-11-02 06:07:30] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:07:30] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:07:42] AUC1=0.851405 AP1=0.262216
+[2026-11-02 06:07:42] AUC2=0.838959 AP2=0.244043
+[2026-11-02 06:08:23] mAP@0.1=8.40%
+[2026-11-02 06:08:23] mAP@0.2=6.21%
+[2026-11-02 06:08:23] mAP@0.3=5.09%
+[2026-11-02 06:08:23] mAP@0.4=3.48%
+[2026-11-02 06:08:23] mAP@0.5=2.26%
+[2026-11-02 06:08:23] average_mAP=5.09%
+[2026-11-02 06:08:23] epoch=8 global_step=975 best_checkpoint_eligible=True
+[2026-11-02 06:08:24] saved_best={"AUC1": 0.8514049635539576, "AP1": 0.2622155968221892, "AUC2": 0.8389590199395578, "AP2": 0.24404288643607808, "mAP": 5.087803408284669, "epoch": 8, "global_step": 975}
+[2026-11-02 06:08:34] epoch=8/10 batch=110/125 loss=1.2622 loss1=0.1446 loss2=1.1094 loss3=0.0081 lr=2.00e-06 global_step=985 peak_vram=3.33GB
+[2026-11-02 06:08:34] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:08:34] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:08:46] AUC1=0.851491 AP1=0.262366
+[2026-11-02 06:08:46] AUC2=0.837800 AP2=0.242315
+[2026-11-02 06:09:27] mAP@0.1=8.10%
+[2026-11-02 06:09:27] mAP@0.2=6.22%
+[2026-11-02 06:09:27] mAP@0.3=4.99%
+[2026-11-02 06:09:27] mAP@0.4=3.35%
+[2026-11-02 06:09:27] mAP@0.5=2.26%
+[2026-11-02 06:09:27] average_mAP=4.98%
+[2026-11-02 06:09:27] epoch=8 global_step=985 best_checkpoint_eligible=True
+[2026-11-02 06:09:28] saved_best={"AUC1": 0.8514908943611316, "AP1": 0.2623661135353921, "AUC2": 0.8378003881535105, "AP2": 0.24231504844989193, "mAP": 4.983738572904793, "epoch": 8, "global_step": 985}
+[2026-11-02 06:09:38] epoch=8/10 batch=120/125 loss=1.1502 loss1=0.1412 loss2=1.0005 loss3=0.0085 lr=2.00e-06 global_step=995 peak_vram=3.33GB
+[2026-11-02 06:09:38] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:09:38] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:09:50] AUC1=0.851513 AP1=0.262451
+[2026-11-02 06:09:50] AUC2=0.839197 AP2=0.244081
+[2026-11-02 06:10:30] mAP@0.1=8.66%
+[2026-11-02 06:10:30] mAP@0.2=6.07%
+[2026-11-02 06:10:30] mAP@0.3=5.02%
+[2026-11-02 06:10:30] mAP@0.4=3.41%
+[2026-11-02 06:10:30] mAP@0.5=2.27%
+[2026-11-02 06:10:30] average_mAP=5.09%
+[2026-11-02 06:10:30] epoch=8 global_step=995 best_checkpoint_eligible=True
+[2026-11-02 06:10:31] saved_best={"AUC1": 0.851512775324067, "AP1": 0.2624513416651758, "AUC2": 0.8391973082688291, "AP2": 0.24408141140648276, "mAP": 5.085377724413371, "epoch": 8, "global_step": 995}
+[2026-11-02 06:10:37] epoch=8/10 batch=125/125 loss=1.0037 loss1=0.1613 loss2=0.8339 loss3=0.0084 lr=2.00e-06 global_step=1000 peak_vram=3.33GB
+[2026-11-02 06:10:37] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:10:37] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:10:49] AUC1=0.851474 AP1=0.262398
+[2026-11-02 06:10:49] AUC2=0.839226 AP2=0.244514
+[2026-11-02 06:11:30] mAP@0.1=8.56%
+[2026-11-02 06:11:30] mAP@0.2=6.02%
+[2026-11-02 06:11:30] mAP@0.3=4.97%
+[2026-11-02 06:11:30] mAP@0.4=3.35%
+[2026-11-02 06:11:30] mAP@0.5=2.26%
+[2026-11-02 06:11:30] average_mAP=5.03%
+[2026-11-02 06:11:30] epoch=8 global_step=1000 best_checkpoint_eligible=True
+[2026-11-02 06:11:30] epoch_summary=8/10 batches=125 avg_loss1=0.1788 avg_loss2=0.9748 avg_loss3=0.0088 avg_loss=1.1624 peak_vram=3.33GB
+[2026-11-02 06:11:30] completed_epoch=8 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 06:11:30] epoch=9 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2.0000000000000004e-07]
+[2026-11-02 06:11:40] epoch=9/10 batch=10/125 loss=1.0960 loss1=0.1143 loss2=0.9734 loss3=0.0083 lr=2.00e-07 global_step=1010 peak_vram=3.33GB
+[2026-11-02 06:11:40] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:11:40] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:11:53] AUC1=0.851465 AP1=0.262381
+[2026-11-02 06:11:53] AUC2=0.839228 AP2=0.244665
+[2026-11-02 06:12:33] mAP@0.1=8.55%
+[2026-11-02 06:12:33] mAP@0.2=6.06%
+[2026-11-02 06:12:33] mAP@0.3=5.02%
+[2026-11-02 06:12:33] mAP@0.4=3.40%
+[2026-11-02 06:12:33] mAP@0.5=2.26%
+[2026-11-02 06:12:33] average_mAP=5.06%
+[2026-11-02 06:12:33] epoch=9 global_step=1010 best_checkpoint_eligible=True
+[2026-11-02 06:12:43] epoch=9/10 batch=20/125 loss=1.1937 loss1=0.1709 loss2=1.0143 loss3=0.0085 lr=2.00e-07 global_step=1020 peak_vram=3.33GB
+[2026-11-02 06:12:43] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:12:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:12:55] AUC1=0.851453 AP1=0.262364
+[2026-11-02 06:12:55] AUC2=0.839397 AP2=0.244874
+[2026-11-02 06:13:37] mAP@0.1=8.60%
+[2026-11-02 06:13:37] mAP@0.2=6.10%
+[2026-11-02 06:13:37] mAP@0.3=5.05%
+[2026-11-02 06:13:37] mAP@0.4=3.44%
+[2026-11-02 06:13:37] mAP@0.5=2.30%
+[2026-11-02 06:13:37] average_mAP=5.10%
+[2026-11-02 06:13:37] epoch=9 global_step=1020 best_checkpoint_eligible=True
+[2026-11-02 06:13:46] epoch=9/10 batch=30/125 loss=1.3444 loss1=0.2082 loss2=1.1276 loss3=0.0085 lr=2.00e-07 global_step=1030 peak_vram=3.33GB
+[2026-11-02 06:13:46] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:13:46] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:13:58] AUC1=0.851454 AP1=0.262367
+[2026-11-02 06:13:58] AUC2=0.839388 AP2=0.244985
+[2026-11-02 06:14:40] mAP@0.1=8.62%
+[2026-11-02 06:14:40] mAP@0.2=6.09%
+[2026-11-02 06:14:40] mAP@0.3=5.05%
+[2026-11-02 06:14:40] mAP@0.4=3.44%
+[2026-11-02 06:14:40] mAP@0.5=2.30%
+[2026-11-02 06:14:40] average_mAP=5.10%
+[2026-11-02 06:14:40] epoch=9 global_step=1030 best_checkpoint_eligible=True
+[2026-11-02 06:14:50] epoch=9/10 batch=40/125 loss=1.2357 loss1=0.1794 loss2=1.0478 loss3=0.0085 lr=2.00e-07 global_step=1040 peak_vram=3.33GB
+[2026-11-02 06:14:50] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:14:50] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:15:02] AUC1=0.851450 AP1=0.262363
+[2026-11-02 06:15:02] AUC2=0.839334 AP2=0.244919
+[2026-11-02 06:15:44] mAP@0.1=8.62%
+[2026-11-02 06:15:44] mAP@0.2=6.10%
+[2026-11-02 06:15:44] mAP@0.3=5.05%
+[2026-11-02 06:15:44] mAP@0.4=3.44%
+[2026-11-02 06:15:44] mAP@0.5=2.30%
+[2026-11-02 06:15:44] average_mAP=5.10%
+[2026-11-02 06:15:44] epoch=9 global_step=1040 best_checkpoint_eligible=True
+[2026-11-02 06:15:53] epoch=9/10 batch=50/125 loss=1.2620 loss1=0.1793 loss2=1.0741 loss3=0.0086 lr=2.00e-07 global_step=1050 peak_vram=3.33GB
+[2026-11-02 06:15:53] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:15:53] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:16:06] AUC1=0.851449 AP1=0.262357
+[2026-11-02 06:16:06] AUC2=0.839326 AP2=0.244881
+[2026-11-02 06:16:47] mAP@0.1=8.63%
+[2026-11-02 06:16:47] mAP@0.2=6.11%
+[2026-11-02 06:16:47] mAP@0.3=5.06%
+[2026-11-02 06:16:47] mAP@0.4=3.45%
+[2026-11-02 06:16:47] mAP@0.5=2.31%
+[2026-11-02 06:16:47] average_mAP=5.11%
+[2026-11-02 06:16:47] epoch=9 global_step=1050 best_checkpoint_eligible=True
+[2026-11-02 06:16:57] epoch=9/10 batch=60/125 loss=1.1816 loss1=0.2097 loss2=0.9632 loss3=0.0087 lr=2.00e-07 global_step=1060 peak_vram=3.33GB
+[2026-11-02 06:16:57] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:16:57] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:17:09] AUC1=0.851455 AP1=0.262360
+[2026-11-02 06:17:09] AUC2=0.839372 AP2=0.244824
+[2026-11-02 06:17:51] mAP@0.1=8.62%
+[2026-11-02 06:17:51] mAP@0.2=6.10%
+[2026-11-02 06:17:51] mAP@0.3=5.06%
+[2026-11-02 06:17:51] mAP@0.4=3.45%
+[2026-11-02 06:17:51] mAP@0.5=2.31%
+[2026-11-02 06:17:51] average_mAP=5.11%
+[2026-11-02 06:17:51] epoch=9 global_step=1060 best_checkpoint_eligible=True
+[2026-11-02 06:18:00] epoch=9/10 batch=70/125 loss=0.9943 loss1=0.1259 loss2=0.8599 loss3=0.0085 lr=2.00e-07 global_step=1070 peak_vram=3.33GB
+[2026-11-02 06:18:00] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:18:00] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:18:13] AUC1=0.851455 AP1=0.262358
+[2026-11-02 06:18:13] AUC2=0.839305 AP2=0.244798
+[2026-11-02 06:18:54] mAP@0.1=8.58%
+[2026-11-02 06:18:54] mAP@0.2=6.05%
+[2026-11-02 06:18:54] mAP@0.3=5.01%
+[2026-11-02 06:18:54] mAP@0.4=3.40%
+[2026-11-02 06:18:54] mAP@0.5=2.27%
+[2026-11-02 06:18:54] average_mAP=5.06%
+[2026-11-02 06:18:54] epoch=9 global_step=1070 best_checkpoint_eligible=True
+[2026-11-02 06:19:04] epoch=9/10 batch=80/125 loss=1.1989 loss1=0.1661 loss2=1.0244 loss3=0.0083 lr=2.00e-07 global_step=1080 peak_vram=3.33GB
+[2026-11-02 06:19:04] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:19:04] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:19:16] AUC1=0.851448 AP1=0.262350
+[2026-11-02 06:19:16] AUC2=0.839147 AP2=0.244616
+[2026-11-02 06:19:58] mAP@0.1=8.58%
+[2026-11-02 06:19:58] mAP@0.2=6.06%
+[2026-11-02 06:19:58] mAP@0.3=5.02%
+[2026-11-02 06:19:58] mAP@0.4=3.41%
+[2026-11-02 06:19:58] mAP@0.5=2.27%
+[2026-11-02 06:19:58] average_mAP=5.07%
+[2026-11-02 06:19:58] epoch=9 global_step=1080 best_checkpoint_eligible=True
+[2026-11-02 06:20:08] epoch=9/10 batch=90/125 loss=1.1662 loss1=0.2139 loss2=0.9441 loss3=0.0083 lr=2.00e-07 global_step=1090 peak_vram=3.33GB
+[2026-11-02 06:20:08] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:20:08] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:20:21] AUC1=0.851443 AP1=0.262343
+[2026-11-02 06:20:21] AUC2=0.839060 AP2=0.244501
+[2026-11-02 06:21:02] mAP@0.1=8.57%
+[2026-11-02 06:21:02] mAP@0.2=6.06%
+[2026-11-02 06:21:02] mAP@0.3=5.01%
+[2026-11-02 06:21:02] mAP@0.4=3.40%
+[2026-11-02 06:21:02] mAP@0.5=2.27%
+[2026-11-02 06:21:02] average_mAP=5.06%
+[2026-11-02 06:21:02] epoch=9 global_step=1090 best_checkpoint_eligible=True
+[2026-11-02 06:21:12] epoch=9/10 batch=100/125 loss=1.3032 loss1=0.2571 loss2=1.0379 loss3=0.0082 lr=2.00e-07 global_step=1100 peak_vram=3.33GB
+[2026-11-02 06:21:12] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:21:12] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:21:24] AUC1=0.851448 AP1=0.262356
+[2026-11-02 06:21:24] AUC2=0.839035 AP2=0.244462
+[2026-11-02 06:22:06] mAP@0.1=8.60%
+[2026-11-02 06:22:06] mAP@0.2=6.07%
+[2026-11-02 06:22:06] mAP@0.3=5.02%
+[2026-11-02 06:22:06] mAP@0.4=3.42%
+[2026-11-02 06:22:06] mAP@0.5=2.28%
+[2026-11-02 06:22:06] average_mAP=5.08%
+[2026-11-02 06:22:06] epoch=9 global_step=1100 best_checkpoint_eligible=True
+[2026-11-02 06:22:16] epoch=9/10 batch=110/125 loss=1.1709 loss1=0.1998 loss2=0.9628 loss3=0.0083 lr=2.00e-07 global_step=1110 peak_vram=3.33GB
+[2026-11-02 06:22:16] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:22:16] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:22:28] AUC1=0.851446 AP1=0.262349
+[2026-11-02 06:22:28] AUC2=0.839103 AP2=0.244557
+[2026-11-02 06:23:09] mAP@0.1=8.59%
+[2026-11-02 06:23:09] mAP@0.2=6.06%
+[2026-11-02 06:23:09] mAP@0.3=5.02%
+[2026-11-02 06:23:09] mAP@0.4=3.41%
+[2026-11-02 06:23:09] mAP@0.5=2.28%
+[2026-11-02 06:23:09] average_mAP=5.07%
+[2026-11-02 06:23:09] epoch=9 global_step=1110 best_checkpoint_eligible=True
+[2026-11-02 06:23:20] epoch=9/10 batch=120/125 loss=1.3333 loss1=0.2362 loss2=1.0885 loss3=0.0086 lr=2.00e-07 global_step=1120 peak_vram=3.33GB
+[2026-11-02 06:23:20] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:23:20] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:23:32] AUC1=0.851442 AP1=0.262352
+[2026-11-02 06:23:32] AUC2=0.839267 AP2=0.244572
+[2026-11-02 06:24:13] mAP@0.1=8.60%
+[2026-11-02 06:24:13] mAP@0.2=6.05%
+[2026-11-02 06:24:13] mAP@0.3=5.00%
+[2026-11-02 06:24:13] mAP@0.4=3.42%
+[2026-11-02 06:24:13] mAP@0.5=2.28%
+[2026-11-02 06:24:13] average_mAP=5.07%
+[2026-11-02 06:24:13] epoch=9 global_step=1120 best_checkpoint_eligible=True
+[2026-11-02 06:24:19] epoch=9/10 batch=125/125 loss=1.2484 loss1=0.2378 loss2=1.0020 loss3=0.0086 lr=2.00e-07 global_step=1125 peak_vram=3.33GB
+[2026-11-02 06:24:19] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:24:19] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:24:31] AUC1=0.851443 AP1=0.262354
+[2026-11-02 06:24:31] AUC2=0.839285 AP2=0.244600
+[2026-11-02 06:25:12] mAP@0.1=8.59%
+[2026-11-02 06:25:12] mAP@0.2=6.04%
+[2026-11-02 06:25:12] mAP@0.3=4.99%
+[2026-11-02 06:25:12] mAP@0.4=3.40%
+[2026-11-02 06:25:12] mAP@0.5=2.27%
+[2026-11-02 06:25:12] average_mAP=5.06%
+[2026-11-02 06:25:12] epoch=9 global_step=1125 best_checkpoint_eligible=True
+[2026-11-02 06:25:12] epoch_summary=9/10 batches=125 avg_loss1=0.1779 avg_loss2=0.9687 avg_loss3=0.0084 avg_loss=1.1550 peak_vram=3.33GB
+[2026-11-02 06:25:13] completed_epoch=9 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 06:25:13] epoch=10 enhancement_active=True aux_branch=c aux_mode=gated_residual cnn_kernel=3 learning_rates=[2.0000000000000004e-07]
+[2026-11-02 06:25:23] epoch=10/10 batch=10/125 loss=1.0884 loss1=0.1644 loss2=0.9153 loss3=0.0087 lr=2.00e-07 global_step=1135 peak_vram=3.33GB
+[2026-11-02 06:25:23] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:25:23] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:25:36] AUC1=0.851446 AP1=0.262366
+[2026-11-02 06:25:36] AUC2=0.839306 AP2=0.244684
+[2026-11-02 06:26:17] mAP@0.1=8.60%
+[2026-11-02 06:26:17] mAP@0.2=6.06%
+[2026-11-02 06:26:17] mAP@0.3=5.01%
+[2026-11-02 06:26:17] mAP@0.4=3.42%
+[2026-11-02 06:26:17] mAP@0.5=2.28%
+[2026-11-02 06:26:17] average_mAP=5.07%
+[2026-11-02 06:26:17] epoch=10 global_step=1135 best_checkpoint_eligible=True
+[2026-11-02 06:26:26] epoch=10/10 batch=20/125 loss=1.1458 loss1=0.2101 loss2=0.9269 loss3=0.0087 lr=2.00e-07 global_step=1145 peak_vram=3.33GB
+[2026-11-02 06:26:26] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:26:26] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:26:39] AUC1=0.851442 AP1=0.262359
+[2026-11-02 06:26:39] AUC2=0.839320 AP2=0.244712
+[2026-11-02 06:27:20] mAP@0.1=8.63%
+[2026-11-02 06:27:20] mAP@0.2=6.09%
+[2026-11-02 06:27:20] mAP@0.3=5.04%
+[2026-11-02 06:27:20] mAP@0.4=3.41%
+[2026-11-02 06:27:20] mAP@0.5=2.28%
+[2026-11-02 06:27:20] average_mAP=5.09%
+[2026-11-02 06:27:20] epoch=10 global_step=1145 best_checkpoint_eligible=True
+[2026-11-02 06:27:30] epoch=10/10 batch=30/125 loss=1.0705 loss1=0.1439 loss2=0.9177 loss3=0.0089 lr=2.00e-07 global_step=1155 peak_vram=3.33GB
+[2026-11-02 06:27:30] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:27:30] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:27:42] AUC1=0.851432 AP1=0.262336
+[2026-11-02 06:27:42] AUC2=0.839376 AP2=0.244756
+[2026-11-02 06:28:24] mAP@0.1=8.66%
+[2026-11-02 06:28:24] mAP@0.2=6.12%
+[2026-11-02 06:28:24] mAP@0.3=5.04%
+[2026-11-02 06:28:24] mAP@0.4=3.42%
+[2026-11-02 06:28:24] mAP@0.5=2.28%
+[2026-11-02 06:28:24] average_mAP=5.11%
+[2026-11-02 06:28:24] epoch=10 global_step=1155 best_checkpoint_eligible=True
+[2026-11-02 06:28:34] epoch=10/10 batch=40/125 loss=1.1704 loss1=0.2085 loss2=0.9533 loss3=0.0087 lr=2.00e-07 global_step=1165 peak_vram=3.33GB
+[2026-11-02 06:28:34] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:28:34] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:28:46] AUC1=0.851429 AP1=0.262329
+[2026-11-02 06:28:46] AUC2=0.839205 AP2=0.244494
+[2026-11-02 06:29:28] mAP@0.1=8.59%
+[2026-11-02 06:29:28] mAP@0.2=6.07%
+[2026-11-02 06:29:28] mAP@0.3=5.02%
+[2026-11-02 06:29:28] mAP@0.4=3.42%
+[2026-11-02 06:29:28] mAP@0.5=2.28%
+[2026-11-02 06:29:28] average_mAP=5.07%
+[2026-11-02 06:29:28] epoch=10 global_step=1165 best_checkpoint_eligible=True
+[2026-11-02 06:29:38] epoch=10/10 batch=50/125 loss=1.1914 loss1=0.1643 loss2=1.0186 loss3=0.0085 lr=2.00e-07 global_step=1175 peak_vram=3.33GB
+[2026-11-02 06:29:38] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:29:38] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:29:50] AUC1=0.851426 AP1=0.262321
+[2026-11-02 06:29:50] AUC2=0.839087 AP2=0.244459
+[2026-11-02 06:30:32] mAP@0.1=8.59%
+[2026-11-02 06:30:32] mAP@0.2=6.06%
+[2026-11-02 06:30:32] mAP@0.3=5.02%
+[2026-11-02 06:30:32] mAP@0.4=3.41%
+[2026-11-02 06:30:32] mAP@0.5=2.28%
+[2026-11-02 06:30:32] average_mAP=5.07%
+[2026-11-02 06:30:32] epoch=10 global_step=1175 best_checkpoint_eligible=True
+[2026-11-02 06:30:43] epoch=10/10 batch=60/125 loss=1.1787 loss1=0.1694 loss2=1.0009 loss3=0.0084 lr=2.00e-07 global_step=1185 peak_vram=3.33GB
+[2026-11-02 06:30:43] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:30:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:30:55] AUC1=0.851420 AP1=0.262319
+[2026-11-02 06:30:55] AUC2=0.839098 AP2=0.244504
+[2026-11-02 06:31:36] mAP@0.1=8.60%
+[2026-11-02 06:31:36] mAP@0.2=6.07%
+[2026-11-02 06:31:36] mAP@0.3=5.03%
+[2026-11-02 06:31:36] mAP@0.4=3.41%
+[2026-11-02 06:31:36] mAP@0.5=2.28%
+[2026-11-02 06:31:36] average_mAP=5.08%
+[2026-11-02 06:31:36] epoch=10 global_step=1185 best_checkpoint_eligible=True
+[2026-11-02 06:31:47] epoch=10/10 batch=70/125 loss=1.1660 loss1=0.1812 loss2=0.9764 loss3=0.0084 lr=2.00e-07 global_step=1195 peak_vram=3.33GB
+[2026-11-02 06:31:47] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:31:47] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:32:00] AUC1=0.851423 AP1=0.262322
+[2026-11-02 06:32:00] AUC2=0.839164 AP2=0.244614
+[2026-11-02 06:32:41] mAP@0.1=8.60%
+[2026-11-02 06:32:41] mAP@0.2=6.07%
+[2026-11-02 06:32:41] mAP@0.3=5.03%
+[2026-11-02 06:32:41] mAP@0.4=3.41%
+[2026-11-02 06:32:41] mAP@0.5=2.28%
+[2026-11-02 06:32:41] average_mAP=5.08%
+[2026-11-02 06:32:41] epoch=10 global_step=1195 best_checkpoint_eligible=True
+[2026-11-02 06:32:51] epoch=10/10 batch=80/125 loss=1.0890 loss1=0.1617 loss2=0.9188 loss3=0.0085 lr=2.00e-07 global_step=1205 peak_vram=3.33GB
+[2026-11-02 06:32:51] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:32:51] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:33:04] AUC1=0.851428 AP1=0.262336
+[2026-11-02 06:33:04] AUC2=0.839265 AP2=0.244635
+[2026-11-02 06:33:45] mAP@0.1=8.58%
+[2026-11-02 06:33:45] mAP@0.2=6.05%
+[2026-11-02 06:33:45] mAP@0.3=5.01%
+[2026-11-02 06:33:45] mAP@0.4=3.41%
+[2026-11-02 06:33:45] mAP@0.5=2.27%
+[2026-11-02 06:33:45] average_mAP=5.06%
+[2026-11-02 06:33:45] epoch=10 global_step=1205 best_checkpoint_eligible=True
+[2026-11-02 06:33:56] epoch=10/10 batch=90/125 loss=1.1075 loss1=0.1378 loss2=0.9612 loss3=0.0086 lr=2.00e-07 global_step=1215 peak_vram=3.33GB
+[2026-11-02 06:33:56] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:33:56] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:34:08] AUC1=0.851432 AP1=0.262353
+[2026-11-02 06:34:08] AUC2=0.839321 AP2=0.244709
+[2026-11-02 06:34:50] mAP@0.1=8.61%
+[2026-11-02 06:34:50] mAP@0.2=6.07%
+[2026-11-02 06:34:50] mAP@0.3=5.02%
+[2026-11-02 06:34:50] mAP@0.4=3.42%
+[2026-11-02 06:34:50] mAP@0.5=2.28%
+[2026-11-02 06:34:50] average_mAP=5.08%
+[2026-11-02 06:34:50] epoch=10 global_step=1215 best_checkpoint_eligible=True
+[2026-11-02 06:35:00] epoch=10/10 batch=100/125 loss=1.1833 loss1=0.1787 loss2=0.9959 loss3=0.0086 lr=2.00e-07 global_step=1225 peak_vram=3.33GB
+[2026-11-02 06:35:00] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:35:00] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:35:13] AUC1=0.851436 AP1=0.262359
+[2026-11-02 06:35:13] AUC2=0.839386 AP2=0.244828
+[2026-11-02 06:35:54] mAP@0.1=8.60%
+[2026-11-02 06:35:54] mAP@0.2=6.06%
+[2026-11-02 06:35:54] mAP@0.3=5.01%
+[2026-11-02 06:35:54] mAP@0.4=3.42%
+[2026-11-02 06:35:54] mAP@0.5=2.28%
+[2026-11-02 06:35:54] average_mAP=5.08%
+[2026-11-02 06:35:54] epoch=10 global_step=1225 best_checkpoint_eligible=True
+[2026-11-02 06:36:05] epoch=10/10 batch=110/125 loss=1.1100 loss1=0.1495 loss2=0.9519 loss3=0.0086 lr=2.00e-07 global_step=1235 peak_vram=3.33GB
+[2026-11-02 06:36:05] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:36:05] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:36:17] AUC1=0.851442 AP1=0.262372
+[2026-11-02 06:36:17] AUC2=0.839339 AP2=0.244794
+[2026-11-02 06:36:58] mAP@0.1=8.60%
+[2026-11-02 06:36:58] mAP@0.2=6.06%
+[2026-11-02 06:36:58] mAP@0.3=5.01%
+[2026-11-02 06:36:58] mAP@0.4=3.42%
+[2026-11-02 06:36:58] mAP@0.5=2.28%
+[2026-11-02 06:36:58] average_mAP=5.07%
+[2026-11-02 06:36:58] epoch=10 global_step=1235 best_checkpoint_eligible=True
+[2026-11-02 06:37:09] epoch=10/10 batch=120/125 loss=1.1794 loss1=0.1743 loss2=0.9966 loss3=0.0085 lr=2.00e-07 global_step=1245 peak_vram=3.33GB
+[2026-11-02 06:37:09] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:37:09] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:37:22] AUC1=0.851442 AP1=0.262372
+[2026-11-02 06:37:22] AUC2=0.839232 AP2=0.244749
+[2026-11-02 06:38:03] mAP@0.1=8.60%
+[2026-11-02 06:38:03] mAP@0.2=6.06%
+[2026-11-02 06:38:03] mAP@0.3=5.01%
+[2026-11-02 06:38:03] mAP@0.4=3.41%
+[2026-11-02 06:38:03] mAP@0.5=2.27%
+[2026-11-02 06:38:03] average_mAP=5.07%
+[2026-11-02 06:38:03] epoch=10 global_step=1245 best_checkpoint_eligible=True
+[2026-11-02 06:38:08] epoch=10/10 batch=125/125 loss=1.1606 loss1=0.1683 loss2=0.9838 loss3=0.0085 lr=2.00e-07 global_step=1250 peak_vram=3.33GB
+[2026-11-02 06:38:08] enhancement_active=True evaluation=raw_scores repeat=16 evaluation_backend=topk_variants.test_ucf
+[2026-11-02 06:38:08] temporal_eval_active=False evaluation_mode=original
+[2026-11-02 06:38:20] AUC1=0.851443 AP1=0.262371
+[2026-11-02 06:38:20] AUC2=0.839099 AP2=0.244692
+[2026-11-02 06:39:01] mAP@0.1=8.62%
+[2026-11-02 06:39:01] mAP@0.2=6.08%
+[2026-11-02 06:39:01] mAP@0.3=5.03%
+[2026-11-02 06:39:01] mAP@0.4=3.41%
+[2026-11-02 06:39:01] mAP@0.5=2.27%
+[2026-11-02 06:39:01] average_mAP=5.08%
+[2026-11-02 06:39:01] epoch=10 global_step=1250 best_checkpoint_eligible=True
+[2026-11-02 06:39:01] epoch_summary=10/10 batches=125 avg_loss1=0.1779 avg_loss2=0.9679 avg_loss3=0.0086 avg_loss=1.1544 peak_vram=3.33GB
+[2026-11-02 06:39:02] completed_epoch=10 saved_last=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/last.pt
+[2026-11-02 06:39:02] model_saved=outputs/cnn_grf_c_k3_ch128_s234_20261102_r2/best.pt
+[2026-11-02 06:39:02] training_complete best_test_metrics={"AUC1": 0.851512775324067, "AP1": 0.2624513416651758, "AUC2": 0.8391973082688291, "AP2": 0.24408141140648276, "mAP": 5.085377724413371, "epoch": 8, "global_step": 995}

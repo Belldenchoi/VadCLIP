@@ -1,0 +1,1283 @@
+{
+  "protocol": "augment_topk_v1",
+  "augmentation": "tail26",
+  "pooling": {
+    "method": "temporal",
+    "c_temperature": 1.0,
+    "a_temperature": 1.0,
+    "multi_percentages": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "c_smoothing_kernel": 1,
+    "a_smoothing_kernel": 3,
+    "a_temporal_segment": true,
+    "a_tv_weight": 0.05,
+    "tv_scope": "original",
+    "start_epoch": 1
+  },
+  "seed": 234,
+  "epochs": 10,
+  "batch_size_per_loader": 64,
+  "lr": 2e-05,
+  "scheduler_milestones": [
+    4,
+    8
+  ],
+  "scheduler_gamma": 0.1,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "visual_length": 256,
+  "task_view_reduction": "weighted_sum",
+  "view_loss_weights": [
+    1.0,
+    0.5
+  ],
+  "text_loss_copies": 1,
+  "consistency_weight": 0.0,
+  "amp": false,
+  "rewind_each_epoch": true,
+  "checkpoint_selection": "mid_epoch_auc_branch_c",
+  "eval_steps": 1280,
+  "num_workers": 4,
+  "debug_max_steps": 0,
+  "runtime_signature": "173d09428b5e2091b911b9a6ec52edf654d2278002f84f8b54d069d4b7e6ce65",
+  "tail_offset": 26,
+  "repeat_ratio": 0.0,
+  "repeat_min_gap": 4,
+  "repeat_crop_side": "tail",
+  "initialization": "scratch_vadclip_frozen_pretrained_clip",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cublas_workspace": null
+  },
+  "input_hashes": {
+    "train_list": "2330de4617de5a31f22216b21d90573acf8a8c9da7adb6e62117fa1c193e3cf6",
+    "test_list": "0e12174031b769617b1232437f886f08e98ba8ecded0e90bedf34710dab6f7b9",
+    "gt_path": "c6448801e0f73d19adf82506cd58d60a90c4f0913e49dcc1ad1d677ee12d6301",
+    "gt_segment_path": "865269ea955df40e73e93920c699b1bf133f369f08408f0cb205dd422e6cce2a",
+    "gt_label_path": "7752b805f0a0c7f6da57d8cdf16edee718fc8cf57fcd779aaebec62ba884ee27"
+  }
+}
+epoch: 1/10 | lr: 2e-05 | run: tail26_temporal_e10_s234
+[step 0] loss1=2.07531595 loss2=3.96191621 loss3=0.09786855
+epoch: 1 | step: 1280 | loss1: 0.94250726 | loss2: 3.77447300 | loss3: 0.09755306 | loss_smooth_a: 0.00013707 | weighted_smooth_a: 6.85337066e-06 | loss_total: 4.81454021
+AUC1:  0.7915823608452679  AP1:  0.21683388294359995
+AUC2:  0.4529460423405335  AP2: 0.0664390109205294
+mAP@0.1 =1.78%
+mAP@0.2 =1.55%
+mAP@0.3 =1.34%
+mAP@0.4 =1.08%
+mAP@0.5 =1.05%
+average MAP: 1.36
+[select] new best AUC branch C 0.791582 at epoch 1 step 11
+epoch: 1 | step: 2560 | loss1: 0.73738199 | loss2: 3.58262524 | loss3: 0.09687289 | loss_smooth_a: 0.00021857 | weighted_smooth_a: 1.09284742e-05 | loss_total: 4.41689105
+AUC1:  0.8175277669058226  AP1:  0.23807599647687835
+AUC2:  0.638056814115338  AP2: 0.12852931319247404
+mAP@0.1 =1.78%
+mAP@0.2 =1.40%
+mAP@0.3 =1.20%
+mAP@0.4 =1.05%
+mAP@0.5 =0.67%
+average MAP: 1.22
+[select] new best AUC branch C 0.817528 at epoch 1 step 21
+epoch: 1 | step: 3840 | loss1: 0.63988265 | loss2: 3.37910385 | loss3: 0.09576255 | loss_smooth_a: 0.00040536 | weighted_smooth_a: 2.02678914e-05 | loss_total: 4.11476933
+AUC1:  0.8415515149058705  AP1:  0.258548167960302
+AUC2:  0.7879565931701578  AP2: 0.206476537508112
+mAP@0.1 =3.62%
+mAP@0.2 =3.14%
+mAP@0.3 =2.63%
+mAP@0.4 =2.15%
+mAP@0.5 =2.06%
+average MAP: 2.72
+[select] new best AUC branch C 0.841552 at epoch 1 step 31
+epoch: 1 | step: 5120 | loss1: 0.56760668 | loss2: 3.20348841 | loss3: 0.09303138 | loss_smooth_a: 0.00066784 | weighted_smooth_a: 3.33921303e-05 | loss_total: 3.86415987
+AUC1:  0.8542864334686167  AP1:  0.2786859876860288
+AUC2:  0.8016329485269155  AP2: 0.2012840976624164
+mAP@0.1 =3.58%
+mAP@0.2 =3.02%
+mAP@0.3 =2.06%
+mAP@0.4 =1.37%
+mAP@0.5 =0.95%
+average MAP: 2.20
+[select] new best AUC branch C 0.854286 at epoch 1 step 41
+epoch: 1 | step: 6400 | loss1: 0.52505599 | loss2: 3.04700556 | loss3: 0.08732885 | loss_smooth_a: 0.00097708 | weighted_smooth_a: 4.88542301e-05 | loss_total: 3.65943926
+AUC1:  0.852875840693823  AP1:  0.3012988659920067
+AUC2:  0.8076588894496537  AP2: 0.2032928291895211
+mAP@0.1 =6.16%
+mAP@0.2 =5.16%
+mAP@0.3 =2.80%
+mAP@0.4 =2.05%
+mAP@0.5 =1.54%
+average MAP: 3.54
+epoch: 1 | step: 7680 | loss1: 0.48516961 | loss2: 2.91363891 | loss3: 0.08146522 | loss_smooth_a: 0.00123578 | weighted_smooth_a: 6.17889703e-05 | loss_total: 3.48033553
+AUC1:  0.852536800682534  AP1:  0.2835540956991731
+AUC2:  0.8146189440730484  AP2: 0.20826179844584436
+mAP@0.1 =5.81%
+mAP@0.2 =4.62%
+mAP@0.3 =2.79%
+mAP@0.4 =2.31%
+mAP@0.5 =1.85%
+average MAP: 3.48
+epoch: 1 | step: 8960 | loss1: 0.45510293 | loss2: 2.80069627 | loss3: 0.07591612 | loss_smooth_a: 0.00140696 | weighted_smooth_a: 7.03480217e-05 | loss_total: 3.33178568
+AUC1:  0.8547510571959012  AP1:  0.27611728908315114
+AUC2:  0.8260469449975814  AP2: 0.21454163372639637
+mAP@0.1 =6.31%
+mAP@0.2 =4.57%
+mAP@0.3 =3.24%
+mAP@0.4 =2.65%
+mAP@0.5 =2.25%
+average MAP: 3.81
+[select] new best AUC branch C 0.854751 at epoch 1 step 71
+epoch: 1 | step: 10240 | loss1: 0.43192782 | loss2: 2.70827249 | loss3: 0.07179458 | loss_smooth_a: 0.00154660 | weighted_smooth_a: 7.73299091e-05 | loss_total: 3.21207221
+AUC1:  0.8585413498617828  AP1:  0.2995615826020912
+AUC2:  0.8320464714991408  AP2: 0.2216123161082247
+mAP@0.1 =5.82%
+mAP@0.2 =4.75%
+mAP@0.3 =2.79%
+mAP@0.4 =2.31%
+mAP@0.5 =1.80%
+average MAP: 3.49
+[select] new best AUC branch C 0.858541 at epoch 1 step 81
+epoch: 1 | step: 11520 | loss1: 0.41221038 | loss2: 2.62841587 | loss3: 0.06843673 | loss_smooth_a: 0.00165704 | weighted_smooth_a: 8.28522405e-05 | loss_total: 3.10914582
+AUC1:  0.8601585941572041  AP1:  0.31454883126306676
+AUC2:  0.8343942918716538  AP2: 0.22220695576715535
+mAP@0.1 =8.53%
+mAP@0.2 =6.36%
+mAP@0.3 =5.77%
+mAP@0.4 =4.92%
+mAP@0.5 =3.61%
+average MAP: 5.84
+[select] new best AUC branch C 0.860159 at epoch 1 step 91
+epoch: 1 | step: 12800 | loss1: 0.39533585 | loss2: 2.56238552 | loss3: 0.06572795 | loss_smooth_a: 0.00175093 | weighted_smooth_a: 8.75462876e-05 | loss_total: 3.02353687
+AUC1:  0.863370455862149  AP1:  0.31931196105892923
+AUC2:  0.8379335733518011  AP2: 0.23141127050399585
+mAP@0.1 =7.41%
+mAP@0.2 =5.36%
+mAP@0.3 =3.98%
+mAP@0.4 =3.35%
+mAP@0.5 =2.34%
+average MAP: 4.49
+[select] new best AUC branch C 0.863370 at epoch 1 step 101
+epoch: 1 | step: 14080 | loss1: 0.37767401 | loss2: 2.49763369 | loss3: 0.06327742 | loss_smooth_a: 0.00183367 | weighted_smooth_a: 9.16833810e-05 | loss_total: 2.93867680
+AUC1:  0.8660483659117835  AP1:  0.31816849755002696
+AUC2:  0.840219473499864  AP2: 0.23921012083872076
+mAP@0.1 =6.70%
+mAP@0.2 =4.78%
+mAP@0.3 =2.68%
+mAP@0.4 =2.01%
+mAP@0.5 =1.38%
+average MAP: 3.51
+[select] new best AUC branch C 0.866048 at epoch 1 step 111
+epoch: 1 | step: 15360 | loss1: 0.36241246 | loss2: 2.44293697 | loss3: 0.06099990 | loss_smooth_a: 0.00189696 | weighted_smooth_a: 9.48479091e-05 | loss_total: 2.86644417
+AUC1:  0.8633912743320089  AP1:  0.3080635497161418
+AUC2:  0.8413495617083078  AP2: 0.2350905295256034
+mAP@0.1 =7.09%
+mAP@0.2 =5.86%
+mAP@0.3 =3.47%
+mAP@0.4 =2.87%
+mAP@0.5 =2.03%
+average MAP: 4.26
+epoch: 1 | loss1: 0.35686210 | loss2: 2.42383630 | loss3: 0.06007487 | loss_smooth_a: 0.00191716 | weighted_smooth_a: 9.58579913e-05 | loss_total: 2.84086913
+AUC1:  0.8627848435044914  AP1:  0.30229317676177403
+AUC2:  0.841531978563503  AP2: 0.23571945921460347
+mAP@0.1 =7.79%
+mAP@0.2 =6.43%
+mAP@0.3 =3.99%
+mAP@0.4 =3.56%
+mAP@0.5 =2.43%
+average MAP: 4.84
+epoch: 2/10 | lr: 2e-05 | run: tail26_temporal_e10_s234
+epoch: 2 | step: 1280 | loss1: 0.19564162 | loss2: 1.81156555 | loss3: 0.03795323 | loss_smooth_a: 0.00256776 | weighted_smooth_a: 1.28387819e-04 | loss_total: 2.04528881
+AUC1:  0.865494479050591  AP1:  0.3164286252284296
+AUC2:  0.8416430895761752  AP2: 0.2338533885914977
+mAP@0.1 =8.98%
+mAP@0.2 =7.30%
+mAP@0.3 =4.63%
+mAP@0.4 =3.72%
+mAP@0.5 =2.61%
+average MAP: 5.45
+epoch: 2 | step: 2560 | loss1: 0.18412526 | loss2: 1.79113545 | loss3: 0.03578608 | loss_smooth_a: 0.00263308 | weighted_smooth_a: 1.31653753e-04 | loss_total: 2.01117843
+AUC1:  0.8636182270232078  AP1:  0.3061918187010922
+AUC2:  0.8377937386983729  AP2: 0.2292418374368648
+mAP@0.1 =7.86%
+mAP@0.2 =6.49%
+mAP@0.3 =4.14%
+mAP@0.4 =3.34%
+mAP@0.5 =1.89%
+average MAP: 4.74
+epoch: 2 | step: 3840 | loss1: 0.18507130 | loss2: 1.77851489 | loss3: 0.03476987 | loss_smooth_a: 0.00261675 | weighted_smooth_a: 1.30837289e-04 | loss_total: 1.99848689
+AUC1:  0.8624141914281829  AP1:  0.30974223655974586
+AUC2:  0.8426819521198898  AP2: 0.2391157998812955
+mAP@0.1 =9.70%
+mAP@0.2 =7.90%
+mAP@0.3 =5.65%
+mAP@0.4 =4.60%
+mAP@0.5 =3.67%
+average MAP: 6.30
+epoch: 2 | step: 5120 | loss1: 0.17476544 | loss2: 1.74417699 | loss3: 0.03341293 | loss_smooth_a: 0.00263487 | weighted_smooth_a: 1.31743435e-04 | loss_total: 1.95248710
+AUC1:  0.8613407107007934  AP1:  0.31421698654224345
+AUC2:  0.8431716129659468  AP2: 0.24200430777206458
+mAP@0.1 =9.28%
+mAP@0.2 =7.00%
+mAP@0.3 =4.60%
+mAP@0.4 =3.73%
+mAP@0.5 =3.32%
+average MAP: 5.59
+epoch: 2 | step: 6400 | loss1: 0.16817483 | loss2: 1.72279756 | loss3: 0.03213646 | loss_smooth_a: 0.00265018 | weighted_smooth_a: 1.32509186e-04 | loss_total: 1.92324136
+AUC1:  0.8592938026388631  AP1:  0.311295865623783
+AUC2:  0.8419765027761198  AP2: 0.24073562033408208
+mAP@0.1 =8.87%
+mAP@0.2 =7.01%
+mAP@0.3 =4.55%
+mAP@0.4 =3.63%
+mAP@0.5 =2.93%
+average MAP: 5.40
+epoch: 2 | step: 7680 | loss1: 0.16550011 | loss2: 1.69729858 | loss3: 0.03125516 | loss_smooth_a: 0.00265498 | weighted_smooth_a: 1.32748915e-04 | loss_total: 1.89418659
+AUC1:  0.8681302634044238  AP1:  0.32907276366798377
+AUC2:  0.8495430315052059  AP2: 0.25596439737865617
+mAP@0.1 =8.42%
+mAP@0.2 =7.01%
+mAP@0.3 =4.75%
+mAP@0.4 =3.64%
+mAP@0.5 =3.08%
+average MAP: 5.38
+[select] new best AUC branch C 0.868130 at epoch 2 step 186
+epoch: 2 | step: 8960 | loss1: 0.16305256 | loss2: 1.68193499 | loss3: 0.03073678 | loss_smooth_a: 0.00264604 | weighted_smooth_a: 1.32302219e-04 | loss_total: 1.87585663
+AUC1:  0.8705943560130589  AP1:  0.3114004628418787
+AUC2:  0.849322430048236  AP2: 0.25431547869631455
+mAP@0.1 =11.32%
+mAP@0.2 =8.73%
+mAP@0.3 =5.80%
+mAP@0.4 =5.28%
+mAP@0.5 =3.57%
+average MAP: 6.94
+[select] new best AUC branch C 0.870594 at epoch 2 step 196
+epoch: 2 | step: 10240 | loss1: 0.15854098 | loss2: 1.65739484 | loss3: 0.03018143 | loss_smooth_a: 0.00264779 | weighted_smooth_a: 1.32389711e-04 | loss_total: 1.84624963
+AUC1:  0.8685908062871743  AP1:  0.3277913545529656
+AUC2:  0.8483791171870794  AP2: 0.252618684689585
+mAP@0.1 =9.10%
+mAP@0.2 =7.75%
+mAP@0.3 =4.99%
+mAP@0.4 =3.65%
+mAP@0.5 =3.23%
+average MAP: 5.74
+epoch: 2 | step: 11520 | loss1: 0.15718849 | loss2: 1.63158259 | loss3: 0.02995899 | loss_smooth_a: 0.00263957 | weighted_smooth_a: 1.31978559e-04 | loss_total: 1.81886205
+AUC1:  0.8684890325174  AP1:  0.32191147773826395
+AUC2:  0.8517111608061113  AP2: 0.2575550880432811
+mAP@0.1 =11.99%
+mAP@0.2 =9.63%
+mAP@0.3 =5.73%
+mAP@0.4 =5.28%
+mAP@0.5 =4.37%
+average MAP: 7.40
+epoch: 2 | step: 12800 | loss1: 0.15298040 | loss2: 1.60873527 | loss3: 0.02977875 | loss_smooth_a: 0.00263883 | weighted_smooth_a: 1.31941405e-04 | loss_total: 1.79162636
+AUC1:  0.864647261714488  AP1:  0.31685080788278985
+AUC2:  0.8505925694863243  AP2: 0.2555339434272494
+mAP@0.1 =10.71%
+mAP@0.2 =8.55%
+mAP@0.3 =5.05%
+mAP@0.4 =4.49%
+mAP@0.5 =3.59%
+average MAP: 6.48
+epoch: 2 | step: 14080 | loss1: 0.15036680 | loss2: 1.58776060 | loss3: 0.02942838 | loss_smooth_a: 0.00264177 | weighted_smooth_a: 1.32088375e-04 | loss_total: 1.76768786
+AUC1:  0.8713760020037183  AP1:  0.3215617319129539
+AUC2:  0.8523505896196201  AP2: 0.2554544729443919
+mAP@0.1 =13.41%
+mAP@0.2 =10.21%
+mAP@0.3 =6.11%
+mAP@0.4 =5.00%
+mAP@0.5 =3.86%
+average MAP: 7.72
+[select] new best AUC branch C 0.871376 at epoch 2 step 236
+epoch: 2 | step: 15360 | loss1: 0.14918513 | loss2: 1.56343815 | loss3: 0.02920894 | loss_smooth_a: 0.00263392 | weighted_smooth_a: 1.31695871e-04 | loss_total: 1.74196391
+AUC1:  0.8773052466039664  AP1:  0.3197797305039687
+AUC2:  0.8589461218203905  AP2: 0.2641075844998662
+mAP@0.1 =11.72%
+mAP@0.2 =9.47%
+mAP@0.3 =7.02%
+mAP@0.4 =4.67%
+mAP@0.5 =3.84%
+average MAP: 7.35
+[select] new best AUC branch C 0.877305 at epoch 2 step 246
+epoch: 2 | loss1: 0.14821292 | loss2: 1.55590611 | loss3: 0.02904408 | loss_smooth_a: 0.00263694 | weighted_smooth_a: 1.31847063e-04 | loss_total: 1.73329495
+AUC1:  0.8737367062052606  AP1:  0.3064493522655824
+AUC2:  0.8505896083139526  AP2: 0.25107072232350336
+mAP@0.1 =11.77%
+mAP@0.2 =10.13%
+mAP@0.3 =7.05%
+mAP@0.4 =5.60%
+mAP@0.5 =4.65%
+average MAP: 7.84
+epoch: 3/10 | lr: 2e-05 | run: tail26_temporal_e10_s234
+epoch: 3 | step: 1280 | loss1: 0.08397734 | loss2: 1.25080848 | loss3: 0.02438613 | loss_smooth_a: 0.00226175 | weighted_smooth_a: 1.13087724e-04 | loss_total: 1.35928501
+AUC1:  0.8728924604208772  AP1:  0.3193539259573167
+AUC2:  0.8512504130239109  AP2: 0.25129256590606547
+mAP@0.1 =12.30%
+mAP@0.2 =10.62%
+mAP@0.3 =6.44%
+mAP@0.4 =5.77%
+mAP@0.5 =4.69%
+average MAP: 7.96
+epoch: 3 | step: 2560 | loss1: 0.07959134 | loss2: 1.22078789 | loss3: 0.02429070 | loss_smooth_a: 0.00232636 | weighted_smooth_a: 1.16317765e-04 | loss_total: 1.32478623
+AUC1:  0.876875053490711  AP1:  0.3443734130509222
+AUC2:  0.8565847542673058  AP2: 0.266986074389035
+mAP@0.1 =14.51%
+mAP@0.2 =11.84%
+mAP@0.3 =6.22%
+mAP@0.4 =4.21%
+mAP@0.5 =3.38%
+average MAP: 8.03
+epoch: 3 | step: 3840 | loss1: 0.09592394 | loss2: 1.23351258 | loss3: 0.02329742 | loss_smooth_a: 0.00241599 | weighted_smooth_a: 1.20799374e-04 | loss_total: 1.35285472
+AUC1:  0.8705881161714749  AP1:  0.31330519347488717
+AUC2:  0.8551001089223603  AP2: 0.2581361749939719
+mAP@0.1 =13.95%
+mAP@0.2 =10.31%
+mAP@0.3 =6.76%
+mAP@0.4 =5.39%
+mAP@0.5 =3.29%
+average MAP: 7.94
+epoch: 3 | step: 5120 | loss1: 0.09539027 | loss2: 1.22060855 | loss3: 0.02321647 | loss_smooth_a: 0.00246226 | weighted_smooth_a: 1.23112880e-04 | loss_total: 1.33933839
+AUC1:  0.870574255849682  AP1:  0.30496200438685805
+AUC2:  0.8528900117473459  AP2: 0.2480422994566189
+mAP@0.1 =13.72%
+mAP@0.2 =9.55%
+mAP@0.3 =6.08%
+mAP@0.4 =4.78%
+mAP@0.5 =3.75%
+average MAP: 7.58
+epoch: 3 | step: 6400 | loss1: 0.09364481 | loss2: 1.20670780 | loss3: 0.02366884 | loss_smooth_a: 0.00248225 | weighted_smooth_a: 1.24112394e-04 | loss_total: 1.32414556
+AUC1:  0.8740199024516258  AP1:  0.3193740484422171
+AUC2:  0.8537298312031847  AP2: 0.2505689446556015
+mAP@0.1 =14.74%
+mAP@0.2 =9.87%
+mAP@0.3 =6.47%
+mAP@0.4 =4.96%
+mAP@0.5 =3.92%
+average MAP: 7.99
+epoch: 3 | step: 7680 | loss1: 0.09127769 | loss2: 1.19830235 | loss3: 0.02329733 | loss_smooth_a: 0.00243057 | weighted_smooth_a: 1.21528426e-04 | loss_total: 1.31299890
+AUC1:  0.871046538331021  AP1:  0.3271599947166098
+AUC2:  0.8526285560647004  AP2: 0.24806853847297428
+mAP@0.1 =13.95%
+mAP@0.2 =11.17%
+mAP@0.3 =6.41%
+mAP@0.4 =3.62%
+mAP@0.5 =2.76%
+average MAP: 7.58
+epoch: 3 | step: 8960 | loss1: 0.08859478 | loss2: 1.18493936 | loss3: 0.02292927 | loss_smooth_a: 0.00243033 | weighted_smooth_a: 1.21516561e-04 | loss_total: 1.29658493
+AUC1:  0.8708739546106071  AP1:  0.343168862365796
+AUC2:  0.8577155733857267  AP2: 0.26522722268347276
+mAP@0.1 =15.34%
+mAP@0.2 =9.83%
+mAP@0.3 =4.39%
+mAP@0.4 =3.46%
+mAP@0.5 =2.73%
+average MAP: 7.15
+epoch: 3 | step: 10240 | loss1: 0.08455086 | loss2: 1.15791555 | loss3: 0.02285417 | loss_smooth_a: 0.00240604 | weighted_smooth_a: 1.20301900e-04 | loss_total: 1.26544087
+AUC1:  0.8755948104060851  AP1:  0.3365606935402057
+AUC2:  0.8606119394255025  AP2: 0.2724757229014475
+mAP@0.1 =12.65%
+mAP@0.2 =9.90%
+mAP@0.3 =7.31%
+mAP@0.4 =5.35%
+mAP@0.5 =3.29%
+average MAP: 7.70
+epoch: 3 | step: 11520 | loss1: 0.08142360 | loss2: 1.13865474 | loss3: 0.02293077 | loss_smooth_a: 0.00239347 | weighted_smooth_a: 1.19673468e-04 | loss_total: 1.24312878
+AUC1:  0.873635958508171  AP1:  0.32305213415637934
+AUC2:  0.8532534110689163  AP2: 0.25421116468366955
+mAP@0.1 =15.68%
+mAP@0.2 =10.24%
+mAP@0.3 =5.99%
+mAP@0.4 =3.69%
+mAP@0.5 =2.47%
+average MAP: 7.61
+epoch: 3 | step: 12800 | loss1: 0.07950841 | loss2: 1.12319133 | loss3: 0.02274360 | loss_smooth_a: 0.00238164 | weighted_smooth_a: 1.19082042e-04 | loss_total: 1.22556242
+AUC1:  0.8760252066580076  AP1:  0.32958983710786327
+AUC2:  0.857216586880866  AP2: 0.26111076029806873
+mAP@0.1 =14.35%
+mAP@0.2 =11.18%
+mAP@0.3 =6.91%
+mAP@0.4 =4.33%
+mAP@0.5 =3.49%
+average MAP: 8.05
+epoch: 3 | step: 14080 | loss1: 0.07724440 | loss2: 1.10924307 | loss3: 0.02250097 | loss_smooth_a: 0.00238708 | weighted_smooth_a: 1.19354093e-04 | loss_total: 1.20910779
+AUC1:  0.8721524690704328  AP1:  0.3313853635178799
+AUC2:  0.8525754825662838  AP2: 0.25435619567124035
+mAP@0.1 =14.27%
+mAP@0.2 =10.08%
+mAP@0.3 =7.19%
+mAP@0.4 =4.45%
+mAP@0.5 =3.24%
+average MAP: 7.85
+epoch: 3 | step: 15360 | loss1: 0.07499922 | loss2: 1.09417656 | loss3: 0.02227927 | loss_smooth_a: 0.00237545 | weighted_smooth_a: 1.18772295e-04 | loss_total: 1.19157383
+AUC1:  0.8712820070918822  AP1:  0.3213589188995855
+AUC2:  0.8589166817266063  AP2: 0.2648423617765711
+mAP@0.1 =14.64%
+mAP@0.2 =9.67%
+mAP@0.3 =7.01%
+mAP@0.4 =4.58%
+mAP@0.5 =3.50%
+average MAP: 7.88
+epoch: 3 | loss1: 0.07446938 | loss2: 1.08889256 | loss3: 0.02205327 | loss_smooth_a: 0.00236607 | weighted_smooth_a: 1.18303463e-04 | loss_total: 1.18553352
+AUC1:  0.8732702160487968  AP1:  0.3300447751350425
+AUC2:  0.8572369266959735  AP2: 0.261447988978751
+mAP@0.1 =13.75%
+mAP@0.2 =10.47%
+mAP@0.3 =7.42%
+mAP@0.4 =4.13%
+mAP@0.5 =3.12%
+average MAP: 7.78
+epoch: 4/10 | lr: 2e-05 | run: tail26_temporal_e10_s234
+epoch: 4 | step: 1280 | loss1: 0.09294851 | loss2: 1.21780697 | loss3: 0.02556738 | loss_smooth_a: 0.00246365 | weighted_smooth_a: 1.23182458e-04 | loss_total: 1.33644604
+AUC1:  0.8731255246945743  AP1:  0.32789378893038357
+AUC2:  0.8498998780293164  AP2: 0.2524522187759227
+mAP@0.1 =11.50%
+mAP@0.2 =9.62%
+mAP@0.3 =7.14%
+mAP@0.4 =6.40%
+mAP@0.5 =4.69%
+average MAP: 7.87
+epoch: 4 | step: 2560 | loss1: 0.09897180 | loss2: 1.19882630 | loss3: 0.02535422 | loss_smooth_a: 0.00239833 | weighted_smooth_a: 1.19916475e-04 | loss_total: 1.32327223
+AUC1:  0.8595888838873612  AP1:  0.3198438019487385
+AUC2:  0.8498539708219626  AP2: 0.2544158304339648
+mAP@0.1 =13.58%
+mAP@0.2 =8.97%
+mAP@0.3 =5.99%
+mAP@0.4 =5.19%
+mAP@0.5 =4.22%
+average MAP: 7.59
+epoch: 4 | step: 3840 | loss1: 0.09034406 | loss2: 1.20774099 | loss3: 0.02569757 | loss_smooth_a: 0.00240450 | weighted_smooth_a: 1.20225131e-04 | loss_total: 1.32390284
+AUC1:  0.8692691817504787  AP1:  0.32937746337084833
+AUC2:  0.8487481537920146  AP2: 0.25188490114300915
+mAP@0.1 =12.88%
+mAP@0.2 =10.00%
+mAP@0.3 =7.01%
+mAP@0.4 =6.17%
+mAP@0.5 =4.05%
+average MAP: 8.02
+epoch: 4 | step: 5120 | loss1: 0.09052802 | loss2: 1.19755296 | loss3: 0.02531352 | loss_smooth_a: 0.00238402 | weighted_smooth_a: 1.19201173e-04 | loss_total: 1.31351369
+AUC1:  0.8696137883358251  AP1:  0.33612123737541233
+AUC2:  0.8535729460612272  AP2: 0.26019847437985866
+mAP@0.1 =14.57%
+mAP@0.2 =11.87%
+mAP@0.3 =8.01%
+mAP@0.4 =5.80%
+mAP@0.5 =4.96%
+average MAP: 9.04
+epoch: 4 | step: 6400 | loss1: 0.09162574 | loss2: 1.19453468 | loss3: 0.02487617 | loss_smooth_a: 0.00235147 | weighted_smooth_a: 1.17573439e-04 | loss_total: 1.31115415
+AUC1:  0.8691875675473137  AP1:  0.3220205023025123
+AUC2:  0.8498205051166033  AP2: 0.2509417507615924
+mAP@0.1 =15.33%
+mAP@0.2 =10.44%
+mAP@0.3 =6.33%
+mAP@0.4 =4.45%
+mAP@0.5 =3.62%
+average MAP: 8.03
+epoch: 4 | step: 7680 | loss1: 0.08792051 | loss2: 1.17651908 | loss3: 0.02464480 | loss_smooth_a: 0.00236060 | weighted_smooth_a: 1.18030137e-04 | loss_total: 1.28920241
+AUC1:  0.8663945433929103  AP1:  0.31605383508698687
+AUC2:  0.8489456541566264  AP2: 0.24730011304859828
+mAP@0.1 =13.77%
+mAP@0.2 =10.77%
+mAP@0.3 =7.65%
+mAP@0.4 =5.01%
+mAP@0.5 =3.46%
+average MAP: 8.13
+epoch: 4 | step: 8960 | loss1: 0.08581589 | loss2: 1.16238966 | loss3: 0.02458217 | loss_smooth_a: 0.00235168 | weighted_smooth_a: 1.17583791e-04 | loss_total: 1.27290530
+AUC1:  0.8724866313442133  AP1:  0.32670840226443176
+AUC2:  0.857011865270251  AP2: 0.2600527708783052
+mAP@0.1 =15.24%
+mAP@0.2 =11.10%
+mAP@0.3 =6.70%
+mAP@0.4 =4.89%
+mAP@0.5 =4.20%
+average MAP: 8.43
+epoch: 4 | step: 10240 | loss1: 0.08382257 | loss2: 1.14824992 | loss3: 0.02449977 | loss_smooth_a: 0.00233624 | weighted_smooth_a: 1.16812221e-04 | loss_total: 1.25668907
+AUC1:  0.871701434411803  AP1:  0.3237714855215176
+AUC2:  0.8547009642384606  AP2: 0.26477111847540413
+mAP@0.1 =13.77%
+mAP@0.2 =9.39%
+mAP@0.3 =6.74%
+mAP@0.4 =4.43%
+mAP@0.5 =4.03%
+average MAP: 7.67
+epoch: 4 | step: 11520 | loss1: 0.08362623 | loss2: 1.13701203 | loss3: 0.02431815 | loss_smooth_a: 0.00232819 | weighted_smooth_a: 1.16409720e-04 | loss_total: 1.24507282
+AUC1:  0.8695852538401511  AP1:  0.31128791601405326
+AUC2:  0.8568416844615645  AP2: 0.26333829936815595
+mAP@0.1 =15.11%
+mAP@0.2 =11.08%
+mAP@0.3 =6.52%
+mAP@0.4 =5.00%
+mAP@0.5 =3.99%
+average MAP: 8.34
+epoch: 4 | step: 12800 | loss1: 0.08240934 | loss2: 1.12294787 | loss3: 0.02389538 | loss_smooth_a: 0.00233205 | weighted_smooth_a: 1.16602420e-04 | loss_total: 1.22936918
+AUC1:  0.8670841839703247  AP1:  0.3159492052847661
+AUC2:  0.8502819185671648  AP2: 0.2577353744930983
+mAP@0.1 =13.95%
+mAP@0.2 =10.08%
+mAP@0.3 =5.59%
+mAP@0.4 =4.31%
+mAP@0.5 =2.85%
+average MAP: 7.36
+epoch: 4 | step: 14080 | loss1: 0.08100012 | loss2: 1.11632907 | loss3: 0.02357312 | loss_smooth_a: 0.00231979 | weighted_smooth_a: 1.15989300e-04 | loss_total: 1.22101829
+AUC1:  0.8758611585612065  AP1:  0.32941934898547953
+AUC2:  0.8678386341231799  AP2: 0.2823550758003384
+mAP@0.1 =14.58%
+mAP@0.2 =11.79%
+mAP@0.3 =7.70%
+mAP@0.4 =4.58%
+mAP@0.5 =3.76%
+average MAP: 8.48
+epoch: 4 | step: 15360 | loss1: 0.08006070 | loss2: 1.10971991 | loss3: 0.02326666 | loss_smooth_a: 0.00233782 | weighted_smooth_a: 1.16891207e-04 | loss_total: 1.21316415
+AUC1:  0.8754119060922265  AP1:  0.329656192013609
+AUC2:  0.8613614797760778  AP2: 0.2744411027712439
+mAP@0.1 =15.32%
+mAP@0.2 =10.44%
+mAP@0.3 =7.22%
+mAP@0.4 =5.79%
+mAP@0.5 =4.74%
+average MAP: 8.70
+epoch: 4 | loss1: 0.07906894 | loss2: 1.10670366 | loss3: 0.02326031 | loss_smooth_a: 0.00234668 | weighted_smooth_a: 1.17334048e-04 | loss_total: 1.20915023
+AUC1:  0.8756221488672513  AP1:  0.32386710898690996
+AUC2:  0.8552038879450932  AP2: 0.25968743298462804
+mAP@0.1 =13.27%
+mAP@0.2 =9.36%
+mAP@0.3 =6.00%
+mAP@0.4 =3.59%
+mAP@0.5 =2.59%
+average MAP: 6.96
+epoch: 5/10 | lr: 2e-06 | run: tail26_temporal_e10_s234
+epoch: 5 | step: 1280 | loss1: 0.09310944 | loss2: 1.21961679 | loss3: 0.02530203 | loss_smooth_a: 0.00236320 | weighted_smooth_a: 1.18160002e-04 | loss_total: 1.33814642
+AUC1:  0.8761713893947916  AP1:  0.3184194907562181
+AUC2:  0.8552312954474578  AP2: 0.25814627219127534
+mAP@0.1 =12.27%
+mAP@0.2 =9.68%
+mAP@0.3 =6.94%
+mAP@0.4 =5.76%
+mAP@0.5 =5.11%
+average MAP: 7.95
+epoch: 5 | step: 2560 | loss1: 0.09288511 | loss2: 1.22173735 | loss3: 0.02641929 | loss_smooth_a: 0.00240101 | weighted_smooth_a: 1.20050377e-04 | loss_total: 1.34116180
+AUC1:  0.8750165556160456  AP1:  0.3163636180584079
+AUC2:  0.8528855656795058  AP2: 0.25504414252950336
+mAP@0.1 =12.53%
+mAP@0.2 =9.70%
+mAP@0.3 =6.80%
+mAP@0.4 =5.47%
+mAP@0.5 =4.84%
+average MAP: 7.87
+epoch: 5 | step: 3840 | loss1: 0.08908175 | loss2: 1.22877642 | loss3: 0.02626353 | loss_smooth_a: 0.00233667 | weighted_smooth_a: 1.16833330e-04 | loss_total: 1.34423852
+AUC1:  0.8740498300040735  AP1:  0.3164435916801234
+AUC2:  0.8526156556472491  AP2: 0.2553971698926501
+mAP@0.1 =12.54%
+mAP@0.2 =9.91%
+mAP@0.3 =7.32%
+mAP@0.4 =5.92%
+mAP@0.5 =4.98%
+average MAP: 8.13
+epoch: 5 | step: 5120 | loss1: 0.09104992 | loss2: 1.22631976 | loss3: 0.02584704 | loss_smooth_a: 0.00233316 | weighted_smooth_a: 1.16658093e-04 | loss_total: 1.34333337
+AUC1:  0.8732150695536418  AP1:  0.3180631912405376
+AUC2:  0.8538051913858351  AP2: 0.2568682227981308
+mAP@0.1 =13.02%
+mAP@0.2 =10.10%
+mAP@0.3 =7.33%
+mAP@0.4 =6.14%
+mAP@0.5 =3.81%
+average MAP: 8.08
+epoch: 5 | step: 6400 | loss1: 0.08745716 | loss2: 1.22816766 | loss3: 0.02573622 | loss_smooth_a: 0.00233380 | weighted_smooth_a: 1.16690063e-04 | loss_total: 1.34147773
+AUC1:  0.8730360847410596  AP1:  0.320430270489103
+AUC2:  0.8529266531624924  AP2: 0.25854018150129304
+mAP@0.1 =12.75%
+mAP@0.2 =10.28%
+mAP@0.3 =6.62%
+mAP@0.4 =6.13%
+mAP@0.5 =3.87%
+average MAP: 7.93
+epoch: 5 | step: 7680 | loss1: 0.08593281 | loss2: 1.23077983 | loss3: 0.02567713 | loss_smooth_a: 0.00234978 | weighted_smooth_a: 1.17488810e-04 | loss_total: 1.34250725
+AUC1:  0.8726321837209536  AP1:  0.32177055373758434
+AUC2:  0.8520885780858216  AP2: 0.25678017276873677
+mAP@0.1 =13.03%
+mAP@0.2 =10.54%
+mAP@0.3 =7.56%
+mAP@0.4 =6.35%
+mAP@0.5 =4.23%
+average MAP: 8.34
+epoch: 5 | step: 8960 | loss1: 0.08503466 | loss2: 1.23778198 | loss3: 0.02564588 | loss_smooth_a: 0.00234770 | weighted_smooth_a: 1.17384806e-04 | loss_total: 1.34857990
+AUC1:  0.8729481943685928  AP1:  0.3232540392114519
+AUC2:  0.8521286820329157  AP2: 0.2558644887145882
+mAP@0.1 =12.99%
+mAP@0.2 =10.52%
+mAP@0.3 =7.48%
+mAP@0.4 =6.48%
+mAP@0.5 =4.21%
+average MAP: 8.34
+epoch: 5 | step: 10240 | loss1: 0.08385925 | loss2: 1.22877567 | loss3: 0.02549126 | loss_smooth_a: 0.00235843 | weighted_smooth_a: 1.17921654e-04 | loss_total: 1.33824410
+AUC1:  0.8741428955935753  AP1:  0.3241482115397263
+AUC2:  0.8526775420461454  AP2: 0.25658594057573225
+mAP@0.1 =12.88%
+mAP@0.2 =10.27%
+mAP@0.3 =7.06%
+mAP@0.4 =6.59%
+mAP@0.5 =4.25%
+average MAP: 8.21
+epoch: 5 | step: 11520 | loss1: 0.08321495 | loss2: 1.22416507 | loss3: 0.02537326 | loss_smooth_a: 0.00235881 | weighted_smooth_a: 1.17940553e-04 | loss_total: 1.33287123
+AUC1:  0.8745973171631889  AP1:  0.32585777883270706
+AUC2:  0.8545925740977204  AP2: 0.2574201544945113
+mAP@0.1 =12.83%
+mAP@0.2 =10.04%
+mAP@0.3 =6.57%
+mAP@0.4 =6.07%
+mAP@0.5 =3.97%
+average MAP: 7.90
+epoch: 5 | step: 12800 | loss1: 0.08216482 | loss2: 1.22082001 | loss3: 0.02531960 | loss_smooth_a: 0.00233554 | weighted_smooth_a: 1.16777175e-04 | loss_total: 1.32842122
+AUC1:  0.8747106334166134  AP1:  0.32899198803084695
+AUC2:  0.8546886269006365  AP2: 0.2581767908894005
+mAP@0.1 =12.82%
+mAP@0.2 =10.06%
+mAP@0.3 =6.42%
+mAP@0.4 =5.81%
+mAP@0.5 =3.75%
+average MAP: 7.77
+epoch: 5 | step: 14080 | loss1: 0.08125817 | loss2: 1.21802280 | loss3: 0.02529122 | loss_smooth_a: 0.00232216 | weighted_smooth_a: 1.16107986e-04 | loss_total: 1.32468830
+AUC1:  0.8748529974800723  AP1:  0.32873379537006464
+AUC2:  0.8559567583055839  AP2: 0.2595001117503578
+mAP@0.1 =12.81%
+mAP@0.2 =10.29%
+mAP@0.3 =6.50%
+mAP@0.4 =5.95%
+mAP@0.5 =3.78%
+average MAP: 7.87
+epoch: 5 | step: 15360 | loss1: 0.08191067 | loss2: 1.21799456 | loss3: 0.02524168 | loss_smooth_a: 0.00231626 | weighted_smooth_a: 1.15812938e-04 | loss_total: 1.32526273
+AUC1:  0.8747505557251178  AP1:  0.3283060070890538
+AUC2:  0.8560122150691051  AP2: 0.2603219937980654
+mAP@0.1 =13.83%
+mAP@0.2 =11.20%
+mAP@0.3 =7.55%
+mAP@0.4 =5.56%
+mAP@0.5 =4.74%
+average MAP: 8.57
+epoch: 5 | loss1: 0.08174815 | loss2: 1.21530801 | loss3: 0.02522229 | loss_smooth_a: 0.00231430 | weighted_smooth_a: 1.15714967e-04 | loss_total: 1.32239415
+AUC1:  0.8746677385369888  AP1:  0.32828002999903
+AUC2:  0.8557981519526461  AP2: 0.25994707237446285
+mAP@0.1 =13.76%
+mAP@0.2 =11.34%
+mAP@0.3 =7.52%
+mAP@0.4 =6.93%
+mAP@0.5 =4.76%
+average MAP: 8.86
+epoch: 6/10 | lr: 2e-06 | run: tail26_temporal_e10_s234
+epoch: 6 | step: 1280 | loss1: 0.09929992 | loss2: 1.24642555 | loss3: 0.02537470 | loss_smooth_a: 0.00230912 | weighted_smooth_a: 1.15456179e-04 | loss_total: 1.37121564
+AUC1:  0.8765416622542082  AP1:  0.31746754672287225
+AUC2:  0.8537255844744289  AP2: 0.2581941526186595
+mAP@0.1 =12.62%
+mAP@0.2 =9.81%
+mAP@0.3 =6.44%
+mAP@0.4 =5.70%
+mAP@0.5 =4.70%
+average MAP: 7.86
+epoch: 6 | step: 2560 | loss1: 0.08844582 | loss2: 1.25307738 | loss3: 0.02634771 | loss_smooth_a: 0.00233957 | weighted_smooth_a: 1.16978445e-04 | loss_total: 1.36798790
+AUC1:  0.8742092598470653  AP1:  0.3163637839117295
+AUC2:  0.8547893372506079  AP2: 0.25757390360800114
+mAP@0.1 =12.16%
+mAP@0.2 =9.73%
+mAP@0.3 =6.20%
+mAP@0.4 =5.54%
+mAP@0.5 =4.88%
+average MAP: 7.70
+epoch: 6 | step: 3840 | loss1: 0.08884845 | loss2: 1.23221045 | loss3: 0.02638253 | loss_smooth_a: 0.00233837 | weighted_smooth_a: 1.16918629e-04 | loss_total: 1.34755836
+AUC1:  0.8725885263299443  AP1:  0.31627234919943337
+AUC2:  0.8535478054269934  AP2: 0.255599448777616
+mAP@0.1 =13.01%
+mAP@0.2 =10.24%
+mAP@0.3 =7.46%
+mAP@0.4 =6.08%
+mAP@0.5 =3.82%
+average MAP: 8.12
+epoch: 6 | step: 5120 | loss1: 0.08660589 | loss2: 1.24075601 | loss3: 0.02592481 | loss_smooth_a: 0.00231754 | weighted_smooth_a: 1.15877211e-04 | loss_total: 1.35340260
+AUC1:  0.871682069606695  AP1:  0.31569386454501547
+AUC2:  0.8519509869469913  AP2: 0.25389012277820733
+mAP@0.1 =12.69%
+mAP@0.2 =10.01%
+mAP@0.3 =7.05%
+mAP@0.4 =6.06%
+mAP@0.5 =3.74%
+average MAP: 7.91
+epoch: 6 | step: 6400 | loss1: 0.08673094 | loss2: 1.23869251 | loss3: 0.02579678 | loss_smooth_a: 0.00231172 | weighted_smooth_a: 1.15585826e-04 | loss_total: 1.35133582
+AUC1:  0.8714757138048116  AP1:  0.31577079100547933
+AUC2:  0.8514973034231564  AP2: 0.25291865635719346
+mAP@0.1 =12.79%
+mAP@0.2 =10.17%
+mAP@0.3 =6.43%
+mAP@0.4 =5.69%
+mAP@0.5 =3.26%
+average MAP: 7.67
+epoch: 6 | step: 7680 | loss1: 0.08513819 | loss2: 1.23718849 | loss3: 0.02567811 | loss_smooth_a: 0.00230859 | weighted_smooth_a: 1.15429691e-04 | loss_total: 1.34812022
+AUC1:  0.8719952187051686  AP1:  0.3170899973624328
+AUC2:  0.8535245038834776  AP2: 0.2555204327134887
+mAP@0.1 =12.65%
+mAP@0.2 =10.25%
+mAP@0.3 =6.98%
+mAP@0.4 =6.03%
+mAP@0.5 =3.85%
+average MAP: 7.95
+epoch: 6 | step: 8960 | loss1: 0.08305516 | loss2: 1.22727195 | loss3: 0.02551293 | loss_smooth_a: 0.00231304 | weighted_smooth_a: 1.15651967e-04 | loss_total: 1.33595571
+AUC1:  0.8721827628655874  AP1:  0.31609168334881
+AUC2:  0.8533852215596376  AP2: 0.25533090639497413
+mAP@0.1 =13.64%
+mAP@0.2 =10.78%
+mAP@0.3 =7.62%
+mAP@0.4 =6.50%
+mAP@0.5 =4.43%
+average MAP: 8.59
+epoch: 6 | step: 10240 | loss1: 0.08059744 | loss2: 1.22228272 | loss3: 0.02539170 | loss_smooth_a: 0.00230210 | weighted_smooth_a: 1.15104787e-04 | loss_total: 1.32838697
+AUC1:  0.8719877081348406  AP1:  0.31555311563333444
+AUC2:  0.8532447488543276  AP2: 0.2551613685564098
+mAP@0.1 =13.54%
+mAP@0.2 =10.99%
+mAP@0.3 =7.55%
+mAP@0.4 =6.54%
+mAP@0.5 =4.24%
+average MAP: 8.57
+epoch: 6 | step: 11520 | loss1: 0.08060357 | loss2: 1.21989730 | loss3: 0.02526680 | loss_smooth_a: 0.00230183 | weighted_smooth_a: 1.15091445e-04 | loss_total: 1.32588277
+AUC1:  0.8719295643249414  AP1:  0.3157173770840369
+AUC2:  0.8536714203104209  AP2: 0.25595316027833437
+mAP@0.1 =13.59%
+mAP@0.2 =11.03%
+mAP@0.3 =7.03%
+mAP@0.4 =6.50%
+mAP@0.5 =4.36%
+average MAP: 8.50
+epoch: 6 | step: 12800 | loss1: 0.07977201 | loss2: 1.22041853 | loss3: 0.02525344 | loss_smooth_a: 0.00230300 | weighted_smooth_a: 1.15149754e-04 | loss_total: 1.32555914
+AUC1:  0.8717672019454575  AP1:  0.3162956194937447
+AUC2:  0.8532552416337416  AP2: 0.25508445847137184
+mAP@0.1 =12.95%
+mAP@0.2 =10.34%
+mAP@0.3 =6.50%
+mAP@0.4 =5.67%
+mAP@0.5 =3.38%
+average MAP: 7.77
+epoch: 6 | step: 14080 | loss1: 0.08026486 | loss2: 1.21782926 | loss3: 0.02524063 | loss_smooth_a: 0.00229941 | weighted_smooth_a: 1.14970266e-04 | loss_total: 1.32344973
+AUC1:  0.8732158632957431  AP1:  0.3205654760789951
+AUC2:  0.8528275945189392  AP2: 0.258216815837903
+mAP@0.1 =13.34%
+mAP@0.2 =10.99%
+mAP@0.3 =7.27%
+mAP@0.4 =5.62%
+mAP@0.5 =4.24%
+average MAP: 8.29
+epoch: 6 | step: 15360 | loss1: 0.08040741 | loss2: 1.21762477 | loss3: 0.02514595 | loss_smooth_a: 0.00232079 | weighted_smooth_a: 1.16039578e-04 | loss_total: 1.32329417
+AUC1:  0.8741528164894508  AP1:  0.32374089115946647
+AUC2:  0.8537827911774829  AP2: 0.2597668377367355
+mAP@0.1 =13.98%
+mAP@0.2 =11.23%
+mAP@0.3 =7.51%
+mAP@0.4 =6.91%
+mAP@0.5 =4.71%
+average MAP: 8.87
+epoch: 6 | loss1: 0.08087037 | loss2: 1.21626641 | loss3: 0.02517000 | loss_smooth_a: 0.00232224 | weighted_smooth_a: 1.16112197e-04 | loss_total: 1.32242290
+AUC1:  0.8731828437170011  AP1:  0.32301958426041627
+AUC2:  0.8553229823444621  AP2: 0.2587775023125091
+mAP@0.1 =14.13%
+mAP@0.2 =11.26%
+mAP@0.3 =7.60%
+mAP@0.4 =6.93%
+mAP@0.5 =4.82%
+average MAP: 8.95
+epoch: 7/10 | lr: 2e-06 | run: tail26_temporal_e10_s234
+epoch: 7 | step: 1280 | loss1: 0.09973592 | loss2: 1.24158735 | loss3: 0.02545433 | loss_smooth_a: 0.00238674 | weighted_smooth_a: 1.19336856e-04 | loss_total: 1.36689695
+AUC1:  0.8741038694305605  AP1:  0.3160894572802855
+AUC2:  0.8530677090574165  AP2: 0.25449641662881634
+mAP@0.1 =11.76%
+mAP@0.2 =9.51%
+mAP@0.3 =6.84%
+mAP@0.4 =5.50%
+mAP@0.5 =4.44%
+average MAP: 7.61
+epoch: 7 | step: 2560 | loss1: 0.09642560 | loss2: 1.23935001 | loss3: 0.02608257 | loss_smooth_a: 0.00239556 | weighted_smooth_a: 1.19778039e-04 | loss_total: 1.36197797
+AUC1:  0.8708563461394518  AP1:  0.3084362191154506
+AUC2:  0.8535913149122939  AP2: 0.25665338057839326
+mAP@0.1 =11.73%
+mAP@0.2 =9.40%
+mAP@0.3 =6.85%
+mAP@0.4 =6.17%
+mAP@0.5 =3.65%
+average MAP: 7.56
+epoch: 7 | step: 3840 | loss1: 0.09225853 | loss2: 1.23274832 | loss3: 0.02577231 | loss_smooth_a: 0.00232351 | weighted_smooth_a: 1.16175593e-04 | loss_total: 1.35089535
+AUC1:  0.8691584377218956  AP1:  0.3157122225462732
+AUC2:  0.8505756910910913  AP2: 0.2513158223378526
+mAP@0.1 =12.41%
+mAP@0.2 =9.97%
+mAP@0.3 =7.08%
+mAP@0.4 =5.76%
+mAP@0.5 =3.66%
+average MAP: 7.78
+epoch: 7 | step: 5120 | loss1: 0.09285868 | loss2: 1.22746319 | loss3: 0.02524315 | loss_smooth_a: 0.00233834 | weighted_smooth_a: 1.16917144e-04 | loss_total: 1.34568195
+AUC1:  0.8699354211611716  AP1:  0.32086836349139725
+AUC2:  0.8500995575009649  AP2: 0.2533883187499192
+mAP@0.1 =12.64%
+mAP@0.2 =10.25%
+mAP@0.3 =7.14%
+mAP@0.4 =5.88%
+mAP@0.5 =4.56%
+average MAP: 8.10
+epoch: 7 | step: 6400 | loss1: 0.08694230 | loss2: 1.21700450 | loss3: 0.02508729 | loss_smooth_a: 0.00233777 | weighted_smooth_a: 1.16888288e-04 | loss_total: 1.32915098
+AUC1:  0.8706599640569112  AP1:  0.3235145744155988
+AUC2:  0.8506450863922063  AP2: 0.2535885783456589
+mAP@0.1 =12.79%
+mAP@0.2 =10.20%
+mAP@0.3 =6.50%
+mAP@0.4 =6.09%
+mAP@0.5 =3.98%
+average MAP: 7.91
+epoch: 7 | step: 7680 | loss1: 0.08677185 | loss2: 1.21600903 | loss3: 0.02500598 | loss_smooth_a: 0.00233282 | weighted_smooth_a: 1.16640819e-04 | loss_total: 1.32790350
+AUC1:  0.8715687888469339  AP1:  0.3273307332282043
+AUC2:  0.8513310988314693  AP2: 0.25542408878960754
+mAP@0.1 =13.21%
+mAP@0.2 =10.57%
+mAP@0.3 =6.90%
+mAP@0.4 =6.38%
+mAP@0.5 =4.87%
+average MAP: 8.39
+epoch: 7 | step: 8960 | loss1: 0.08448539 | loss2: 1.21333973 | loss3: 0.02500352 | loss_smooth_a: 0.00234412 | weighted_smooth_a: 1.17205894e-04 | loss_total: 1.32294584
+AUC1:  0.8721911100854998  AP1:  0.3278483854844893
+AUC2:  0.8508421303435256  AP2: 0.2549256701224876
+mAP@0.1 =12.67%
+mAP@0.2 =10.42%
+mAP@0.3 =6.93%
+mAP@0.4 =6.54%
+mAP@0.5 =4.28%
+average MAP: 8.17
+epoch: 7 | step: 10240 | loss1: 0.08304879 | loss2: 1.21589048 | loss3: 0.02504458 | loss_smooth_a: 0.00232884 | weighted_smooth_a: 1.16441902e-04 | loss_total: 1.32410030
+AUC1:  0.8718769731881869  AP1:  0.3245102547538109
+AUC2:  0.8535071815857733  AP2: 0.2569910508057144
+mAP@0.1 =13.47%
+mAP@0.2 =10.78%
+mAP@0.3 =7.06%
+mAP@0.4 =6.36%
+mAP@0.5 =4.30%
+average MAP: 8.39
+epoch: 7 | step: 11520 | loss1: 0.08231414 | loss2: 1.21163934 | loss3: 0.02501080 | loss_smooth_a: 0.00232924 | weighted_smooth_a: 1.16461779e-04 | loss_total: 1.31908076
+AUC1:  0.8717780903448398  AP1:  0.3234082489303747
+AUC2:  0.8542230658811616  AP2: 0.25812035424721197
+mAP@0.1 =12.98%
+mAP@0.2 =10.47%
+mAP@0.3 =6.71%
+mAP@0.4 =6.16%
+mAP@0.5 =3.97%
+average MAP: 8.06
+epoch: 7 | step: 12800 | loss1: 0.08394968 | loss2: 1.21214890 | loss3: 0.02509936 | loss_smooth_a: 0.00232047 | weighted_smooth_a: 1.16023349e-04 | loss_total: 1.32131396
+AUC1:  0.872327931484471  AP1:  0.3279074392420337
+AUC2:  0.8541935780609113  AP2: 0.25883896666541506
+mAP@0.1 =12.82%
+mAP@0.2 =10.31%
+mAP@0.3 =6.46%
+mAP@0.4 =5.97%
+mAP@0.5 =3.95%
+average MAP: 7.90
+epoch: 7 | step: 14080 | loss1: 0.08379204 | loss2: 1.21320178 | loss3: 0.02517346 | loss_smooth_a: 0.00231211 | weighted_smooth_a: 1.15605700e-04 | loss_total: 1.32228289
+AUC1:  0.8728143074522414  AP1:  0.3291818281508311
+AUC2:  0.8536926617387104  AP2: 0.2580446820678445
+mAP@0.1 =12.86%
+mAP@0.2 =10.33%
+mAP@0.3 =6.27%
+mAP@0.4 =5.90%
+mAP@0.5 =3.92%
+average MAP: 7.86
+epoch: 7 | step: 15360 | loss1: 0.08302800 | loss2: 1.21490577 | loss3: 0.02517560 | loss_smooth_a: 0.00229925 | weighted_smooth_a: 1.14962265e-04 | loss_total: 1.32322433
+AUC1:  0.8731029198647908  AP1:  0.328033973104786
+AUC2:  0.8545232810146483  AP2: 0.25902300554134905
+mAP@0.1 =13.56%
+mAP@0.2 =11.20%
+mAP@0.3 =7.45%
+mAP@0.4 =7.06%
+mAP@0.5 =4.83%
+average MAP: 8.82
+epoch: 7 | loss1: 0.08317911 | loss2: 1.21665305 | loss3: 0.02517716 | loss_smooth_a: 0.00230740 | weighted_smooth_a: 1.15370174e-04 | loss_total: 1.32512469
+AUC1:  0.8730104488636512  AP1:  0.3276729128820509
+AUC2:  0.854440639812071  AP2: 0.2588052988198167
+mAP@0.1 =13.87%
+mAP@0.2 =11.55%
+mAP@0.3 =7.46%
+mAP@0.4 =7.05%
+mAP@0.5 =4.78%
+average MAP: 8.94
+epoch: 8/10 | lr: 2e-06 | run: tail26_temporal_e10_s234
+epoch: 8 | step: 1280 | loss1: 0.08185602 | loss2: 1.26019536 | loss3: 0.02479975 | loss_smooth_a: 0.00248722 | weighted_smooth_a: 1.24360813e-04 | loss_total: 1.36697549
+AUC1:  0.8753912367328208  AP1:  0.3146011467271121
+AUC2:  0.854248611031948  AP2: 0.2568994267104855
+mAP@0.1 =12.00%
+mAP@0.2 =9.30%
+mAP@0.3 =7.00%
+mAP@0.4 =5.67%
+mAP@0.5 =3.58%
+average MAP: 7.51
+epoch: 8 | step: 2560 | loss1: 0.08556769 | loss2: 1.26235013 | loss3: 0.02542741 | loss_smooth_a: 0.00237086 | weighted_smooth_a: 1.18542872e-04 | loss_total: 1.37346378
+AUC1:  0.8745187556003997  AP1:  0.3145719531290819
+AUC2:  0.8538391218450341  AP2: 0.2564473488076834
+mAP@0.1 =12.37%
+mAP@0.2 =9.54%
+mAP@0.3 =6.93%
+mAP@0.4 =5.75%
+mAP@0.5 =3.75%
+average MAP: 7.67
+epoch: 8 | step: 3840 | loss1: 0.08549596 | loss2: 1.24509302 | loss3: 0.02531412 | loss_smooth_a: 0.00235036 | weighted_smooth_a: 1.17518218e-04 | loss_total: 1.35602062
+AUC1:  0.8743942135261112  AP1:  0.3152974902767399
+AUC2:  0.8572013515734854  AP2: 0.26363678872505425
+mAP@0.1 =12.26%
+mAP@0.2 =10.00%
+mAP@0.3 =6.41%
+mAP@0.4 =6.04%
+mAP@0.5 =3.73%
+average MAP: 7.69
+epoch: 8 | step: 5120 | loss1: 0.08364728 | loss2: 1.22408908 | loss3: 0.02538013 | loss_smooth_a: 0.00234531 | weighted_smooth_a: 1.17265741e-04 | loss_total: 1.33323375
+AUC1:  0.8737985712894246  AP1:  0.3164082860942571
+AUC2:  0.8533612961431707  AP2: 0.2592351429352751
+mAP@0.1 =12.51%
+mAP@0.2 =10.03%
+mAP@0.3 =6.52%
+mAP@0.4 =6.11%
+mAP@0.5 =3.87%
+average MAP: 7.81
+epoch: 8 | step: 6400 | loss1: 0.08509574 | loss2: 1.22947160 | loss3: 0.02558399 | loss_smooth_a: 0.00234332 | weighted_smooth_a: 1.17166036e-04 | loss_total: 1.34026850
+AUC1:  0.8733867991093215  AP1:  0.31812995310361797
+AUC2:  0.8512183975544121  AP2: 0.25525838279428215
+mAP@0.1 =12.59%
+mAP@0.2 =10.34%
+mAP@0.3 =6.52%
+mAP@0.4 =6.09%
+mAP@0.5 =4.04%
+average MAP: 7.92
+epoch: 8 | step: 7680 | loss1: 0.08491709 | loss2: 1.22341017 | loss3: 0.02544384 | loss_smooth_a: 0.00238948 | weighted_smooth_a: 1.19473857e-04 | loss_total: 1.33389059
+AUC1:  0.8732632516916559  AP1:  0.32002352032573794
+AUC2:  0.8538679818074051  AP2: 0.2571087443353016
+mAP@0.1 =13.20%
+mAP@0.2 =10.78%
+mAP@0.3 =7.55%
+mAP@0.4 =5.55%
+mAP@0.5 =4.69%
+average MAP: 8.35
+epoch: 8 | step: 8960 | loss1: 0.08731284 | loss2: 1.22125952 | loss3: 0.02520504 | loss_smooth_a: 0.00237015 | weighted_smooth_a: 1.18507304e-04 | loss_total: 1.33389590
+AUC1:  0.8735134034303091  AP1:  0.3190176230893281
+AUC2:  0.8523644210275151  AP2: 0.2564650480788624
+mAP@0.1 =12.59%
+mAP@0.2 =10.02%
+mAP@0.3 =6.62%
+mAP@0.4 =6.15%
+mAP@0.5 =3.90%
+average MAP: 7.86
+epoch: 8 | step: 10240 | loss1: 0.08591402 | loss2: 1.22124702 | loss3: 0.02528351 | loss_smooth_a: 0.00236029 | weighted_smooth_a: 1.18014668e-04 | loss_total: 1.33256258
+AUC1:  0.8733493331847209  AP1:  0.3188576623876265
+AUC2:  0.8531401446734312  AP2: 0.2569277148885352
+mAP@0.1 =12.85%
+mAP@0.2 =10.21%
+mAP@0.3 =6.62%
+mAP@0.4 =6.08%
+mAP@0.5 =3.84%
+average MAP: 7.92
+epoch: 8 | step: 11520 | loss1: 0.08373250 | loss2: 1.21875547 | loss3: 0.02527829 | loss_smooth_a: 0.00235101 | weighted_smooth_a: 1.17550371e-04 | loss_total: 1.32788382
+AUC1:  0.8732892467686421  AP1:  0.3211936195109436
+AUC2:  0.8551590955909183  AP2: 0.25773176170024503
+mAP@0.1 =13.63%
+mAP@0.2 =11.30%
+mAP@0.3 =8.10%
+mAP@0.4 =6.80%
+mAP@0.5 =4.69%
+average MAP: 8.90
+epoch: 8 | step: 12800 | loss1: 0.08311835 | loss2: 1.21489873 | loss3: 0.02528089 | loss_smooth_a: 0.00233860 | weighted_smooth_a: 1.16930240e-04 | loss_total: 1.32341491
+AUC1:  0.8735304114747191  AP1:  0.32195285502846915
+AUC2:  0.8551361830876056  AP2: 0.2571176024975929
+mAP@0.1 =13.79%
+mAP@0.2 =11.36%
+mAP@0.3 =7.45%
+mAP@0.4 =7.04%
+mAP@0.5 =4.78%
+average MAP: 8.88
+epoch: 8 | step: 14080 | loss1: 0.08260597 | loss2: 1.21449060 | loss3: 0.02523208 | loss_smooth_a: 0.00232879 | weighted_smooth_a: 1.16439308e-04 | loss_total: 1.32244508
+AUC1:  0.8740787258307986  AP1:  0.32582199415833235
+AUC2:  0.8546233979810034  AP2: 0.2581701725309416
+mAP@0.1 =14.02%
+mAP@0.2 =11.60%
+mAP@0.3 =7.39%
+mAP@0.4 =6.92%
+mAP@0.5 =4.91%
+average MAP: 8.97
+epoch: 8 | step: 15360 | loss1: 0.08178394 | loss2: 1.21203196 | loss3: 0.02515682 | loss_smooth_a: 0.00231187 | weighted_smooth_a: 1.15593737e-04 | loss_total: 1.31908831
+AUC1:  0.8739914998292745  AP1:  0.3260196545972548
+AUC2:  0.8554378014718687  AP2: 0.25867726710921934
+mAP@0.1 =14.29%
+mAP@0.2 =11.50%
+mAP@0.3 =7.29%
+mAP@0.4 =6.80%
+mAP@0.5 =4.72%
+average MAP: 8.92
+epoch: 8 | loss1: 0.08133464 | loss2: 1.21215154 | loss3: 0.02513813 | loss_smooth_a: 0.00230312 | weighted_smooth_a: 1.15156133e-04 | loss_total: 1.31873947
+AUC1:  0.8740831682844017  AP1:  0.32547236599721313
+AUC2:  0.8556837385465378  AP2: 0.25884736124475594
+mAP@0.1 =13.88%
+mAP@0.2 =11.45%
+mAP@0.3 =7.29%
+mAP@0.4 =6.96%
+mAP@0.5 =4.69%
+average MAP: 8.86
+epoch: 9/10 | lr: 2e-07 | run: tail26_temporal_e10_s234
+epoch: 9 | step: 1280 | loss1: 0.09602250 | loss2: 1.27254901 | loss3: 0.02448582 | loss_smooth_a: 0.00240018 | weighted_smooth_a: 1.20009094e-04 | loss_total: 1.39317736
+AUC1:  0.8772404566751484  AP1:  0.3191197322783693
+AUC2:  0.858461465766182  AP2: 0.26361493383030676
+mAP@0.1 =11.77%
+mAP@0.2 =9.54%
+mAP@0.3 =7.10%
+mAP@0.4 =4.61%
+mAP@0.5 =3.91%
+average MAP: 7.39
+epoch: 9 | step: 2560 | loss1: 0.08843592 | loss2: 1.24392621 | loss3: 0.02482579 | loss_smooth_a: 0.00240779 | weighted_smooth_a: 1.20389483e-04 | loss_total: 1.35730831
+AUC1:  0.877098005777323  AP1:  0.31870071620550444
+AUC2:  0.85810760895765  AP2: 0.26311994610738887
+mAP@0.1 =12.05%
+mAP@0.2 =9.81%
+mAP@0.3 =7.37%
+mAP@0.4 =5.79%
+mAP@0.5 =3.74%
+average MAP: 7.75
+epoch: 9 | step: 3840 | loss1: 0.08967395 | loss2: 1.25548905 | loss3: 0.02515384 | loss_smooth_a: 0.00243908 | weighted_smooth_a: 1.21953815e-04 | loss_total: 1.37043880
+AUC1:  0.876925485815761  AP1:  0.3184844646149564
+AUC2:  0.8569577807121348  AP2: 0.2617680551782341
+mAP@0.1 =12.01%
+mAP@0.2 =9.55%
+mAP@0.3 =7.03%
+mAP@0.4 =5.59%
+mAP@0.5 =3.57%
+average MAP: 7.55
+epoch: 9 | step: 5120 | loss1: 0.08952495 | loss2: 1.25065685 | loss3: 0.02540589 | loss_smooth_a: 0.00242113 | weighted_smooth_a: 1.21056301e-04 | loss_total: 1.36570876
+AUC1:  0.8767870874972807  AP1:  0.3185629543733771
+AUC2:  0.8561456112832468  AP2: 0.26063719019565207
+mAP@0.1 =12.03%
+mAP@0.2 =9.59%
+mAP@0.3 =7.04%
+mAP@0.4 =5.62%
+mAP@0.5 =3.58%
+average MAP: 7.57
+epoch: 9 | step: 6400 | loss1: 0.08918717 | loss2: 1.24879505 | loss3: 0.02555515 | loss_smooth_a: 0.00241051 | weighted_smooth_a: 1.20525330e-04 | loss_total: 1.36365789
+AUC1:  0.8766485919650858  AP1:  0.31844520954119604
+AUC2:  0.8554757365986012  AP2: 0.2595294091560314
+mAP@0.1 =12.22%
+mAP@0.2 =9.59%
+mAP@0.3 =6.93%
+mAP@0.4 =5.57%
+mAP@0.5 =3.57%
+average MAP: 7.58
+epoch: 9 | step: 7680 | loss1: 0.08990406 | loss2: 1.24660637 | loss3: 0.02565774 | loss_smooth_a: 0.00243325 | weighted_smooth_a: 1.21662385e-04 | loss_total: 1.36228984
+AUC1:  0.8765277710723895  AP1:  0.3181416874428186
+AUC2:  0.8551658154773457  AP2: 0.25900976198099773
+mAP@0.1 =12.28%
+mAP@0.2 =9.72%
+mAP@0.3 =6.94%
+mAP@0.4 =5.57%
+mAP@0.5 =3.58%
+average MAP: 7.62
+epoch: 9 | step: 8960 | loss1: 0.08965004 | loss2: 1.24685208 | loss3: 0.02572669 | loss_smooth_a: 0.00241386 | weighted_smooth_a: 1.20693200e-04 | loss_total: 1.36234951
+AUC1:  0.8763799910280916  AP1:  0.3180755975401811
+AUC2:  0.856208210613607  AP2: 0.26095253758317616
+mAP@0.1 =12.37%
+mAP@0.2 =9.80%
+mAP@0.3 =7.22%
+mAP@0.4 =5.77%
+mAP@0.5 =3.65%
+average MAP: 7.76
+epoch: 9 | step: 10240 | loss1: 0.09160572 | loss2: 1.24695005 | loss3: 0.02578501 | loss_smooth_a: 0.00239099 | weighted_smooth_a: 1.19549585e-04 | loss_total: 1.36446034
+AUC1:  0.8761706361506818  AP1:  0.3179239571552968
+AUC2:  0.8551437045933181  AP2: 0.2591079987056271
+mAP@0.1 =12.37%
+mAP@0.2 =9.76%
+mAP@0.3 =7.02%
+mAP@0.4 =5.57%
+mAP@0.5 =3.46%
+average MAP: 7.64
+epoch: 9 | step: 11520 | loss1: 0.09038944 | loss2: 1.24676213 | loss3: 0.02583720 | loss_smooth_a: 0.00236508 | weighted_smooth_a: 1.18253996e-04 | loss_total: 1.36310704
+AUC1:  0.8760013354550994  AP1:  0.31776799649275556
+AUC2:  0.8546207559735817  AP2: 0.25831640290691876
+mAP@0.1 =12.37%
+mAP@0.2 =9.76%
+mAP@0.3 =7.01%
+mAP@0.4 =5.55%
+mAP@0.5 =3.45%
+average MAP: 7.63
+epoch: 9 | step: 12800 | loss1: 0.08974149 | loss2: 1.24560268 | loss3: 0.02586996 | loss_smooth_a: 0.00237360 | weighted_smooth_a: 1.18680057e-04 | loss_total: 1.36133282
+AUC1:  0.8758198241053416  AP1:  0.3176574743487733
+AUC2:  0.8547061978393281  AP2: 0.25794515198378054
+mAP@0.1 =12.24%
+mAP@0.2 =9.73%
+mAP@0.3 =7.04%
+mAP@0.4 =5.58%
+mAP@0.5 =3.44%
+average MAP: 7.61
+epoch: 9 | step: 14080 | loss1: 0.08925500 | loss2: 1.24212171 | loss3: 0.02588854 | loss_smooth_a: 0.00238997 | weighted_smooth_a: 1.19498491e-04 | loss_total: 1.35738476
+AUC1:  0.8756576163040044  AP1:  0.3174895952332754
+AUC2:  0.8547730482540632  AP2: 0.2578340958181022
+mAP@0.1 =12.28%
+mAP@0.2 =9.73%
+mAP@0.3 =7.09%
+mAP@0.4 =5.56%
+mAP@0.5 =3.43%
+average MAP: 7.62
+epoch: 9 | step: 15360 | loss1: 0.09038095 | loss2: 1.24373292 | loss3: 0.02588587 | loss_smooth_a: 0.00237632 | weighted_smooth_a: 1.18816114e-04 | loss_total: 1.36011856
+AUC1:  0.8756121416003733  AP1:  0.31761748916250254
+AUC2:  0.8548762913502844  AP2: 0.2580546127990847
+mAP@0.1 =12.47%
+mAP@0.2 =9.89%
+mAP@0.3 =7.21%
+mAP@0.4 =5.77%
+mAP@0.5 =3.62%
+average MAP: 7.79
+epoch: 9 | loss1: 0.08981383 | loss2: 1.24266068 | loss3: 0.02588167 | loss_smooth_a: 0.00237461 | weighted_smooth_a: 1.18730681e-04 | loss_total: 1.35847491
+AUC1:  0.8756007917833701  AP1:  0.31767190965505576
+AUC2:  0.854925505955403  AP2: 0.2580991507385111
+mAP@0.1 =12.50%
+mAP@0.2 =9.91%
+mAP@0.3 =7.23%
+mAP@0.4 =5.79%
+mAP@0.5 =3.62%
+average MAP: 7.81
+epoch: 10/10 | lr: 2e-07 | run: tail26_temporal_e10_s234
+epoch: 10 | step: 1280 | loss1: 0.09580721 | loss2: 1.31166073 | loss3: 0.02438569 | loss_smooth_a: 0.00242823 | weighted_smooth_a: 1.21411733e-04 | loss_total: 1.43197504
+AUC1:  0.8771755583192135  AP1:  0.319628683219633
+AUC2:  0.8576397273198495  AP2: 0.2626452445069382
+mAP@0.1 =11.80%
+mAP@0.2 =9.60%
+mAP@0.3 =7.03%
+mAP@0.4 =4.62%
+mAP@0.5 =3.82%
+average MAP: 7.37
+epoch: 10 | step: 2560 | loss1: 0.09171231 | loss2: 1.29657158 | loss3: 0.02459242 | loss_smooth_a: 0.00236771 | weighted_smooth_a: 1.18385730e-04 | loss_total: 1.41299469
+AUC1:  0.8770066477759073  AP1:  0.31922275218172286
+AUC2:  0.8569840835553229  AP2: 0.2616093997992995
+mAP@0.1 =11.88%
+mAP@0.2 =9.75%
+mAP@0.3 =7.21%
+mAP@0.4 =5.95%
+mAP@0.5 =3.82%
+average MAP: 7.72
+epoch: 10 | step: 3840 | loss1: 0.08871717 | loss2: 1.26804724 | loss3: 0.02483675 | loss_smooth_a: 0.00236245 | weighted_smooth_a: 1.18122400e-04 | loss_total: 1.38171927
+AUC1:  0.8767857701541435  AP1:  0.31882643262450006
+AUC2:  0.8559841879567358  AP2: 0.25995406537336385
+mAP@0.1 =12.25%
+mAP@0.2 =9.74%
+mAP@0.3 =7.06%
+mAP@0.4 =5.53%
+mAP@0.5 =3.46%
+average MAP: 7.61
+epoch: 10 | step: 5120 | loss1: 0.09327676 | loss2: 1.26733718 | loss3: 0.02510735 | loss_smooth_a: 0.00237956 | weighted_smooth_a: 1.18977816e-04 | loss_total: 1.38584025
+AUC1:  0.8766089212630965  AP1:  0.3186217754149995
+AUC2:  0.8555687582612196  AP2: 0.25921573586526364
+mAP@0.1 =12.34%
+mAP@0.2 =9.66%
+mAP@0.3 =6.91%
+mAP@0.4 =5.58%
+mAP@0.5 =3.44%
+average MAP: 7.58
+epoch: 10 | step: 6400 | loss1: 0.09327009 | loss2: 1.26446302 | loss3: 0.02531316 | loss_smooth_a: 0.00237721 | weighted_smooth_a: 1.18860542e-04 | loss_total: 1.38316510
+AUC1:  0.8764993981053184  AP1:  0.31827058679540426
+AUC2:  0.8557175980184105  AP2: 0.25941082108951447
+mAP@0.1 =12.39%
+mAP@0.2 =9.68%
+mAP@0.3 =7.06%
+mAP@0.4 =5.60%
+mAP@0.5 =3.47%
+average MAP: 7.64
+epoch: 10 | step: 7680 | loss1: 0.09234827 | loss2: 1.25880620 | loss3: 0.02540402 | loss_smooth_a: 0.00235343 | weighted_smooth_a: 1.17671646e-04 | loss_total: 1.37667615
+AUC1:  0.8764027349596724  AP1:  0.31823356775889095
+AUC2:  0.8557500436748136  AP2: 0.25945384973471847
+mAP@0.1 =12.41%
+mAP@0.2 =9.79%
+mAP@0.3 =7.20%
+mAP@0.4 =5.77%
+mAP@0.5 =3.65%
+average MAP: 7.76
+epoch: 10 | step: 8960 | loss1: 0.09038446 | loss2: 1.25077835 | loss3: 0.02545527 | loss_smooth_a: 0.00234769 | weighted_smooth_a: 1.17384716e-04 | loss_total: 1.36673546
+AUC1:  0.8762652195344786  AP1:  0.31813485014302245
+AUC2:  0.8555160440550535  AP2: 0.25918846297645276
+mAP@0.1 =12.39%
+mAP@0.2 =9.76%
+mAP@0.3 =7.18%
+mAP@0.4 =5.75%
+mAP@0.5 =3.65%
+average MAP: 7.75
+epoch: 10 | step: 10240 | loss1: 0.09139038 | loss2: 1.25017034 | loss3: 0.02550397 | loss_smooth_a: 0.00239445 | weighted_smooth_a: 1.19722542e-04 | loss_total: 1.36718441
+AUC1:  0.8761142411682424  AP1:  0.3179456386768343
+AUC2:  0.8552744361878873  AP2: 0.2590427301979649
+mAP@0.1 =12.32%
+mAP@0.2 =9.75%
+mAP@0.3 =7.19%
+mAP@0.4 =5.76%
+mAP@0.5 =3.65%
+average MAP: 7.73
+epoch: 10 | step: 11520 | loss1: 0.09156194 | loss2: 1.24998598 | loss3: 0.02555531 | loss_smooth_a: 0.00239974 | weighted_smooth_a: 1.19987126e-04 | loss_total: 1.36722322
+AUC1:  0.8760455991112372  AP1:  0.3180344344791241
+AUC2:  0.8550145100689759  AP2: 0.25898746851066135
+mAP@0.1 =12.30%
+mAP@0.2 =9.74%
+mAP@0.3 =7.18%
+mAP@0.4 =5.76%
+mAP@0.5 =3.64%
+average MAP: 7.73
+epoch: 10 | step: 12800 | loss1: 0.09048279 | loss2: 1.24496645 | loss3: 0.02560748 | loss_smooth_a: 0.00236993 | weighted_smooth_a: 1.18496656e-04 | loss_total: 1.36117521
+AUC1:  0.8758906124632304  AP1:  0.3182743538457745
+AUC2:  0.8552115604147149  AP2: 0.2585454213596791
+mAP@0.1 =12.24%
+mAP@0.2 =9.70%
+mAP@0.3 =7.06%
+mAP@0.4 =5.76%
+mAP@0.5 =3.45%
+average MAP: 7.64
+epoch: 10 | step: 14080 | loss1: 0.08966868 | loss2: 1.24438633 | loss3: 0.02566859 | loss_smooth_a: 0.00236141 | weighted_smooth_a: 1.18070449e-04 | loss_total: 1.35984166
+AUC1:  0.8757539638989373  AP1:  0.3185381012028846
+AUC2:  0.8549012064190455  AP2: 0.2579772332277404
+mAP@0.1 =12.33%
+mAP@0.2 =9.79%
+mAP@0.3 =6.83%
+mAP@0.4 =5.68%
+mAP@0.5 =3.39%
+average MAP: 7.60
+epoch: 10 | step: 15360 | loss1: 0.08965123 | loss2: 1.24125921 | loss3: 0.02572403 | loss_smooth_a: 0.00235333 | weighted_smooth_a: 1.17666253e-04 | loss_total: 1.35675214
+AUC1:  0.8757868483608103  AP1:  0.3188747051289071
+AUC2:  0.8551357113833097  AP2: 0.2583873259128964
+mAP@0.1 =12.33%
+mAP@0.2 =9.82%
+mAP@0.3 =7.07%
+mAP@0.4 =5.68%
+mAP@0.5 =3.41%
+average MAP: 7.66
+epoch: 10 | loss1: 0.09004296 | loss2: 1.24047842 | loss3: 0.02573801 | loss_smooth_a: 0.00236259 | weighted_smooth_a: 1.18129292e-04 | loss_total: 1.35637752
+Saved pre-rewind final weights: /kaggle/working/augment_topk_s234_orig1_aug0.5/tail26_temporal_e10_s234/model_final.pth
+AUC1:  0.8757751321157548  AP1:  0.31891468217573904
+AUC2:  0.8551483332264755  AP2: 0.25850951480425477
+mAP@0.1 =12.31%
+mAP@0.2 =9.86%
+mAP@0.3 =7.03%
+mAP@0.4 =5.73%
+mAP@0.5 =3.45%
+average MAP: 7.68
+Evaluating selected checkpoint: /kaggle/working/augment_topk_s234_orig1_aug0.5/tail26_temporal_e10_s234/model_selected.pth
+AUC1:  0.8773052466039664  AP1:  0.3197797305039687
+AUC2:  0.8589461218203905  AP2: 0.2641075844998662
+mAP@0.1 =11.72%
+mAP@0.2 =9.47%
+mAP@0.3 =7.02%
+mAP@0.4 =4.67%
+mAP@0.5 =3.84%
+average MAP: 7.35
+Evaluating final checkpoint: /kaggle/working/augment_topk_s234_orig1_aug0.5/tail26_temporal_e10_s234/model_final.pth
+AUC1:  0.8757751321157548  AP1:  0.31891468217573904
+AUC2:  0.8551483332264755  AP2: 0.25850951480425477
+mAP@0.1 =12.31%
+mAP@0.2 =9.86%
+mAP@0.3 =7.03%
+mAP@0.4 =5.73%
+mAP@0.5 =3.45%
+average MAP: 7.68
+Saved best-auc weights: /kaggle/working/augment_topk_s234_orig1_aug0.5/tail26_temporal_e10_s234/model_selected.pth
+[selected] run tail26_temporal_e10_s234 | epoch 2 | step 246 | AUC branch C 87.7305 | AP branch C 31.9780 | AUC branch A 85.8946 | avg mAP 7.3468
+Elapsed hours: 2.755

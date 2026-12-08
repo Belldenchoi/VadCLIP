@@ -1,0 +1,1105 @@
+/kaggle/working/VadCLIP/src/clip/clip.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import packaging
+  0%|                                               | 0.00/335M [00:00<?, ?iB/s]  0%|                                       | 576k/335M [00:00<00:59, 5.87MiB/s]  3%|█                                     | 9.69M/335M [00:00<00:05, 58.6MiB/s]  7%|██▍                                   | 21.9M/335M [00:00<00:03, 90.0MiB/s] 12%|████▌                                  | 39.5M/335M [00:00<00:02, 128MiB/s] 17%|██████▋                                | 57.6M/335M [00:00<00:01, 150MiB/s] 23%|████████▊                              | 75.9M/335M [00:00<00:01, 164MiB/s] 27%|██████████▋                            | 91.5M/335M [00:00<00:01, 162MiB/s] 32%|████████████▉                           | 109M/335M [00:00<00:01, 166MiB/s] 38%|███████████████▏                        | 127M/335M [00:00<00:01, 175MiB/s] 43%|█████████████████▎                      | 144M/335M [00:01<00:01, 176MiB/s] 48%|███████████████████▍                    | 162M/335M [00:01<00:01, 179MiB/s] 54%|█████████████████████▌                  | 180M/335M [00:01<00:00, 183MiB/s] 59%|███████████████████████▊                | 199M/335M [00:01<00:00, 186MiB/s] 65%|█████████████████████████▉              | 217M/335M [00:01<00:00, 187MiB/s] 70%|████████████████████████████            | 235M/335M [00:01<00:00, 188MiB/s] 76%|██████████████████████████████▏         | 253M/335M [00:01<00:00, 186MiB/s] 81%|████████████████████████████████▍       | 271M/335M [00:01<00:00, 187MiB/s] 86%|██████████████████████████████████▌     | 289M/335M [00:01<00:00, 168MiB/s] 91%|████████████████████████████████████▌   | 305M/335M [00:01<00:00, 170MiB/s] 97%|██████████████████████████████████████▌ | 323M/335M [00:02<00:00, 173MiB/s]100%|████████████████████████████████████████| 335M/335M [00:02<00:00, 166MiB/s]
+epoch:  1 | step:  1280 | loss1:  0.6959333528171886 | loss2:  2.5115108489990234 | loss3:  0.09681253880262375
+AUC1:  0.7785825659560115  AP1:  0.21522791026823992
+AUC2:  0.4171719462690514  AP2: 0.061734212632789
+mAP@0.1 =1.57%
+mAP@0.2 =1.32%
+mAP@0.3 =1.05%
+mAP@0.4 =0.87%
+mAP@0.5 =0.83%
+average MAP: 1.13
+epoch:  1 | step:  2560 | loss1:  0.5284035163266319 | loss2:  2.384082181113107 | loss3:  0.09481103718280792
+AUC1:  0.8142301238748489  AP1:  0.24240859294521866
+AUC2:  0.6130463823145934  AP2: 0.11226503454876384
+mAP@0.1 =2.50%
+mAP@0.2 =2.22%
+mAP@0.3 =1.84%
+mAP@0.4 =1.68%
+mAP@0.5 =1.55%
+average MAP: 1.96
+epoch:  1 | step:  3840 | loss1:  0.4533298755845716 | loss2:  2.2504837051514657 | loss3:  0.09130707383155823
+AUC1:  0.8337508367978608  AP1:  0.25451089201421495
+AUC2:  0.7833262610433297  AP2: 0.20226095272435468
+mAP@0.1 =3.12%
+mAP@0.2 =2.23%
+mAP@0.3 =1.96%
+mAP@0.4 =1.49%
+mAP@0.5 =1.14%
+average MAP: 1.99
+epoch:  1 | step:  5120 | loss1:  0.40194193982496496 | loss2:  2.142636429972765 | loss3:  0.08058346062898636
+AUC1:  0.8387923200120235  AP1:  0.25628595720599945
+AUC2:  0.8044946858183231  AP2: 0.19338936497924555
+mAP@0.1 =5.16%
+mAP@0.2 =4.17%
+mAP@0.3 =3.56%
+mAP@0.4 =2.84%
+mAP@0.5 =2.65%
+average MAP: 3.68
+epoch:  1 | step:  6400 | loss1:  0.3666207968604331 | loss2:  2.04229744275411 | loss3:  0.05803047493100166
+AUC1:  0.8439955628621059  AP1:  0.2645211995022496
+AUC2:  0.810063032983225  AP2: 0.19900756311237366
+mAP@0.1 =3.63%
+mAP@0.2 =3.06%
+mAP@0.3 =1.98%
+mAP@0.4 =1.34%
+mAP@0.5 =0.73%
+average MAP: 2.15
+epoch:  1 | step:  7680 | loss1:  0.3405461357753785 | loss2:  1.9551164048617002 | loss3:  0.04246965050697327
+AUC1:  0.8481874225848918  AP1:  0.27266402213467733
+AUC2:  0.8172684177674507  AP2: 0.20614533419000314
+mAP@0.1 =4.88%
+mAP@0.2 =3.98%
+mAP@0.3 =2.52%
+mAP@0.4 =1.63%
+mAP@0.5 =1.16%
+average MAP: 2.84
+epoch:  1 | step:  8960 | loss1:  0.3198582857427463 | loss2:  1.8802598832358777 | loss3:  0.03169090673327446
+AUC1:  0.8497689933393648  AP1:  0.2836350490028027
+AUC2:  0.8245565592245001  AP2: 0.20885902300361198
+mAP@0.1 =6.31%
+mAP@0.2 =4.89%
+mAP@0.3 =3.61%
+mAP@0.4 =2.94%
+mAP@0.5 =2.72%
+average MAP: 4.09
+epoch:  1 | step:  10240 | loss1:  0.3025203726173919 | loss2:  1.8200421804263267 | loss3:  0.029245302081108093
+AUC1:  0.8551394151424248  AP1:  0.3025518596129273
+AUC2:  0.8316133424205019  AP2: 0.21443381240113749
+mAP@0.1 =6.53%
+mAP@0.2 =5.28%
+mAP@0.3 =4.18%
+mAP@0.4 =3.29%
+mAP@0.5 =3.12%
+average MAP: 4.48
+epoch:  1 | step:  11520 | loss1:  0.2881302745132656 | loss2:  1.7659136410597915 | loss3:  0.0329330675303936
+AUC1:  0.854370278860904  AP1:  0.3073064268407551
+AUC2:  0.8350695087696298  AP2: 0.21517027269971786
+mAP@0.1 =5.79%
+mAP@0.2 =4.05%
+mAP@0.3 =3.28%
+mAP@0.4 =2.50%
+mAP@0.5 =2.14%
+average MAP: 3.55
+epoch:  1 | step:  12800 | loss1:  0.27582412441768267 | loss2:  1.7217119306620985 | loss3:  0.028679704293608665
+AUC1:  0.8585902247286008  AP1:  0.29997557055960233
+AUC2:  0.8349190229590584  AP2: 0.21650744037132905
+mAP@0.1 =7.41%
+mAP@0.2 =5.21%
+mAP@0.3 =4.35%
+mAP@0.4 =3.33%
+mAP@0.5 =2.69%
+average MAP: 4.60
+epoch:  1 | step:  14080 | loss1:  0.26329105072193315 | loss2:  1.67954831402581 | loss3:  0.027752328664064407
+AUC1:  0.8607848078366034  AP1:  0.3245538902671477
+AUC2:  0.8401779153319814  AP2: 0.22778182987914433
+mAP@0.1 =7.31%
+mAP@0.2 =4.91%
+mAP@0.3 =3.92%
+mAP@0.4 =3.09%
+mAP@0.5 =2.43%
+average MAP: 4.33
+epoch:  1 | step:  15360 | loss1:  0.2522257368796128 | loss2:  1.6430186929781574 | loss3:  0.027097636833786964
+AUC1:  0.8593263335541961  AP1:  0.320359464560127
+AUC2:  0.8426422762282268  AP2: 0.23547827644208721
+mAP@0.1 =6.74%
+mAP@0.2 =4.88%
+mAP@0.3 =3.80%
+mAP@0.4 =3.26%
+mAP@0.5 =2.12%
+average MAP: 4.16
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  2 | step:  1280 | loss1:  0.1134895005009391 | loss2:  1.1943809335882014 | loss3:  0.02578873001039028
+AUC1:  0.8606909126406461  AP1:  0.31549577924253946
+AUC2:  0.8422747326739619  AP2: 0.2290098909655388
+mAP@0.1 =7.17%
+mAP@0.2 =4.86%
+mAP@0.3 =3.48%
+mAP@0.4 =2.82%
+mAP@0.5 =2.15%
+average MAP: 4.10
+epoch:  2 | step:  2560 | loss1:  0.11518126477797826 | loss2:  1.187524403844561 | loss3:  0.024792896583676338
+AUC1:  0.8641117942110106  AP1:  0.31822701011996846
+AUC2:  0.8449076371294246  AP2: 0.233228235865162
+mAP@0.1 =7.23%
+mAP@0.2 =5.76%
+mAP@0.3 =4.31%
+mAP@0.4 =3.28%
+mAP@0.5 =2.36%
+average MAP: 4.59
+epoch:  2 | step:  3840 | loss1:  0.11080177416724543 | loss2:  1.177060346449575 | loss3:  0.021097781136631966
+AUC1:  0.862047070368984  AP1:  0.31317704553987785
+AUC2:  0.8437699799668206  AP2: 0.23421254006190667
+mAP@0.1 =10.40%
+mAP@0.2 =9.02%
+mAP@0.3 =6.77%
+mAP@0.4 =4.89%
+mAP@0.5 =2.91%
+average MAP: 6.80
+epoch:  2 | step:  5120 | loss1:  0.10990417984927572 | loss2:  1.1658093900215336 | loss3:  0.019737152382731438
+AUC1:  0.8686159950185653  AP1:  0.3340598652142875
+AUC2:  0.8528113450936585  AP2: 0.24788681748746472
+mAP@0.1 =10.31%
+mAP@0.2 =8.75%
+mAP@0.3 =6.27%
+mAP@0.4 =4.29%
+mAP@0.5 =3.81%
+average MAP: 6.69
+epoch:  2 | step:  6400 | loss1:  0.11282133296424267 | loss2:  1.151932349392012 | loss3:  0.023052914068102837
+AUC1:  0.8686443623325989  AP1:  0.3450278435476392
+AUC2:  0.8539941045081125  AP2: 0.25671239307468074
+mAP@0.1 =11.44%
+mAP@0.2 =9.98%
+mAP@0.3 =6.80%
+mAP@0.4 =5.61%
+mAP@0.5 =3.39%
+average MAP: 7.44
+epoch:  2 | step:  7680 | loss1:  0.11594800186938926 | loss2:  1.1423452174077269 | loss3:  0.01670493744313717
+AUC1:  0.8652396652239176  AP1:  0.29660549742306014
+AUC2:  0.8525391713441445  AP2: 0.25152055336377294
+mAP@0.1 =10.37%
+mAP@0.2 =8.73%
+mAP@0.3 =5.31%
+mAP@0.4 =3.92%
+mAP@0.5 =2.54%
+average MAP: 6.17
+epoch:  2 | step:  8960 | loss1:  0.12144832706577341 | loss2:  1.1387081423275907 | loss3:  0.017560970038175583
+AUC1:  0.8577616313716444  AP1:  0.30872328272130634
+AUC2:  0.8535689611329894  AP2: 0.2515688859389234
+mAP@0.1 =14.10%
+mAP@0.2 =12.43%
+mAP@0.3 =9.65%
+mAP@0.4 =6.84%
+mAP@0.5 =5.54%
+average MAP: 9.71
+epoch:  2 | step:  10240 | loss1:  0.13702348458730143 | loss2:  1.139927089214325 | loss3:  0.0343719944357872
+AUC1:  0.8592656993494936  AP1:  0.33433895851300965
+AUC2:  0.8491883200685759  AP2: 0.2474512454275536
+mAP@0.1 =16.06%
+mAP@0.2 =13.18%
+mAP@0.3 =9.86%
+mAP@0.4 =7.94%
+mAP@0.5 =5.28%
+average MAP: 10.47
+epoch:  2 | step:  11520 | loss1:  0.13686098784699544 | loss2:  1.1351846842975406 | loss3:  0.020295003429055214
+AUC1:  0.860653216980299  AP1:  0.28644265775350747
+AUC2:  0.8500858689944499  AP2: 0.24591152096804852
+mAP@0.1 =12.72%
+mAP@0.2 =10.92%
+mAP@0.3 =7.52%
+mAP@0.4 =6.20%
+mAP@0.5 =4.60%
+average MAP: 8.39
+epoch:  2 | step:  12800 | loss1:  0.1318097291237647 | loss2:  1.1242733225964083 | loss3:  0.018926555290818214
+AUC1:  0.8568659052260847  AP1:  0.29434937468175126
+AUC2:  0.8469301182299664  AP2: 0.2432290262485589
+mAP@0.1 =12.04%
+mAP@0.2 =9.73%
+mAP@0.3 =6.59%
+mAP@0.4 =5.81%
+mAP@0.5 =4.07%
+average MAP: 7.65
+epoch:  2 | step:  14080 | loss1:  0.1306881539792091 | loss2:  1.1154671214722298 | loss3:  0.016853420063853264
+AUC1:  0.8642527061851544  AP1:  0.29242436958282175
+AUC2:  0.855774690548637  AP2: 0.2538124531546491
+mAP@0.1 =12.89%
+mAP@0.2 =10.62%
+mAP@0.3 =5.87%
+mAP@0.4 =4.99%
+mAP@0.5 =4.21%
+average MAP: 7.72
+epoch:  2 | step:  15360 | loss1:  0.12680492134503096 | loss2:  1.1025634388293117 | loss3:  0.01645623706281185
+AUC1:  0.8621654471105793  AP1:  0.282653587283219
+AUC2:  0.8566468115547528  AP2: 0.261203801278077
+mAP@0.1 =14.87%
+mAP@0.2 =12.23%
+mAP@0.3 =8.39%
+mAP@0.4 =6.83%
+mAP@0.5 =5.87%
+average MAP: 9.64
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  3 | step:  1280 | loss1:  0.16305110264908185 | loss2:  1.098864728754217 | loss3:  0.015614323318004608
+AUC1:  0.8648447643032456  AP1:  0.30448521389371164
+AUC2:  0.8478701544607116  AP2: 0.2474823731684367
+mAP@0.1 =10.85%
+mAP@0.2 =8.57%
+mAP@0.3 =5.59%
+mAP@0.4 =4.65%
+mAP@0.5 =3.78%
+average MAP: 6.69
+epoch:  3 | step:  2560 | loss1:  0.1413144948227065 | loss2:  1.0888141365278334 | loss3:  0.019413255155086517
+AUC1:  0.8727477605407616  AP1:  0.3438758631448764
+AUC2:  0.8552349301653743  AP2: 0.24876553035736926
+mAP@0.1 =9.28%
+mAP@0.2 =7.85%
+mAP@0.3 =5.65%
+mAP@0.4 =4.56%
+mAP@0.5 =3.77%
+average MAP: 6.22
+epoch:  3 | step:  3840 | loss1:  0.1320880300575687 | loss2:  1.0970777561587672 | loss3:  0.020264623686671257
+AUC1:  0.8756317675572898  AP1:  0.3499900016512567
+AUC2:  0.8570954660991517  AP2: 0.2546830749607084
+mAP@0.1 =10.07%
+mAP@0.2 =7.94%
+mAP@0.3 =5.13%
+mAP@0.4 =3.82%
+mAP@0.5 =2.97%
+average MAP: 5.98
+epoch:  3 | step:  5120 | loss1:  0.12047215078662081 | loss2:  1.0761499346756354 | loss3:  0.01585710421204567
+AUC1:  0.873899744910472  AP1:  0.3342442170874644
+AUC2:  0.8546421532774362  AP2: 0.2563032532418623
+mAP@0.1 =11.84%
+mAP@0.2 =9.79%
+mAP@0.3 =6.58%
+mAP@0.4 =4.15%
+mAP@0.5 =2.95%
+average MAP: 7.06
+epoch:  3 | step:  6400 | loss1:  0.11271363416430998 | loss2:  1.0664278806424607 | loss3:  0.013622385449707508
+AUC1:  0.8759553136115541  AP1:  0.3433579840736316
+AUC2:  0.8539306979981025  AP2: 0.2611515912454331
+mAP@0.1 =12.22%
+mAP@0.2 =10.46%
+mAP@0.3 =6.17%
+mAP@0.4 =4.59%
+mAP@0.5 =3.97%
+average MAP: 7.48
+epoch:  3 | step:  7680 | loss1:  0.10657213829824182 | loss2:  1.0414419613900732 | loss3:  0.01763037033379078
+AUC1:  0.8792247529885702  AP1:  0.35298411521410666
+AUC2:  0.8585423724129031  AP2: 0.27018579062752823
+mAP@0.1 =12.25%
+mAP@0.2 =10.51%
+mAP@0.3 =6.86%
+mAP@0.4 =5.37%
+mAP@0.5 =4.24%
+average MAP: 7.84
+epoch:  3 | step:  8960 | loss1:  0.10112142384472028 | loss2:  1.0235792549563125 | loss3:  0.017175566405057907
+AUC1:  0.8786085699295818  AP1:  0.352127015294158
+AUC2:  0.8610769286541118  AP2: 0.27376515918024535
+mAP@0.1 =13.16%
+mAP@0.2 =10.72%
+mAP@0.3 =7.23%
+mAP@0.4 =4.92%
+mAP@0.5 =3.94%
+average MAP: 8.00
+epoch:  3 | step:  10240 | loss1:  0.09745571992279571 | loss2:  1.011361735102571 | loss3:  0.016735661774873734
+AUC1:  0.8750496617511361  AP1:  0.353939306860785
+AUC2:  0.855251856472419  AP2: 0.26659051502081454
+mAP@0.1 =11.76%
+mAP@0.2 =8.71%
+mAP@0.3 =4.09%
+mAP@0.4 =3.80%
+mAP@0.5 =2.72%
+average MAP: 6.22
+epoch:  3 | step:  11520 | loss1:  0.09454974282410118 | loss2:  0.9995105129021865 | loss3:  0.016708457842469215
+AUC1:  0.8750527527580301  AP1:  0.3421114425792964
+AUC2:  0.8584624806254643  AP2: 0.2705019992947859
+mAP@0.1 =13.42%
+mAP@0.2 =10.82%
+mAP@0.3 =7.47%
+mAP@0.4 =5.42%
+mAP@0.5 =4.47%
+average MAP: 8.32
+epoch:  3 | step:  12800 | loss1:  0.09108053361720378 | loss2:  0.9864122141705881 | loss3:  0.01585807092487812
+AUC1:  0.8734396593677412  AP1:  0.32305765180971246
+AUC2:  0.8537790843601671  AP2: 0.25904893221695424
+mAP@0.1 =13.07%
+mAP@0.2 =10.55%
+mAP@0.3 =6.98%
+mAP@0.4 =4.97%
+mAP@0.5 =4.02%
+average MAP: 7.92
+epoch:  3 | step:  14080 | loss1:  0.08783265122690716 | loss2:  0.9748744255787617 | loss3:  0.01839463599026203
+AUC1:  0.8705824793514734  AP1:  0.318646383863494
+AUC2:  0.8555039386771219  AP2: 0.2611261769638373
+mAP@0.1 =13.91%
+mAP@0.2 =11.02%
+mAP@0.3 =7.24%
+mAP@0.4 =5.02%
+mAP@0.5 =4.37%
+average MAP: 8.31
+epoch:  3 | step:  15360 | loss1:  0.08739835467220337 | loss2:  0.9639238523057669 | loss3:  0.021282197907567024
+AUC1:  0.8707134663521408  AP1:  0.32532486423451495
+AUC2:  0.8577256170729954  AP2: 0.2673814914221777
+mAP@0.1 =12.87%
+mAP@0.2 =11.23%
+mAP@0.3 =7.17%
+mAP@0.4 =5.14%
+mAP@0.5 =4.64%
+average MAP: 8.21
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  4 | step:  1280 | loss1:  0.06543676859953186 | loss2:  0.9385595430027355 | loss3:  0.015116195194423199
+AUC1:  0.8769119356696612  AP1:  0.3551748156825122
+AUC2:  0.8576466470087253  AP2: 0.2716563556175152
+mAP@0.1 =11.46%
+mAP@0.2 =8.84%
+mAP@0.3 =4.68%
+mAP@0.4 =4.00%
+mAP@0.5 =3.16%
+average MAP: 6.43
+epoch:  4 | step:  2560 | loss1:  0.06813924511273702 | loss2:  0.9151284041858855 | loss3:  0.01715291105210781
+AUC1:  0.87813889627882  AP1:  0.35792417940672916
+AUC2:  0.8599907715919797  AP2: 0.2758656846585559
+mAP@0.1 =12.99%
+mAP@0.2 =10.68%
+mAP@0.3 =5.77%
+mAP@0.4 =5.05%
+mAP@0.5 =4.09%
+average MAP: 7.72
+epoch:  4 | step:  3840 | loss1:  0.0667396848720889 | loss2:  0.9022648084548212 | loss3:  0.016849974170327187
+AUC1:  0.8764485316084359  AP1:  0.34159090876511755
+AUC2:  0.8565421735483029  AP2: 0.27290518553521376
+mAP@0.1 =11.63%
+mAP@0.2 =9.77%
+mAP@0.3 =5.41%
+mAP@0.4 =4.67%
+mAP@0.5 =3.52%
+average MAP: 7.00
+epoch:  4 | step:  5120 | loss1:  0.06785670695144956 | loss2:  0.8925726704481172 | loss3:  0.016169002279639244
+AUC1:  0.8759011981007394  AP1:  0.34129318989055024
+AUC2:  0.8576134655306895  AP2: 0.27768345887929824
+mAP@0.1 =12.32%
+mAP@0.2 =9.87%
+mAP@0.3 =6.44%
+mAP@0.4 =4.95%
+mAP@0.5 =4.01%
+average MAP: 7.52
+epoch:  4 | step:  6400 | loss1:  0.0674802439616007 | loss2:  0.8824414155062508 | loss3:  0.01918639801442623
+AUC1:  0.8736577094512386  AP1:  0.34055757080333704
+AUC2:  0.8595315327074903  AP2: 0.2727125188285088
+mAP@0.1 =12.35%
+mAP@0.2 =9.71%
+mAP@0.3 =6.47%
+mAP@0.4 =5.04%
+mAP@0.5 =3.94%
+average MAP: 7.50
+epoch:  4 | step:  7680 | loss1:  0.0761115908867023 | loss2:  0.8882612351511345 | loss3:  0.016025381162762642
+AUC1:  0.8680262132212253  AP1:  0.31129713787925983
+AUC2:  0.8527514715468858  AP2: 0.2554014643145839
+mAP@0.1 =11.39%
+mAP@0.2 =8.42%
+mAP@0.3 =5.26%
+mAP@0.4 =3.33%
+mAP@0.5 =2.79%
+average MAP: 6.24
+epoch:  4 | step:  8960 | loss1:  0.07721341842077148 | loss2:  0.881605049254189 | loss3:  0.019447294995188713
+AUC1:  0.8597329559095974  AP1:  0.27193233212905726
+AUC2:  0.8502413608942881  AP2: 0.2570515418549473
+mAP@0.1 =13.16%
+mAP@0.2 =10.43%
+mAP@0.3 =6.66%
+mAP@0.4 =5.45%
+mAP@0.5 =4.32%
+average MAP: 8.00
+epoch:  4 | step:  10240 | loss1:  0.07554269089926909 | loss2:  0.8715819760605141 | loss3:  0.014259236864745617
+AUC1:  0.871078759256006  AP1:  0.30271425498097965
+AUC2:  0.8550721661421933  AP2: 0.26775008279428325
+mAP@0.1 =14.85%
+mAP@0.2 =11.60%
+mAP@0.3 =8.31%
+mAP@0.4 =4.91%
+mAP@0.5 =4.02%
+average MAP: 8.74
+epoch:  4 | step:  11520 | loss1:  0.07343093268982656 | loss2:  0.8622809537164458 | loss3:  0.01596413366496563
+AUC1:  0.874382483472816  AP1:  0.30631083160394784
+AUC2:  0.8585387218479463  AP2: 0.27172691358977474
+mAP@0.1 =13.18%
+mAP@0.2 =9.30%
+mAP@0.3 =5.52%
+mAP@0.4 =4.10%
+mAP@0.5 =3.68%
+average MAP: 7.16
+epoch:  4 | step:  12800 | loss1:  0.0718435570228808 | loss2:  0.8556441847640689 | loss3:  0.018617158755660057
+AUC1:  0.8741993462723374  AP1:  0.30688665149270533
+AUC2:  0.8595873916707453  AP2: 0.26813406959785013
+mAP@0.1 =14.48%
+mAP@0.2 =10.87%
+mAP@0.3 =6.05%
+mAP@0.4 =4.59%
+mAP@0.5 =4.01%
+average MAP: 8.00
+epoch:  4 | step:  14080 | loss1:  0.07013853302074445 | loss2:  0.8444259531863101 | loss3:  0.018480408936738968
+AUC1:  0.8729964972591997  AP1:  0.30741115996743734
+AUC2:  0.8588191383751838  AP2: 0.26563071033335306
+mAP@0.1 =13.51%
+mAP@0.2 =10.72%
+mAP@0.3 =6.26%
+mAP@0.4 =5.06%
+mAP@0.5 =4.19%
+average MAP: 7.95
+epoch:  4 | step:  15360 | loss1:  0.06862465573921184 | loss2:  0.8345241807709055 | loss3:  0.016314534470438957
+AUC1:  0.8756227035136583  AP1:  0.30557821623784476
+AUC2:  0.859642092873338  AP2: 0.2612259026561006
+mAP@0.1 =14.47%
+mAP@0.2 =11.50%
+mAP@0.3 =6.97%
+mAP@0.4 =5.00%
+mAP@0.5 =4.03%
+average MAP: 8.39
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  5 | step:  1280 | loss1:  0.08220516314560716 | loss2:  0.9219983382658525 | loss3:  0.01828966662287712
+AUC1:  0.8791569677838087  AP1:  0.35396656422539097
+AUC2:  0.8585993698608884  AP2: 0.2702289988640907
+mAP@0.1 =12.28%
+mAP@0.2 =10.44%
+mAP@0.3 =6.28%
+mAP@0.4 =5.29%
+mAP@0.5 =4.49%
+average MAP: 7.76
+epoch:  5 | step:  2560 | loss1:  0.07433991648611568 | loss2:  0.9246253257706052 | loss3:  0.01787838526070118
+AUC1:  0.8784224533928725  AP1:  0.3499034983914282
+AUC2:  0.8574112520153728  AP2: 0.26817688892003955
+mAP@0.1 =12.16%
+mAP@0.2 =10.14%
+mAP@0.3 =6.14%
+mAP@0.4 =5.42%
+mAP@0.5 =4.37%
+average MAP: 7.65
+epoch:  5 | step:  3840 | loss1:  0.07693901910416541 | loss2:  0.92747159734849 | loss3:  0.018090147525072098
+AUC1:  0.8772166108645736  AP1:  0.34670092053665597
+AUC2:  0.856619852495824  AP2: 0.2664817423408056
+mAP@0.1 =11.38%
+mAP@0.2 =9.42%
+mAP@0.3 =5.41%
+mAP@0.4 =4.66%
+mAP@0.5 =3.77%
+average MAP: 6.93
+epoch:  5 | step:  5120 | loss1:  0.07281734276472068 | loss2:  0.9301603872601579 | loss3:  0.018387015908956528
+AUC1:  0.8768264810150754  AP1:  0.34661783085980935
+AUC2:  0.8562424715438313  AP2: 0.2655143104002217
+mAP@0.1 =11.23%
+mAP@0.2 =9.13%
+mAP@0.3 =4.87%
+mAP@0.4 =4.16%
+mAP@0.5 =3.17%
+average MAP: 6.51
+epoch:  5 | step:  6400 | loss1:  0.07035437492909384 | loss2:  0.9296235921336156 | loss3:  0.017632825300097466
+AUC1:  0.8767560888331918  AP1:  0.3469049395801595
+AUC2:  0.8563088652672558  AP2: 0.2661289305908729
+mAP@0.1 =10.89%
+mAP@0.2 =8.95%
+mAP@0.3 =5.09%
+mAP@0.4 =4.45%
+mAP@0.5 =3.59%
+average MAP: 6.59
+epoch:  5 | step:  7680 | loss1:  0.06826303584775964 | loss2:  0.9265583372506939 | loss3:  0.016533883288502693
+AUC1:  0.8764844883573075  AP1:  0.3464103085739568
+AUC2:  0.8563209166169743  AP2: 0.26646285419590576
+mAP@0.1 =10.98%
+mAP@0.2 =8.78%
+mAP@0.3 =5.63%
+mAP@0.4 =4.29%
+mAP@0.5 =3.63%
+average MAP: 6.66
+epoch:  5 | step:  8960 | loss1:  0.06760715428267566 | loss2:  0.9203890914648352 | loss3:  0.018414868041872978
+AUC1:  0.8765888808736433  AP1:  0.3467766500303045
+AUC2:  0.8565825131621994  AP2: 0.2662525693411593
+mAP@0.1 =11.52%
+mAP@0.2 =9.54%
+mAP@0.3 =4.71%
+mAP@0.4 =3.92%
+mAP@0.5 =3.17%
+average MAP: 6.57
+epoch:  5 | step:  10240 | loss1:  0.06899823043725373 | loss2:  0.9240084996929875 | loss3:  0.017494386062026024
+AUC1:  0.8770807661437116  AP1:  0.34800037473272594
+AUC2:  0.857006750383176  AP2: 0.2676387073958505
+mAP@0.1 =11.52%
+mAP@0.2 =9.55%
+mAP@0.3 =5.17%
+mAP@0.4 =4.44%
+mAP@0.5 =3.58%
+average MAP: 6.85
+epoch:  5 | step:  11520 | loss1:  0.06851277490156693 | loss2:  0.919548090997633 | loss3:  0.016893694177269936
+AUC1:  0.8776202448944876  AP1:  0.3491582479322324
+AUC2:  0.8578874151681063  AP2: 0.2690158695854086
+mAP@0.1 =11.71%
+mAP@0.2 =9.72%
+mAP@0.3 =6.41%
+mAP@0.4 =5.04%
+mAP@0.5 =4.17%
+average MAP: 7.41
+epoch:  5 | step:  12800 | loss1:  0.06795147118518258 | loss2:  0.9153961651396043 | loss3:  0.01855090819299221
+AUC1:  0.8772734372386628  AP1:  0.3495324547127454
+AUC2:  0.8572111733095186  AP2: 0.26774510625607073
+mAP@0.1 =11.56%
+mAP@0.2 =9.49%
+mAP@0.3 =5.60%
+mAP@0.4 =4.94%
+mAP@0.5 =4.14%
+average MAP: 7.15
+epoch:  5 | step:  14080 | loss1:  0.06859403514714392 | loss2:  0.9123814240232244 | loss3:  0.01703772507607937
+AUC1:  0.8770265870593907  AP1:  0.34892527084191954
+AUC2:  0.8587494822002782  AP2: 0.2699996581804759
+mAP@0.1 =11.67%
+mAP@0.2 =9.83%
+mAP@0.3 =6.16%
+mAP@0.4 =4.96%
+mAP@0.5 =4.10%
+average MAP: 7.34
+epoch:  5 | step:  15360 | loss1:  0.06778341173078896 | loss2:  0.9105859925924253 | loss3:  0.017326997593045235
+AUC1:  0.8772903944057331  AP1:  0.3488814278613912
+AUC2:  0.859179303325116  AP2: 0.27114656437323564
+mAP@0.1 =11.55%
+mAP@0.2 =9.76%
+mAP@0.3 =5.66%
+mAP@0.4 =4.99%
+mAP@0.5 =4.21%
+average MAP: 7.23
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  6 | step:  1280 | loss1:  0.06799756295301697 | loss2:  0.9384866844524037 | loss3:  0.019523251801729202
+AUC1:  0.8788244561970462  AP1:  0.3533188239684003
+AUC2:  0.8585972420945547  AP2: 0.2703694262245278
+mAP@0.1 =11.87%
+mAP@0.2 =10.11%
+mAP@0.3 =5.61%
+mAP@0.4 =4.93%
+mAP@0.5 =3.40%
+average MAP: 7.19
+epoch:  6 | step:  2560 | loss1:  0.06628572869868506 | loss2:  0.9458322099276951 | loss3:  0.019489513710141182
+AUC1:  0.8779399731094818  AP1:  0.3524175087739803
+AUC2:  0.8572258507269459  AP2: 0.2688325344225354
+mAP@0.1 =11.81%
+mAP@0.2 =9.56%
+mAP@0.3 =5.18%
+mAP@0.4 =4.36%
+mAP@0.5 =3.29%
+average MAP: 6.84
+epoch:  6 | step:  3840 | loss1:  0.07198417631368484 | loss2:  0.9488023250333725 | loss3:  0.01746991090476513
+AUC1:  0.876628750636699  AP1:  0.34755255867434354
+AUC2:  0.857729249196075  AP2: 0.26867774363604613
+mAP@0.1 =11.18%
+mAP@0.2 =9.11%
+mAP@0.3 =5.20%
+mAP@0.4 =4.45%
+mAP@0.5 =3.59%
+average MAP: 6.71
+epoch:  6 | step:  5120 | loss1:  0.07468567316125078 | loss2:  0.9490926105801653 | loss3:  0.017384866252541542
+AUC1:  0.8762129451531825  AP1:  0.34446696847858427
+AUC2:  0.8566237081455759  AP2: 0.2677795112189444
+mAP@0.1 =11.35%
+mAP@0.2 =9.29%
+mAP@0.3 =5.24%
+mAP@0.4 =4.58%
+mAP@0.5 =3.76%
+average MAP: 6.84
+epoch:  6 | step:  6400 | loss1:  0.07178841735802445 | loss2:  0.9304316417843688 | loss3:  0.01809755526483059
+AUC1:  0.8761475040129524  AP1:  0.34410939287327147
+AUC2:  0.856840970788719  AP2: 0.26785290704287745
+mAP@0.1 =11.45%
+mAP@0.2 =9.37%
+mAP@0.3 =5.34%
+mAP@0.4 =4.71%
+mAP@0.5 =3.90%
+average MAP: 6.96
+epoch:  6 | step:  7680 | loss1:  0.06908263846254739 | loss2:  0.9230170933926691 | loss3:  0.017287468537688255
+AUC1:  0.8767934174167773  AP1:  0.347923665100918
+AUC2:  0.8568721239382816  AP2: 0.2680791730777431
+mAP@0.1 =11.21%
+mAP@0.2 =9.44%
+mAP@0.3 =5.90%
+mAP@0.4 =4.72%
+mAP@0.5 =3.70%
+average MAP: 6.99
+epoch:  6 | step:  8960 | loss1:  0.06881230691788902 | loss2:  0.9223082090767336 | loss3:  0.017902661114931107
+AUC1:  0.8767857145504935  AP1:  0.35029700783172973
+AUC2:  0.8572347862334734  AP2: 0.2682153946786808
+mAP@0.1 =11.19%
+mAP@0.2 =9.17%
+mAP@0.3 =5.21%
+mAP@0.4 =4.43%
+mAP@0.5 =3.64%
+average MAP: 6.73
+epoch:  6 | step:  10240 | loss1:  0.06943419428519261 | loss2:  0.9194315936830308 | loss3:  0.017894888296723366
+AUC1:  0.876772574203293  AP1:  0.34913270081434344
+AUC2:  0.8581366292438781  AP2: 0.2688168246250756
+mAP@0.1 =11.52%
+mAP@0.2 =9.63%
+mAP@0.3 =5.70%
+mAP@0.4 =5.02%
+mAP@0.5 =4.18%
+average MAP: 7.21
+epoch:  6 | step:  11520 | loss1:  0.0690787724004342 | loss2:  0.9166795107034537 | loss3:  0.017983341589570045
+AUC1:  0.8765666920518334  AP1:  0.3472869281997053
+AUC2:  0.857523191985791  AP2: 0.26823752228165904
+mAP@0.1 =11.49%
+mAP@0.2 =9.67%
+mAP@0.3 =5.65%
+mAP@0.4 =4.96%
+mAP@0.5 =4.15%
+average MAP: 7.18
+epoch:  6 | step:  12800 | loss1:  0.07033561999992569 | loss2:  0.9143113399496173 | loss3:  0.018012071028351784
+AUC1:  0.8771283107858803  AP1:  0.34866229276913585
+AUC2:  0.8588435548645512  AP2: 0.27002526614542627
+mAP@0.1 =11.64%
+mAP@0.2 =9.75%
+mAP@0.3 =5.69%
+mAP@0.4 =4.95%
+mAP@0.5 =4.12%
+average MAP: 7.23
+epoch:  6 | step:  14080 | loss1:  0.06882817229373497 | loss2:  0.9129122817838514 | loss3:  0.017260296270251274
+AUC1:  0.8775558569800581  AP1:  0.3489327480349025
+AUC2:  0.8586376164607326  AP2: 0.2697996524248493
+mAP@0.1 =11.97%
+mAP@0.2 =9.53%
+mAP@0.3 =5.36%
+mAP@0.4 =4.99%
+mAP@0.5 =4.26%
+average MAP: 7.22
+epoch:  6 | step:  15360 | loss1:  0.06854095370008433 | loss2:  0.9093878815981967 | loss3:  0.01807153970003128
+AUC1:  0.8777131319962737  AP1:  0.3485210381368781
+AUC2:  0.8589435241105433  AP2: 0.2700935542985636
+mAP@0.1 =11.77%
+mAP@0.2 =9.88%
+mAP@0.3 =5.79%
+mAP@0.4 =5.05%
+mAP@0.5 =4.21%
+average MAP: 7.34
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  7 | step:  1280 | loss1:  0.0676402977921746 | loss2:  0.9167739857326854 | loss3:  0.018174417316913605
+AUC1:  0.8788030259943653  AP1:  0.3515982181357759
+AUC2:  0.8585954577734317  AP2: 0.2700870267273567
+mAP@0.1 =12.29%
+mAP@0.2 =10.31%
+mAP@0.3 =6.07%
+mAP@0.4 =5.19%
+mAP@0.5 =4.33%
+average MAP: 7.64
+epoch:  7 | step:  2560 | loss1:  0.06412020077308019 | loss2:  0.9109621871085394 | loss3:  0.018689032644033432
+AUC1:  0.8779265415845018  AP1:  0.35053214247283326
+AUC2:  0.858751129273059  AP2: 0.2701004155516753
+mAP@0.1 =11.61%
+mAP@0.2 =9.69%
+mAP@0.3 =5.52%
+mAP@0.4 =4.70%
+mAP@0.5 =3.91%
+average MAP: 7.09
+epoch:  7 | step:  3840 | loss1:  0.07259207026612374 | loss2:  0.9210543151824705 | loss3:  0.017556285485625267
+AUC1:  0.8777351608649175  AP1:  0.3491219853066048
+AUC2:  0.8578347503565158  AP2: 0.26953842358336744
+mAP@0.1 =11.93%
+mAP@0.2 =10.03%
+mAP@0.3 =6.14%
+mAP@0.4 =5.43%
+mAP@0.5 =4.52%
+average MAP: 7.61
+epoch:  7 | step:  5120 | loss1:  0.07053288881008218 | loss2:  0.9200595777209212 | loss3:  0.01828048750758171
+AUC1:  0.87722044408752  AP1:  0.34727879089914626
+AUC2:  0.8586667763121216  AP2: 0.27012770677153497
+mAP@0.1 =11.23%
+mAP@0.2 =9.15%
+mAP@0.3 =5.35%
+mAP@0.4 =4.66%
+mAP@0.5 =3.19%
+average MAP: 6.72
+epoch:  7 | step:  6400 | loss1:  0.07026865917677973 | loss2:  0.9226339354234583 | loss3:  0.017397407442331314
+AUC1:  0.8774199479443079  AP1:  0.3482647692424452
+AUC2:  0.8578047906466238  AP2: 0.2708423281556083
+mAP@0.1 =11.10%
+mAP@0.2 =9.16%
+mAP@0.3 =5.20%
+mAP@0.4 =4.52%
+mAP@0.5 =3.69%
+average MAP: 6.73
+epoch:  7 | step:  7680 | loss1:  0.06923813311780086 | loss2:  0.918169379234314 | loss3:  0.01727432943880558
+AUC1:  0.8773498707571005  AP1:  0.34955797016319634
+AUC2:  0.8580658148449468  AP2: 0.2717545429560335
+mAP@0.1 =11.08%
+mAP@0.2 =9.07%
+mAP@0.3 =5.07%
+mAP@0.4 =4.40%
+mAP@0.5 =3.67%
+average MAP: 6.66
+epoch:  7 | step:  8960 | loss1:  0.07027402331291789 | loss2:  0.917743400788643 | loss3:  0.01837982051074505
+AUC1:  0.87752925350647  AP1:  0.351363280333823
+AUC2:  0.8592328647455602  AP2: 0.272306780670024
+mAP@0.1 =11.62%
+mAP@0.2 =9.72%
+mAP@0.3 =4.92%
+mAP@0.4 =4.20%
+mAP@0.5 =3.07%
+average MAP: 6.71
+epoch:  7 | step:  10240 | loss1:  0.06937401994694899 | loss2:  0.9201841170405164 | loss3:  0.01680934987962246
+AUC1:  0.8777761646644113  AP1:  0.3528369349702495
+AUC2:  0.8581535456349386  AP2: 0.2723150302382493
+mAP@0.1 =11.20%
+mAP@0.2 =9.11%
+mAP@0.3 =6.15%
+mAP@0.4 =5.01%
+mAP@0.5 =4.19%
+average MAP: 7.13
+epoch:  7 | step:  11520 | loss1:  0.06904934338488422 | loss2:  0.9161334247379512 | loss3:  0.017449555918574333
+AUC1:  0.8772871857971196  AP1:  0.3530008091652433
+AUC2:  0.8580439928218803  AP2: 0.2718937745492184
+mAP@0.1 =11.58%
+mAP@0.2 =9.65%
+mAP@0.3 =5.27%
+mAP@0.4 =4.93%
+mAP@0.5 =4.05%
+average MAP: 7.10
+epoch:  7 | step:  12800 | loss1:  0.06876646790026437 | loss2:  0.9143562316894531 | loss3:  0.017547814175486565
+AUC1:  0.8768147399337228  AP1:  0.3520231700355975
+AUC2:  0.8575847419826061  AP2: 0.2706039094206829
+mAP@0.1 =11.52%
+mAP@0.2 =9.85%
+mAP@0.3 =5.40%
+mAP@0.4 =5.04%
+mAP@0.5 =4.14%
+average MAP: 7.19
+epoch:  7 | step:  14080 | loss1:  0.06824176127577687 | loss2:  0.9106740876361057 | loss3:  0.01752413809299469
+AUC1:  0.8771656593867798  AP1:  0.35080282251827744
+AUC2:  0.8584709194987261  AP2: 0.2701059112438266
+mAP@0.1 =11.50%
+mAP@0.2 =9.76%
+mAP@0.3 =6.31%
+mAP@0.4 =5.10%
+mAP@0.5 =4.20%
+average MAP: 7.37
+epoch:  7 | step:  15360 | loss1:  0.06828308656565414 | loss2:  0.9109188894594996 | loss3:  0.018181566148996353
+AUC1:  0.8772820324508535  AP1:  0.35088660114018366
+AUC2:  0.857853287501296  AP2: 0.26923475886242076
+mAP@0.1 =11.83%
+mAP@0.2 =9.78%
+mAP@0.3 =5.77%
+mAP@0.4 =5.10%
+mAP@0.5 =4.28%
+average MAP: 7.35
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  8 | step:  1280 | loss1:  0.07054823298345912 | loss2:  0.9785458608107134 | loss3:  0.019250353798270226
+AUC1:  0.8788247612757382  AP1:  0.35091944651063023
+AUC2:  0.8579856960092712  AP2: 0.2689128719126396
+mAP@0.1 =12.42%
+mAP@0.2 =10.71%
+mAP@0.3 =6.42%
+mAP@0.4 =5.77%
+mAP@0.5 =4.45%
+average MAP: 7.95
+epoch:  8 | step:  2560 | loss1:  0.07566224606264205 | loss2:  0.9578120027269635 | loss3:  0.018788160756230354
+AUC1:  0.8776684088686428  AP1:  0.3498445827243142
+AUC2:  0.8588522751849541  AP2: 0.26969556423326924
+mAP@0.1 =11.54%
+mAP@0.2 =9.32%
+mAP@0.3 =5.20%
+mAP@0.4 =4.78%
+mAP@0.5 =3.61%
+average MAP: 6.89
+epoch:  8 | step:  3840 | loss1:  0.07542893350605041 | loss2:  0.9483318348084727 | loss3:  0.016308845952153206
+AUC1:  0.8777420353294916  AP1:  0.34992471288327864
+AUC2:  0.8578611229822843  AP2: 0.26968538983638046
+mAP@0.1 =11.55%
+mAP@0.2 =9.04%
+mAP@0.3 =5.95%
+mAP@0.4 =4.94%
+mAP@0.5 =3.99%
+average MAP: 7.09
+epoch:  8 | step:  5120 | loss1:  0.07437250763177872 | loss2:  0.9370192769097119 | loss3:  0.018415598198771477
+AUC1:  0.87750275512378  AP1:  0.3513497502718336
+AUC2:  0.8579109812923225  AP2: 0.27002618694994274
+mAP@0.1 =12.02%
+mAP@0.2 =9.83%
+mAP@0.3 =5.05%
+mAP@0.4 =4.30%
+mAP@0.5 =3.15%
+average MAP: 6.87
+epoch:  8 | step:  6400 | loss1:  0.07339044324323243 | loss2:  0.9332545691845464 | loss3:  0.01816173642873764
+AUC1:  0.8777984393938603  AP1:  0.353334225643091
+AUC2:  0.85770140928266  AP2: 0.2696242368585964
+mAP@0.1 =11.30%
+mAP@0.2 =9.38%
+mAP@0.3 =5.17%
+mAP@0.4 =4.42%
+mAP@0.5 =3.63%
+average MAP: 6.78
+epoch:  8 | step:  7680 | loss1:  0.07206784805557767 | loss2:  0.9282672160961589 | loss3:  0.016555042937397957
+AUC1:  0.8784318804356646  AP1:  0.35417058497088394
+AUC2:  0.857583486822884  AP2: 0.26986577450930355
+mAP@0.1 =11.60%
+mAP@0.2 =9.01%
+mAP@0.3 =5.89%
+mAP@0.4 =4.88%
+mAP@0.5 =4.10%
+average MAP: 7.09
+epoch:  8 | step:  8960 | loss1:  0.07047007062380582 | loss2:  0.9257684601864344 | loss3:  0.0175167303532362
+AUC1:  0.8786790358789742  AP1:  0.3548410114508198
+AUC2:  0.8579269379643869  AP2: 0.2704969407148016
+mAP@0.1 =11.31%
+mAP@0.2 =9.50%
+mAP@0.3 =5.63%
+mAP@0.4 =4.94%
+mAP@0.5 =4.23%
+average MAP: 7.12
+epoch:  8 | step:  10240 | loss1:  0.07042377849143965 | loss2:  0.9188055454948802 | loss3:  0.01788053847849369
+AUC1:  0.8787562075358634  AP1:  0.3560662005291632
+AUC2:  0.8589043633866958  AP2: 0.27170597690140363
+mAP@0.1 =11.62%
+mAP@0.2 =9.74%
+mAP@0.3 =5.69%
+mAP@0.4 =4.90%
+mAP@0.5 =4.18%
+average MAP: 7.23
+epoch:  8 | step:  11520 | loss1:  0.06907576570225941 | loss2:  0.9159275542248736 | loss3:  0.017328595742583275
+AUC1:  0.8784891790700864  AP1:  0.3548570404683758
+AUC2:  0.8581539143798097  AP2: 0.27114809122615
+mAP@0.1 =11.66%
+mAP@0.2 =9.72%
+mAP@0.3 =5.43%
+mAP@0.4 =5.10%
+mAP@0.5 =4.26%
+average MAP: 7.23
+epoch:  8 | step:  12800 | loss1:  0.06912388126965206 | loss2:  0.9170954392688109 | loss3:  0.018334006890654564
+AUC1:  0.8778744961048977  AP1:  0.35226200761593873
+AUC2:  0.8580344486407324  AP2: 0.27007665430781647
+mAP@0.1 =11.90%
+mAP@0.2 =9.70%
+mAP@0.3 =5.73%
+mAP@0.4 =5.06%
+mAP@0.5 =4.22%
+average MAP: 7.32
+epoch:  8 | step:  14080 | loss1:  0.06810985490478375 | loss2:  0.9133628306088147 | loss3:  0.017688842490315437
+AUC1:  0.8776628033720306  AP1:  0.35152499069012344
+AUC2:  0.8581818515996118  AP2: 0.27059087442240815
+mAP@0.1 =11.45%
+mAP@0.2 =9.62%
+mAP@0.3 =5.43%
+mAP@0.4 =5.11%
+mAP@0.5 =4.22%
+average MAP: 7.17
+epoch:  8 | step:  15360 | loss1:  0.06807959878678657 | loss2:  0.9107618405799235 | loss3:  0.01894477754831314
+AUC1:  0.8770124686439897  AP1:  0.3493061496937779
+AUC2:  0.8575577464106139  AP2: 0.26910311616673965
+mAP@0.1 =11.92%
+mAP@0.2 =9.76%
+mAP@0.3 =5.72%
+mAP@0.4 =4.28%
+mAP@0.5 =3.20%
+average MAP: 6.97
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  9 | step:  1280 | loss1:  0.06860791079022667 | loss2:  0.9293977997519753 | loss3:  0.017437631264328957
+AUC1:  0.8790014392782344  AP1:  0.3528838415564835
+AUC2:  0.8584347402425826  AP2: 0.2700521009589818
+mAP@0.1 =12.38%
+mAP@0.2 =10.49%
+mAP@0.3 =7.15%
+mAP@0.4 =5.35%
+mAP@0.5 =4.23%
+average MAP: 7.92
+epoch:  9 | step:  2560 | loss1:  0.07006916705341566 | loss2:  0.9517842446054731 | loss3:  0.017664719372987747
+AUC1:  0.8787793048286388  AP1:  0.35273645220358757
+AUC2:  0.8573054410499298  AP2: 0.26889913086296524
+mAP@0.1 =12.28%
+mAP@0.2 =10.26%
+mAP@0.3 =6.86%
+mAP@0.4 =5.22%
+mAP@0.5 =4.37%
+average MAP: 7.80
+epoch:  9 | step:  3840 | loss1:  0.07173206056317975 | loss2:  0.9425844146359351 | loss3:  0.017870871350169182
+AUC1:  0.8786189251826351  AP1:  0.35241199589589356
+AUC2:  0.8572916688599218  AP2: 0.26884206196321625
+mAP@0.1 =12.35%
+mAP@0.2 =10.19%
+mAP@0.3 =6.77%
+mAP@0.4 =5.14%
+mAP@0.5 =4.30%
+average MAP: 7.75
+epoch:  9 | step:  5120 | loss1:  0.07156169900625217 | loss2:  0.946205488065394 | loss3:  0.01803918369114399
+AUC1:  0.8785167638554212  AP1:  0.3519443833557032
+AUC2:  0.8573035585883647  AP2: 0.26884768001862464
+mAP@0.1 =12.39%
+mAP@0.2 =10.22%
+mAP@0.3 =6.77%
+mAP@0.4 =5.16%
+mAP@0.5 =4.32%
+average MAP: 7.77
+epoch:  9 | step:  6400 | loss1:  0.07018356518272091 | loss2:  0.943840060748306 | loss3:  0.018108269199728966
+AUC1:  0.878345145599714  AP1:  0.3517430473184746
+AUC2:  0.857226028380607  AP2: 0.26870706352289
+mAP@0.1 =12.38%
+mAP@0.2 =10.02%
+mAP@0.3 =5.98%
+mAP@0.4 =5.12%
+mAP@0.5 =4.27%
+average MAP: 7.55
+epoch:  9 | step:  7680 | loss1:  0.07119475631806695 | loss2:  0.9396456997902667 | loss3:  0.01828761026263237
+AUC1:  0.8782680984950004  AP1:  0.35153629959249644
+AUC2:  0.8572243280209951  AP2: 0.26869311061414886
+mAP@0.1 =12.30%
+mAP@0.2 =10.22%
+mAP@0.3 =6.16%
+mAP@0.4 =5.23%
+mAP@0.5 =4.30%
+average MAP: 7.64
+epoch:  9 | step:  8960 | loss1:  0.07301342558168189 | loss2:  0.9376301681491691 | loss3:  0.01844053715467453
+AUC1:  0.878159085593382  AP1:  0.3513726164451837
+AUC2:  0.8572906351880714  AP2: 0.2687654341505388
+mAP@0.1 =12.27%
+mAP@0.2 =10.25%
+mAP@0.3 =6.15%
+mAP@0.4 =5.23%
+mAP@0.5 =4.36%
+average MAP: 7.65
+epoch:  9 | step:  10240 | loss1:  0.07243713984886806 | loss2:  0.9338175786866082 | loss3:  0.0183569323271513
+AUC1:  0.8780639988112088  AP1:  0.3511377341966486
+AUC2:  0.858329054200006  AP2: 0.26965211133818456
+mAP@0.1 =12.24%
+mAP@0.2 =10.21%
+mAP@0.3 =6.12%
+mAP@0.4 =5.23%
+mAP@0.5 =4.37%
+average MAP: 7.63
+epoch:  9 | step:  11520 | loss1:  0.07264430323554265 | loss2:  0.9363714043910687 | loss3:  0.01817653886973858
+AUC1:  0.8780423335904347  AP1:  0.3511283909769204
+AUC2:  0.8584556215445668  AP2: 0.26968196807254746
+mAP@0.1 =12.26%
+mAP@0.2 =10.28%
+mAP@0.3 =6.13%
+mAP@0.4 =5.25%
+mAP@0.5 =4.39%
+average MAP: 7.66
+epoch:  9 | step:  12800 | loss1:  0.07309458450884512 | loss2:  0.9342189206935392 | loss3:  0.018085112795233727
+AUC1:  0.878094472669516  AP1:  0.3511967715776697
+AUC2:  0.8586393486997702  AP2: 0.26980709192254926
+mAP@0.1 =12.22%
+mAP@0.2 =10.24%
+mAP@0.3 =6.18%
+mAP@0.4 =5.27%
+mAP@0.5 =4.39%
+average MAP: 7.66
+epoch:  9 | step:  14080 | loss1:  0.07239929209085735 | loss2:  0.93391672018412 | loss3:  0.018114613369107246
+AUC1:  0.8781540755191869  AP1:  0.3511197832920798
+AUC2:  0.8586576084750104  AP2: 0.26970818782460165
+mAP@0.1 =12.21%
+mAP@0.2 =10.18%
+mAP@0.3 =6.13%
+mAP@0.4 =5.22%
+mAP@0.5 =4.35%
+average MAP: 7.62
+epoch:  9 | step:  15360 | loss1:  0.07202053299435407 | loss2:  0.9317156120765308 | loss3:  0.018144333735108376
+AUC1:  0.8781715945611386  AP1:  0.3511745474882689
+AUC2:  0.8586465072063219  AP2: 0.2696668946163459
+mAP@0.1 =12.20%
+mAP@0.2 =10.17%
+mAP@0.3 =6.17%
+mAP@0.4 =5.27%
+mAP@0.5 =4.40%
+average MAP: 7.64
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+epoch:  10 | step:  1280 | loss1:  0.07364224032922224 | loss2:  0.9559075019576333 | loss3:  0.017340973019599915
+AUC1:  0.8792009423936401  AP1:  0.35290343308975636
+AUC2:  0.8586113031455237  AP2: 0.2702277530452715
+mAP@0.1 =12.42%
+mAP@0.2 =10.50%
+mAP@0.3 =7.17%
+mAP@0.4 =5.38%
+mAP@0.5 =4.23%
+average MAP: 7.94
+epoch:  10 | step:  2560 | loss1:  0.07040211274510338 | loss2:  0.9489866523515611 | loss3:  0.017683319747447968
+AUC1:  0.8791015613415906  AP1:  0.35279207135562307
+AUC2:  0.8587298762606755  AP2: 0.27039124544268983
+mAP@0.1 =12.25%
+mAP@0.2 =10.34%
+mAP@0.3 =6.91%
+mAP@0.4 =5.26%
+mAP@0.5 =4.21%
+average MAP: 7.79
+epoch:  10 | step:  3840 | loss1:  0.07201435789465904 | loss2:  0.9359092731629649 | loss3:  0.018069526180624962
+AUC1:  0.8788896476768885  AP1:  0.3525623777090059
+AUC2:  0.8586678658656399  AP2: 0.270297507001393
+mAP@0.1 =12.30%
+mAP@0.2 =10.26%
+mAP@0.3 =6.83%
+mAP@0.4 =5.17%
+mAP@0.5 =4.32%
+average MAP: 7.78
+epoch:  10 | step:  5120 | loss1:  0.07201916170192928 | loss2:  0.9472633513008676 | loss3:  0.018339980393648148
+AUC1:  0.8786694126479709  AP1:  0.3522991608601491
+AUC2:  0.857649929570193  AP2: 0.26921683218318193
+mAP@0.1 =12.32%
+mAP@0.2 =10.19%
+mAP@0.3 =5.98%
+mAP@0.4 =5.13%
+mAP@0.5 =4.29%
+average MAP: 7.58
+epoch:  10 | step:  6400 | loss1:  0.07231265773960188 | loss2:  0.944228799904094 | loss3:  0.018356241285800934
+AUC1:  0.8785842296172144  AP1:  0.35225158580358895
+AUC2:  0.8583968478379878  AP2: 0.26995844140293873
+mAP@0.1 =12.27%
+mAP@0.2 =9.96%
+mAP@0.3 =5.95%
+mAP@0.4 =5.13%
+mAP@0.5 =4.34%
+average MAP: 7.53
+epoch:  10 | step:  7680 | loss1:  0.07048664400812055 | loss2:  0.9391022158450768 | loss3:  0.01831120438873768
+AUC1:  0.8785554097821442  AP1:  0.35220175449012664
+AUC2:  0.8586628870221614  AP2: 0.2701216419824136
+mAP@0.1 =12.26%
+mAP@0.2 =10.01%
+mAP@0.3 =5.95%
+mAP@0.4 =5.13%
+mAP@0.5 =4.35%
+average MAP: 7.54
+epoch:  10 | step:  8960 | loss1:  0.07056270078034468 | loss2:  0.9383135479940495 | loss3:  0.018285099416971207
+AUC1:  0.8785177852017958  AP1:  0.35212273939262917
+AUC2:  0.858673342176439  AP2: 0.27013258986856936
+mAP@0.1 =12.24%
+mAP@0.2 =10.00%
+mAP@0.3 =6.00%
+mAP@0.4 =5.18%
+mAP@0.5 =4.40%
+average MAP: 7.56
+epoch:  10 | step:  10240 | loss1:  0.07023617211315367 | loss2:  0.9357464975780911 | loss3:  0.018339069560170174
+AUC1:  0.878480907378465  AP1:  0.35196470739955543
+AUC2:  0.858823571468839  AP2: 0.2701550396840057
+mAP@0.1 =12.16%
+mAP@0.2 =10.20%
+mAP@0.3 =6.15%
+mAP@0.4 =5.26%
+mAP@0.5 =4.38%
+average MAP: 7.63
+epoch:  10 | step:  11520 | loss1:  0.07123410267816795 | loss2:  0.9355007148051 | loss3:  0.018283378332853317
+AUC1:  0.8784274288074592  AP1:  0.3517613159963435
+AUC2:  0.858846019867021  AP2: 0.27007310513557947
+mAP@0.1 =12.17%
+mAP@0.2 =10.21%
+mAP@0.3 =6.06%
+mAP@0.4 =5.19%
+mAP@0.5 =4.32%
+average MAP: 7.59
+epoch:  10 | step:  12800 | loss1:  0.07039584141999188 | loss2:  0.9322030491167956 | loss3:  0.01823575794696808
+AUC1:  0.8783777104332731  AP1:  0.351510913807287
+AUC2:  0.8588317984921952  AP2: 0.26988072640924965
+mAP@0.1 =12.17%
+mAP@0.2 =10.16%
+mAP@0.3 =6.09%
+mAP@0.4 =5.18%
+mAP@0.5 =4.32%
+average MAP: 7.59
+epoch:  10 | step:  14080 | loss1:  0.07091839846458521 | loss2:  0.9309920394742811 | loss3:  0.018118781968951225
+AUC1:  0.8783790704058752  AP1:  0.35145148974584944
+AUC2:  0.8586641631259251  AP2: 0.2696576027345332
+mAP@0.1 =12.19%
+mAP@0.2 =10.17%
+mAP@0.3 =6.11%
+mAP@0.4 =5.20%
+mAP@0.5 =4.34%
+average MAP: 7.60
+epoch:  10 | step:  15360 | loss1:  0.07196175842738349 | loss2:  0.9313648618942449 | loss3:  0.01805701106786728
+AUC1:  0.8783039888901831  AP1:  0.3513319215516806
+AUC2:  0.8587469184086574  AP2: 0.2698201016784869
+mAP@0.1 =11.67%
+mAP@0.2 =9.70%
+mAP@0.3 =5.57%
+mAP@0.4 =4.67%
+mAP@0.5 =3.81%
+average MAP: 7.08
+/kaggle/working/VadCLIP/src/ucf_train.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)
+/kaggle/working/VadCLIP/src/ucf_train.py:119: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.checkpoint_path)

@@ -1,0 +1,160 @@
+﻿{
+    "source":  "D:\\VAD-CLIP\\VadCLIP\\reports\\topk_variants\\BAO_CAO_TONG_HOP_PHUONG_PHAP_VA_KET_QUA_2026-10-09.md",
+    "sourceHash":  "6b3f056072bd3ad13292cd2bc5ef2be030ba193f11d50ce0326c2dd378bf8d4e",
+    "output":  "D:\\VAD-CLIP\\VadCLIP\\reports\\topk_variants\\PHUONG_PHAP_S_SP_CP_2026-10-13.docx",
+    "preset":  "compact_reference_guide",
+    "renderStatus":  "not_rendered_soffice_unavailable",
+    "codeMaxColumns":  70,
+    "structuralQA":  "passed: 9 native display equations, complete fractions/sums/subscripts, all original prose retained, original styles/page setup and other package parts preserved",
+    "originalSourceBlocks":  [
+                                 {
+                                     "type":  "heading",
+                                     "text":  "2.3. S — thêm ranking ở mức snippet của C",
+                                     "newPage":  false,
+                                     "plainText":  "2.3. S — thêm ranking ở mức snippet của C"
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "S giữ R và thêm loss xếp hạng trên score C. Chọn Top-K snippet của video Anomaly, so với score snippet lớn nhất của từng video Normal. Các cặp video và các snippet được lấy trung bình với masking valid length. Loss dùng hinge, margin 0,1; trọng số 0,1; bắt đầu epoch 3.",
+                                     "plainText":  "S giữ R và thêm loss xếp hạng trên score C. Chọn Top-K snippet của video Anomaly, so với score snippet lớn nhất của từng video Normal. Các cặp video và các snippet được lấy trung bình với masking valid length. Loss dùng hinge, margin 0,1; trọng số 0,1; bắt đầu epoch 3."
+                                 },
+                                 {
+                                     "type":  "code",
+                                     "text":  "L_snippet = mean_(a,b,i∈TopK(a)) max(0; 0,1 + max_j pC_b,j − pC_a,i)",
+                                     "plainText":  "L_snippet = mean_(a,b,i∈TopK(a)) max(0; 0,1 + max_j pC_b,j − pC_a,i)"
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "Ví dụ positive score [0,75; 0,45] và max score Normal = 0,50: hai hinge loss là 0 và 0,15, nên loss trung bình = 0,075; nhân trọng số 0,1 được 0,0075. Ví dụ chỉ minh họa phép tính, không phải metric đo từ dataset.",
+                                     "plainText":  "Ví dụ positive score [0,75; 0,45] và max score Normal = 0,50: hai hinge loss là 0 và 0,15, nên loss trung bình = 0,075; nhân trọng số 0,1 được 0,0075. Ví dụ chỉ minh họa phép tính, không phải metric đo từ dataset."
+                                 },
+                                 {
+                                     "type":  "code",
+                                     "text":  "L_S = L_R + 0,1 L_snippet",
+                                     "plainText":  "L_S = L_R + 0,1 L_snippet"
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "Đây là snippet ranking mới, khác c_pairwise_ranking cũ ở mức điểm video. Các run S/SP tắt C-ranking cũ, Dual-K và AIS để giữ ranh giới ablation.",
+                                     "plainText":  "Đây là snippet ranking mới, khác c_pairwise_ranking cũ ở mức điểm video. Các run S/SP tắt C-ranking cũ, Dual-K và AIS để giữ ranh giới ablation."
+                                 },
+                                 {
+                                     "type":  "heading",
+                                     "text":  "2.4. SP — thêm Normal-subspace PCA",
+                                     "newPage":  false,
+                                     "plainText":  "2.4. SP — thêm Normal-subspace PCA"
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "SP giữ S và thêm PCA trên representation encode_video đã học, sau L2 normalization. Fit chỉ trên các video Normal thuộc train; mean μ và basis U được cố định sau calibration, không whitening và không dùng test để fit.",
+                                     "plainText":  "SP giữ S và thêm PCA trên representation encode_video đã học, sau L2 normalization. Fit chỉ trên các video Normal thuộc train; mean μ và basis U được cố định sau calibration, không whitening và không dùng test để fit."
+                                 },
+                                 {
+                                     "type":  "code",
+                                     "text":  "e(h) = ‖(h − μ) − U Uᵀ(h − μ)‖²",
+                                     "plainText":  "e(h) = ‖(h − μ) − U Uᵀ(h − μ)‖²"
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "L_normal giảm residual trung bình của Normal. L_residual đòi residual của snippet Anomaly được chọn theo score C cao hơn max residual Normal với margin 0,1. L_PCA = L_normal + L_residual; gradient đi về encoder, basis PCA không nhận gradient.",
+                                     "plainText":  "L_normal giảm residual trung bình của Normal. L_residual đòi residual của snippet Anomaly được chọn theo score C cao hơn max residual Normal với margin 0,1. L_PCA = L_normal + L_residual; gradient đi về encoder, basis PCA không nhận gradient."
+                                 },
+                                 {
+                                     "type":  "code",
+                                     "text":  "L_SP = L_R + 0,1 L_snippet + 0,01 (L_normal + L_residual)",
+                                     "plainText":  "L_SP = L_R + 0,1 L_snippet + 0,01 (L_normal + L_residual)"
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "Run SP ngày 08/10 dùng rank 64; fit epoch 3 trên 128 video Normal, tối đa 32 snippet/video, fit seed 0. PCA không thay score tại test. SP dùng feature chung và gradient PCA về encoder chung; cần phân biệt với CP bên dưới.",
+                                     "plainText":  "Run SP ngày 08/10 dùng rank 64; fit epoch 3 trên 128 video Normal, tối đa 32 snippet/video, fit seed 0. PCA không thay score tại test. SP dùng feature chung và gradient PCA về encoder chung; cần phân biệt với CP bên dưới."
+                                 },
+                                 {
+                                     "type":  "heading",
+                                     "text":  "2.5. CP — PCA riêng ở C, giữ phương pháp Temporal-A",
+                                     "newPage":  true,
+                                     "plainText":  "2.5. CP — PCA riêng ở C, giữ phương pháp Temporal-A"
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "CP giữ C Hard Top-K gốc và toàn bộ phương pháp của A trong R: Conv1D trung bình kernel 3, segment liên tiếp và TV A trọng số 0,05, cùng bật từ epoch 1. CP thêm PCA bằng `--c-pca-loss`; **snippet ranking tắt**, không dùng đồng thời cờ PCA shared-feature của SP.",
+                                     "plainText":  "CP giữ C Hard Top-K gốc và toàn bộ phương pháp của A trong R: Conv1D trung bình kernel 3, segment liên tiếp và TV A trọng số 0,05, cùng bật từ epoch 1. CP thêm PCA bằng --c-pca-loss; snippet ranking tắt, không dùng đồng thời cờ PCA shared-feature của SP."
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "PCA sử dụng feature trước classifier C, vốn đã có trong model gốc là `h + mlp2(h)` với `h = encode_video(x)`. Trong đường loss PCA, h được detach và padding được mask trước mlp2. Vì vậy gradient PCA chỉ cập nhật mlp2; không truyền trực tiếp về encoder chung, mlp1, text prompt hoặc classifier tuyến tính C. Những loss chính C/A vẫn train như trước; không thêm tham số model.",
+                                     "plainText":  "PCA sử dụng feature trước classifier C, vốn đã có trong model gốc là h + mlp2(h) với h = encode_video(x). Trong đường loss PCA, h được detach và padding được mask trước mlp2. Vì vậy gradient PCA chỉ cập nhật mlp2; không truyền trực tiếp về encoder chung, mlp1, text prompt hoặc classifier tuyến tính C. Những loss chính C/A vẫn train như trước; không thêm tham số model."
+                                 },
+                                 {
+                                     "type":  "code",
+                                     "text":  "h = encode_video(x)\nC forward:    h + mlp2(h) → classifier → logits1 → C Hard Top-K / BCE\nA forward:    logits2 → Conv1D k3 → segment → A MIL loss\n              raw 1-P(Normal) → 0,05 × TV A\nPCA C:        detach(h) → mask padding → h_detached + mlp2(h_detached)\n              → L2 normalization → normal-subspace PCA loss\n\nL_CP = L_R + 0,01 (L_normal,C + L_residual,C)",
+                                     "plainText":  "h = encode_video(x)\nC forward:    h + mlp2(h) → classifier → logits1 → C Hard Top-K / BCE\nA forward:    logits2 → Conv1D k3 → segment → A MIL loss\n              raw 1-P(Normal) → 0,05 × TV A\nPCA C:        detach(h) → mask padding → h_detached + mlp2(h_detached)\n              → L2 normalization → normal-subspace PCA loss\n\nL_CP = L_R + 0,01 (L_normal,C + L_residual,C)"
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "Mean/basis được fit một lần bằng Normal train từ đúng feature C, không fit test hoặc anomaly. Top-K abnormal vẫn chọn theo score C đã detach; residual PCA không được dùng làm score inference. CP/234 dùng rank 64, margin 0,1, trọng số 0,01, bật epoch 3; fit seed 0, 128 video, tối đa 32 snippet/video.",
+                                     "plainText":  "Mean/basis được fit một lần bằng Normal train từ đúng feature C, không fit test hoặc anomaly. Top-K abnormal vẫn chọn theo score C đã detach; residual PCA không được dùng làm score inference. CP/234 dùng rank 64, margin 0,1, trọng số 0,01, bật epoch 3; fit seed 0, 128 video, tối đa 32 snippet/video."
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "Header log N6 xác nhận `version=2`, `c_pca_loss=True`, `snippet_ranking_loss=False`, `pca_feature_source=c_classifier_input` và `pca_gradient_scope=mlp2_only`. **Giữ phương pháp A không có nghĩa đóng băng A hoặc giữ nguyên AUC2**: visual prompt A sử dụng logits1 của C, nên thay đổi mlp2 có thể tác động gián tiếp tới A.",
+                                     "plainText":  "Header log N6 xác nhận version=2, c_pca_loss=True, snippet_ranking_loss=False, pca_feature_source=c_classifier_input và pca_gradient_scope=mlp2_only. Giữ phương pháp A không có nghĩa đóng băng A hoặc giữ nguyên AUC2: visual prompt A sử dụng logits1 của C, nên thay đổi mlp2 có thể tác động gián tiếp tới A."
+                                 },
+                                 {
+                                     "type":  "paragraph",
+                                     "text":  "CP khác SP ở cả việc tắt snippet ranking lẫn nguồn feature/đường gradient PCA. Do đó CP−SP mô tả chênh lệch hai cấu hình, không tách riêng tác động của một thay đổi duy nhất. Đối chứng trực tiếp của CP là R trong cùng môi trường và cùng seed.",
+                                     "plainText":  "CP khác SP ở cả việc tắt snippet ranking lẫn nguồn feature/đường gradient PCA. Do đó CP−SP mô tả chênh lệch hai cấu hình, không tách riêng tác động của một thay đổi duy nhất. Đối chứng trực tiếp của CP là R trong cùng môi trường và cùng seed."
+                                 }
+                             ],
+    "blocksNote":  "originalSourceBlocks preserves the Markdown input; formulas now use native Word OMML and include notation definitions.",
+    "equations":  [
+                      {
+                          "id":  "ranking_pair",
+                          "latex":  "\\ell_{a,b}=\\frac{1}{K_a}\\sum_{i\\in I_a}[m_s+\\max_{1\\le j\\le T_b}p^C_{b,j}-p^C_{a,i}]_+"
+                      },
+                      {
+                          "id":  "ranking_average",
+                          "latex":  "L_{snippet}=\\frac{1}{n_A n_N}\\sum_{a=1}^{n_A}\\sum_{b=1}^{n_N}\\ell_{a,b}"
+                      },
+                      {
+                          "id":  "loss_S",
+                          "latex":  "L_S=L_R+0{,}1L_{snippet}"
+                      },
+                      {
+                          "id":  "pca_normalization",
+                          "latex":  "z=\\frac{f}{\\lVert f\\rVert_2}"
+                      },
+                      {
+                          "id":  "pca_residual",
+                          "latex":  "e(f)=\\lVert(z-\\mu)-UU^{\\mathsf T}(z-\\mu)\\rVert_2^2"
+                      },
+                      {
+                          "id":  "loss_SP",
+                          "latex":  "L_{SP}=L_R+0{,}1L_{snippet}+0{,}01(L_{normal}+L_{residual})"
+                      },
+                      {
+                          "id":  "shared_feature",
+                          "latex":  "h=\\operatorname{encode\\_video}(x)"
+                      },
+                      {
+                          "id":  "C_PCA_feature",
+                          "latex":  "g_C^{PCA}=\\operatorname{stopgrad}(h)+\\operatorname{mlp}_2(\\operatorname{stopgrad}(h))"
+                      },
+                      {
+                          "id":  "loss_CP",
+                          "latex":  "L_{CP}=L_R+0{,}01(L_{normal,C}+L_{residual,C})"
+                      }
+                  ],
+    "mathFormatting":  {
+                           "nativeWordEquations":  true,
+                           "displayEquationCount":  9,
+                           "inlineReplacements":  6,
+                           "font":  "Cambria Math",
+                           "sizePt":  12,
+                           "beforeSha256":  "dc79a99191a23f103f6a60ebd90a70ae6ef06bd857c2c33d907ac59539b3660a",
+                           "afterSha256":  "cf3776bd1402d36a97738c70a1939465eb7d6a05f238372ab042aa465f4a9b68",
+                           "backup":  "D:\\VAD-CLIP\\VadCLIP\\tools\\report_helpers\\qa_s_sp_cp\\BEFORE_NATIVE_EQUATIONS_dc79a99191a2.docx"
+                       },
+    "inlineEquationCount":  13,
+    "finalParagraphCount":  28
+}

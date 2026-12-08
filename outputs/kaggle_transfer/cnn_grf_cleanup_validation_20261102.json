@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-02",
+  "method": "CNN + gated residual fusion only",
+  "removed": [
+    "prototype (from cnn_memory)",
+    "future_mse",
+    "future_mse_joint",
+    "pretraining",
+    "old memory/MSE options and tests"
+  ],
+  "cnn_cpu_tests": 26,
+  "msc_cpu_tests": 25,
+  "total_cpu_tests": 51,
+  "msc_exact_trajectory_parity": [
+    "none",
+    "standard",
+    "mean_shifted"
+  ],
+  "grf_v1_v2_resume_exact": true,
+  "kaggle_cells_syntax_checked": 4,
+  "defaults": {
+    "input_features": "post_lgt",
+    "aux_mode": "gated_residual",
+    "aux_branch": "c",
+    "cnn_start_epoch": 1,
+    "cnn_kernel": 3,
+    "cnn_channels": 128
+  },
+  "protected_files_unchanged": 21,
+  "gpu_training": false,
+  "new_auc_result": false
+}

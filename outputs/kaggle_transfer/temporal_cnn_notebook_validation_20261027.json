@@ -1,0 +1,30 @@
+{
+  "notebook": "D:\\VAD-CLIP\\temporal-2-branch.ipynb",
+  "cells": 21,
+  "code_cells_compiled": 18,
+  "checks": [
+    "IPython syntax",
+    "unchanged Kaggle dataset",
+    "cleared outputs",
+    "CLI parser",
+    "Normal train/test path disambiguation",
+    "CSV order and video_id",
+    "reject ambiguous feature paths",
+    "reject mismatched GT",
+    "actual classifier forward skips text",
+    "repeat16 AUC/AP on CPU fixtures"
+  ],
+  "fixture_metrics": {
+    "AUC1": 0.8348214285714286,
+    "AP1": 0.7785714285714286,
+    "classifier_auc": 83.48214285714286,
+    "classifier_ap": 77.85714285714286,
+    "classifier_percent_units": true,
+    "alignment_evaluated": false,
+    "evaluation_mode": "raw_classifier_repeat16",
+    "videos": 3,
+    "frames": 352
+  },
+  "gpu_training_executed": false,
+  "backup": "D:\\VAD-CLIP\\VadCLIP\\outputs\\kaggle_transfer\\notebook_backups\\temporal-2-branch.original-20261027-292090f1.ipynb"
+}

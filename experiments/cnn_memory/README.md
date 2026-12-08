@@ -46,5 +46,4 @@ Kiểm tra CPU:
 python -B -m unittest discover -s experiments/cnn_memory/tests -v
 ```
 
-`src/`, notebook và log cũ được giữ nguyên. Thí nghiệm MSC độc lập giữ control
-prototype của nó trong `experiments/msc_branch/prototype_*.py`.
+`src/`, notebook và log cũ được giữ nguyên.

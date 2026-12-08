@@ -1,0 +1,1252 @@
+[2026-11-13 08:46:19] experiment=cnn_l1_branch reference=temporal_a cnn_branch_config={'enabled': True, 'input_width': 512, 'kernel_sizes': [2, 3, 4, 5, 6, 7, 8, 9], 'channels_per_branch': 32, 'activation': 'none', 'video_loss_weight': 1.0, 'l1_weight': 0.0001, 'l1_target': 'delta', 'feature_source': 'shared_post_lgt', 'gradient_scope': 'cnn_and_shared_lgt', 'pooling': 'per_channel_temporal_max', 'task': 'binary_video_ce', 'training_views': 'original'}
+[2026-11-13 08:46:19] selection=best_test_AUC1 epoch_end_reload=best_model_only eval_scores=original_C_A amp=False accumulation=1
+[2026-11-13 08:46:34] epoch=1/10 batch=1/125 loss_c=1.561110 loss_a=2.628963 loss_text=0.097869 loss_smooth_a=0.000099 weighted_smooth_a=0.000005 loss_cnn_video=0.710904 weighted_cnn_video=0.710904 loss_cnn_l1=11.262917 weighted_cnn_l1=0.001126 cnn_video_accuracy=0.578125 loss_total=4.999977
+[2026-11-13 08:48:27] epoch=1/10 batch=10/125 loss_c=0.470980 loss_a=2.422508 loss_text=0.096978 loss_smooth_a=0.000202 weighted_smooth_a=0.000010 loss_cnn_video=0.394368 weighted_cnn_video=0.394368 loss_cnn_l1=11.258298 weighted_cnn_l1=0.001126 cnn_video_accuracy=0.789062 loss_total=3.385970
+[2026-11-13 08:48:39] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 08:49:14] AUC1=0.776768 AP1=0.209605
+[2026-11-13 08:49:14] AUC2=0.383626 AP2=0.056937
+[2026-11-13 08:49:52] mAP@0.1=2.55%
+[2026-11-13 08:49:52] mAP@0.2=2.16%
+[2026-11-13 08:49:52] mAP@0.3=1.74%
+[2026-11-13 08:49:52] mAP@0.4=1.52%
+[2026-11-13 08:49:52] mAP@0.5=1.49%
+[2026-11-13 08:49:52] average_mAP=1.89%
+[2026-11-13 08:49:52] best_test_auc1=0.776768 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 08:51:46] epoch=1/10 batch=20/125 loss_c=0.333076 loss_a=2.181996 loss_text=0.095243 loss_smooth_a=0.000471 weighted_smooth_a=0.000024 loss_cnn_video=0.285592 weighted_cnn_video=0.285592 loss_cnn_l1=11.255519 weighted_cnn_l1=0.001126 cnn_video_accuracy=0.875000 loss_total=2.897057
+[2026-11-13 08:52:00] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 08:52:13] AUC1=0.808486 AP1=0.233840
+[2026-11-13 08:52:13] AUC2=0.583842 AP2=0.091325
+[2026-11-13 08:52:51] mAP@0.1=3.44%
+[2026-11-13 08:52:51] mAP@0.2=2.56%
+[2026-11-13 08:52:51] mAP@0.3=2.32%
+[2026-11-13 08:52:51] mAP@0.4=2.00%
+[2026-11-13 08:52:51] mAP@0.5=1.91%
+[2026-11-13 08:52:51] average_mAP=2.45%
+[2026-11-13 08:52:52] best_test_auc1=0.808486 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 08:54:44] epoch=1/10 batch=30/125 loss_c=0.270049 loss_a=1.900121 loss_text=0.092000 loss_smooth_a=0.001055 weighted_smooth_a=0.000053 loss_cnn_video=0.261327 weighted_cnn_video=0.261327 loss_cnn_l1=11.252090 weighted_cnn_l1=0.001125 cnn_video_accuracy=0.875000 loss_total=2.524675
+[2026-11-13 08:54:56] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 08:55:09] AUC1=0.830292 AP1=0.250395
+[2026-11-13 08:55:09] AUC2=0.781140 AP2=0.201033
+[2026-11-13 08:55:47] mAP@0.1=3.67%
+[2026-11-13 08:55:47] mAP@0.2=2.88%
+[2026-11-13 08:55:47] mAP@0.3=2.35%
+[2026-11-13 08:55:47] mAP@0.4=2.01%
+[2026-11-13 08:55:47] mAP@0.5=1.88%
+[2026-11-13 08:55:47] average_mAP=2.56%
+[2026-11-13 08:55:48] best_test_auc1=0.830292 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 08:57:35] epoch=1/10 batch=40/125 loss_c=0.223322 loss_a=1.733598 loss_text=0.079453 loss_smooth_a=0.001627 weighted_smooth_a=0.000081 loss_cnn_video=0.184282 weighted_cnn_video=0.184282 loss_cnn_l1=11.250828 weighted_cnn_l1=0.001125 cnn_video_accuracy=0.906250 loss_total=2.221861
+[2026-11-13 08:57:47] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 08:58:00] AUC1=0.840231 AP1=0.267655
+[2026-11-13 08:58:00] AUC2=0.803180 AP2=0.190414
+[2026-11-13 08:58:40] mAP@0.1=5.09%
+[2026-11-13 08:58:40] mAP@0.2=4.17%
+[2026-11-13 08:58:40] mAP@0.3=3.37%
+[2026-11-13 08:58:40] mAP@0.4=2.94%
+[2026-11-13 08:58:40] mAP@0.5=2.57%
+[2026-11-13 08:58:40] average_mAP=3.63%
+[2026-11-13 08:58:41] best_test_auc1=0.840231 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:00:25] epoch=1/10 batch=50/125 loss_c=0.197831 loss_a=1.628678 loss_text=0.056461 loss_smooth_a=0.002430 weighted_smooth_a=0.000121 loss_cnn_video=0.221003 weighted_cnn_video=0.221003 loss_cnn_l1=11.251791 weighted_cnn_l1=0.001125 cnn_video_accuracy=0.898438 loss_total=2.105221
+[2026-11-13 09:00:37] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:00:51] AUC1=0.845103 AP1=0.280045
+[2026-11-13 09:00:51] AUC2=0.805863 AP2=0.197048
+[2026-11-13 09:01:32] mAP@0.1=5.83%
+[2026-11-13 09:01:32] mAP@0.2=4.91%
+[2026-11-13 09:01:32] mAP@0.3=3.42%
+[2026-11-13 09:01:32] mAP@0.4=2.42%
+[2026-11-13 09:01:32] mAP@0.5=1.87%
+[2026-11-13 09:01:32] average_mAP=3.69%
+[2026-11-13 09:01:33] best_test_auc1=0.845103 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:03:18] epoch=1/10 batch=60/125 loss_c=0.244761 loss_a=1.469435 loss_text=0.041688 loss_smooth_a=0.002898 weighted_smooth_a=0.000145 loss_cnn_video=0.211619 weighted_cnn_video=0.211619 loss_cnn_l1=11.253328 weighted_cnn_l1=0.001125 cnn_video_accuracy=0.921875 loss_total=1.968773
+[2026-11-13 09:03:30] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:03:43] AUC1=0.849355 AP1=0.289765
+[2026-11-13 09:03:43] AUC2=0.824502 AP2=0.214815
+[2026-11-13 09:04:24] mAP@0.1=6.06%
+[2026-11-13 09:04:24] mAP@0.2=4.96%
+[2026-11-13 09:04:24] mAP@0.3=3.41%
+[2026-11-13 09:04:24] mAP@0.4=2.46%
+[2026-11-13 09:04:24] mAP@0.5=2.23%
+[2026-11-13 09:04:24] average_mAP=3.82%
+[2026-11-13 09:04:24] best_test_auc1=0.849355 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:06:19] epoch=1/10 batch=70/125 loss_c=0.144711 loss_a=1.398315 loss_text=0.039047 loss_smooth_a=0.002585 weighted_smooth_a=0.000129 loss_cnn_video=0.144565 weighted_cnn_video=0.144565 loss_cnn_l1=11.254841 weighted_cnn_l1=0.001125 cnn_video_accuracy=0.976562 loss_total=1.727893
+[2026-11-13 09:06:31] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:06:44] AUC1=0.849290 AP1=0.287593
+[2026-11-13 09:06:44] AUC2=0.828615 AP2=0.220467
+[2026-11-13 09:07:24] mAP@0.1=7.41%
+[2026-11-13 09:07:24] mAP@0.2=6.39%
+[2026-11-13 09:07:24] mAP@0.3=4.37%
+[2026-11-13 09:07:24] mAP@0.4=2.66%
+[2026-11-13 09:07:24] mAP@0.5=2.31%
+[2026-11-13 09:07:24] average_mAP=4.63%
+[2026-11-13 09:09:25] epoch=1/10 batch=80/125 loss_c=0.107219 loss_a=1.283671 loss_text=0.034492 loss_smooth_a=0.002752 weighted_smooth_a=0.000138 loss_cnn_video=0.091893 weighted_cnn_video=0.091893 loss_cnn_l1=11.256448 weighted_cnn_l1=0.001126 cnn_video_accuracy=0.984375 loss_total=1.518538
+[2026-11-13 09:09:38] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:09:51] AUC1=0.855707 AP1=0.303732
+[2026-11-13 09:09:51] AUC2=0.838646 AP2=0.229824
+[2026-11-13 09:10:29] mAP@0.1=7.38%
+[2026-11-13 09:10:29] mAP@0.2=6.38%
+[2026-11-13 09:10:29] mAP@0.3=5.10%
+[2026-11-13 09:10:30] mAP@0.4=3.10%
+[2026-11-13 09:10:30] mAP@0.5=3.01%
+[2026-11-13 09:10:30] average_mAP=4.99%
+[2026-11-13 09:10:30] best_test_auc1=0.855707 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:12:30] epoch=1/10 batch=90/125 loss_c=0.139934 loss_a=1.333371 loss_text=0.028226 loss_smooth_a=0.002076 weighted_smooth_a=0.000104 loss_cnn_video=0.134493 weighted_cnn_video=0.134493 loss_cnn_l1=11.258545 weighted_cnn_l1=0.001126 cnn_video_accuracy=0.945312 loss_total=1.637254
+[2026-11-13 09:12:44] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:12:57] AUC1=0.856252 AP1=0.290889
+[2026-11-13 09:12:57] AUC2=0.840709 AP2=0.230106
+[2026-11-13 09:13:34] mAP@0.1=8.12%
+[2026-11-13 09:13:34] mAP@0.2=5.92%
+[2026-11-13 09:13:34] mAP@0.3=5.16%
+[2026-11-13 09:13:34] mAP@0.4=4.82%
+[2026-11-13 09:13:34] mAP@0.5=2.98%
+[2026-11-13 09:13:34] average_mAP=5.40%
+[2026-11-13 09:13:35] best_test_auc1=0.856252 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:15:29] epoch=1/10 batch=100/125 loss_c=0.127886 loss_a=1.309279 loss_text=0.026414 loss_smooth_a=0.002743 weighted_smooth_a=0.000137 loss_cnn_video=0.093796 weighted_cnn_video=0.093796 loss_cnn_l1=11.260798 weighted_cnn_l1=0.001126 cnn_video_accuracy=0.960938 loss_total=1.558638
+[2026-11-13 09:15:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:15:55] AUC1=0.856647 AP1=0.297315
+[2026-11-13 09:15:55] AUC2=0.839949 AP2=0.229165
+[2026-11-13 09:16:33] mAP@0.1=9.31%
+[2026-11-13 09:16:33] mAP@0.2=6.92%
+[2026-11-13 09:16:33] mAP@0.3=6.03%
+[2026-11-13 09:16:33] mAP@0.4=5.39%
+[2026-11-13 09:16:33] mAP@0.5=3.70%
+[2026-11-13 09:16:33] average_mAP=6.27%
+[2026-11-13 09:16:34] best_test_auc1=0.856647 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:18:28] epoch=1/10 batch=110/125 loss_c=0.103363 loss_a=1.277935 loss_text=0.026207 loss_smooth_a=0.002521 weighted_smooth_a=0.000126 loss_cnn_video=0.091020 weighted_cnn_video=0.091020 loss_cnn_l1=11.263374 weighted_cnn_l1=0.001126 cnn_video_accuracy=0.968750 loss_total=1.499777
+[2026-11-13 09:18:41] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:18:54] AUC1=0.852187 AP1=0.306579
+[2026-11-13 09:18:54] AUC2=0.839422 AP2=0.235302
+[2026-11-13 09:19:31] mAP@0.1=9.28%
+[2026-11-13 09:19:31] mAP@0.2=7.09%
+[2026-11-13 09:19:31] mAP@0.3=5.97%
+[2026-11-13 09:19:31] mAP@0.4=5.28%
+[2026-11-13 09:19:31] mAP@0.5=3.45%
+[2026-11-13 09:19:31] average_mAP=6.21%
+[2026-11-13 09:21:20] epoch=1/10 batch=120/125 loss_c=0.108878 loss_a=1.245887 loss_text=0.024628 loss_smooth_a=0.003388 weighted_smooth_a=0.000169 loss_cnn_video=0.114612 weighted_cnn_video=0.114612 loss_cnn_l1=11.265812 weighted_cnn_l1=0.001127 cnn_video_accuracy=0.960938 loss_total=1.495301
+[2026-11-13 09:21:32] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:21:45] AUC1=0.857489 AP1=0.311918
+[2026-11-13 09:21:45] AUC2=0.842048 AP2=0.243032
+[2026-11-13 09:22:22] mAP@0.1=8.26%
+[2026-11-13 09:22:22] mAP@0.2=5.88%
+[2026-11-13 09:22:22] mAP@0.3=4.23%
+[2026-11-13 09:22:22] mAP@0.4=3.79%
+[2026-11-13 09:22:22] mAP@0.5=2.30%
+[2026-11-13 09:22:22] average_mAP=4.89%
+[2026-11-13 09:22:23] best_test_auc1=0.857489 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:23:12] epoch=1/10 batch=125/125 loss_c=0.105164 loss_a=1.258226 loss_text=0.022209 loss_smooth_a=0.002779 weighted_smooth_a=0.000139 loss_cnn_video=0.087175 weighted_cnn_video=0.087175 loss_cnn_l1=11.267151 weighted_cnn_l1=0.001127 cnn_video_accuracy=0.960938 loss_total=1.474040
+[2026-11-13 09:23:12] epoch_summary=1/10 avg_loss_c=0.244051 avg_loss_a=1.636702 avg_loss_text=0.054962 avg_loss_smooth_a=0.002013 avg_weighted_smooth_a=0.000101 avg_loss_cnn_video=0.207037 avg_weighted_cnn_video=0.207037 avg_loss_cnn_l1=11.257087 avg_weighted_cnn_l1=0.001126 avg_cnn_video_accuracy=0.915063 avg_loss_total=2.143978
+[2026-11-13 09:23:15] epoch=2/10 batch=1/125 loss_c=0.148494 loss_a=1.269506 loss_text=0.026892 loss_smooth_a=0.003090 weighted_smooth_a=0.000155 loss_cnn_video=0.110905 weighted_cnn_video=0.110905 loss_cnn_l1=11.266375 weighted_cnn_l1=0.001127 cnn_video_accuracy=0.960938 loss_total=1.557077
+[2026-11-13 09:23:32] epoch=2/10 batch=10/125 loss_c=0.086879 loss_a=1.095690 loss_text=0.021659 loss_smooth_a=0.002759 weighted_smooth_a=0.000138 loss_cnn_video=0.049486 weighted_cnn_video=0.049486 loss_cnn_l1=11.269431 weighted_cnn_l1=0.001127 cnn_video_accuracy=0.976562 loss_total=1.254979
+[2026-11-13 09:23:34] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:23:47] AUC1=0.857213 AP1=0.300708
+[2026-11-13 09:23:47] AUC2=0.844120 AP2=0.242699
+[2026-11-13 09:24:26] mAP@0.1=8.39%
+[2026-11-13 09:24:26] mAP@0.2=5.76%
+[2026-11-13 09:24:26] mAP@0.3=3.91%
+[2026-11-13 09:24:26] mAP@0.4=2.83%
+[2026-11-13 09:24:26] mAP@0.5=2.16%
+[2026-11-13 09:24:26] average_mAP=4.61%
+[2026-11-13 09:24:42] epoch=2/10 batch=20/125 loss_c=0.082161 loss_a=1.106479 loss_text=0.025834 loss_smooth_a=0.002366 weighted_smooth_a=0.000118 loss_cnn_video=0.059365 weighted_cnn_video=0.059365 loss_cnn_l1=11.272312 weighted_cnn_l1=0.001127 cnn_video_accuracy=0.968750 loss_total=1.275084
+[2026-11-13 09:24:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:24:56] AUC1=0.860031 AP1=0.317553
+[2026-11-13 09:24:56] AUC2=0.847677 AP2=0.245735
+[2026-11-13 09:25:34] mAP@0.1=9.28%
+[2026-11-13 09:25:34] mAP@0.2=6.97%
+[2026-11-13 09:25:34] mAP@0.3=4.56%
+[2026-11-13 09:25:34] mAP@0.4=3.76%
+[2026-11-13 09:25:34] mAP@0.5=3.16%
+[2026-11-13 09:25:34] average_mAP=5.55%
+[2026-11-13 09:25:35] best_test_auc1=0.860031 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:25:52] epoch=2/10 batch=30/125 loss_c=0.075528 loss_a=1.045135 loss_text=0.023302 loss_smooth_a=0.003369 weighted_smooth_a=0.000168 loss_cnn_video=0.043800 weighted_cnn_video=0.043800 loss_cnn_l1=11.276219 weighted_cnn_l1=0.001128 cnn_video_accuracy=0.992188 loss_total=1.189062
+[2026-11-13 09:25:54] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:26:07] AUC1=0.857044 AP1=0.311755
+[2026-11-13 09:26:07] AUC2=0.841720 AP2=0.238071
+[2026-11-13 09:26:45] mAP@0.1=8.66%
+[2026-11-13 09:26:45] mAP@0.2=6.54%
+[2026-11-13 09:26:45] mAP@0.3=4.09%
+[2026-11-13 09:26:45] mAP@0.4=3.09%
+[2026-11-13 09:26:45] mAP@0.5=2.34%
+[2026-11-13 09:26:45] average_mAP=4.94%
+[2026-11-13 09:27:03] epoch=2/10 batch=40/125 loss_c=0.070622 loss_a=1.190239 loss_text=0.027274 loss_smooth_a=0.003276 weighted_smooth_a=0.000164 loss_cnn_video=0.039554 weighted_cnn_video=0.039554 loss_cnn_l1=11.279910 weighted_cnn_l1=0.001128 cnn_video_accuracy=0.992188 loss_total=1.328981
+[2026-11-13 09:27:04] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:27:17] AUC1=0.860102 AP1=0.321708
+[2026-11-13 09:27:17] AUC2=0.847300 AP2=0.244912
+[2026-11-13 09:27:55] mAP@0.1=11.51%
+[2026-11-13 09:27:55] mAP@0.2=9.36%
+[2026-11-13 09:27:55] mAP@0.3=6.25%
+[2026-11-13 09:27:55] mAP@0.4=5.07%
+[2026-11-13 09:27:55] mAP@0.5=4.03%
+[2026-11-13 09:27:55] average_mAP=7.24%
+[2026-11-13 09:27:56] best_test_auc1=0.860102 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:28:20] epoch=2/10 batch=50/125 loss_c=0.107249 loss_a=1.090649 loss_text=0.017298 loss_smooth_a=0.002940 weighted_smooth_a=0.000147 loss_cnn_video=0.079515 weighted_cnn_video=0.079515 loss_cnn_l1=11.283490 weighted_cnn_l1=0.001128 cnn_video_accuracy=0.976562 loss_total=1.295987
+[2026-11-13 09:28:22] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:28:35] AUC1=0.862545 AP1=0.326212
+[2026-11-13 09:28:35] AUC2=0.847327 AP2=0.255826
+[2026-11-13 09:29:12] mAP@0.1=10.11%
+[2026-11-13 09:29:12] mAP@0.2=7.76%
+[2026-11-13 09:29:12] mAP@0.3=5.96%
+[2026-11-13 09:29:12] mAP@0.4=4.20%
+[2026-11-13 09:29:12] mAP@0.5=2.24%
+[2026-11-13 09:29:12] average_mAP=6.05%
+[2026-11-13 09:29:13] best_test_auc1=0.862545 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:29:41] epoch=2/10 batch=60/125 loss_c=0.114234 loss_a=1.008975 loss_text=0.019156 loss_smooth_a=0.003862 weighted_smooth_a=0.000193 loss_cnn_video=0.076768 weighted_cnn_video=0.076768 loss_cnn_l1=11.288286 weighted_cnn_l1=0.001129 cnn_video_accuracy=0.968750 loss_total=1.220455
+[2026-11-13 09:29:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:29:56] AUC1=0.861443 AP1=0.305200
+[2026-11-13 09:29:56] AUC2=0.845877 AP2=0.253966
+[2026-11-13 09:30:33] mAP@0.1=11.27%
+[2026-11-13 09:30:33] mAP@0.2=8.11%
+[2026-11-13 09:30:33] mAP@0.3=5.67%
+[2026-11-13 09:30:33] mAP@0.4=4.75%
+[2026-11-13 09:30:33] mAP@0.5=3.91%
+[2026-11-13 09:30:33] average_mAP=6.74%
+[2026-11-13 09:31:00] epoch=2/10 batch=70/125 loss_c=0.149558 loss_a=1.036428 loss_text=0.016886 loss_smooth_a=0.003590 weighted_smooth_a=0.000179 loss_cnn_video=0.091138 weighted_cnn_video=0.091138 loss_cnn_l1=11.291075 weighted_cnn_l1=0.001129 cnn_video_accuracy=0.976562 loss_total=1.295319
+[2026-11-13 09:31:03] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:31:16] AUC1=0.865961 AP1=0.310762
+[2026-11-13 09:31:16] AUC2=0.850017 AP2=0.258186
+[2026-11-13 09:31:52] mAP@0.1=12.03%
+[2026-11-13 09:31:52] mAP@0.2=8.99%
+[2026-11-13 09:31:52] mAP@0.3=4.32%
+[2026-11-13 09:31:52] mAP@0.4=3.57%
+[2026-11-13 09:31:52] mAP@0.5=2.62%
+[2026-11-13 09:31:52] average_mAP=6.31%
+[2026-11-13 09:31:52] best_test_auc1=0.865961 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:32:22] epoch=2/10 batch=80/125 loss_c=0.086394 loss_a=1.041551 loss_text=0.014564 loss_smooth_a=0.003268 weighted_smooth_a=0.000163 loss_cnn_video=0.055318 weighted_cnn_video=0.055318 loss_cnn_l1=11.294075 weighted_cnn_l1=0.001129 cnn_video_accuracy=0.984375 loss_total=1.199121
+[2026-11-13 09:32:25] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:32:38] AUC1=0.863904 AP1=0.320631
+[2026-11-13 09:32:38] AUC2=0.848747 AP2=0.263353
+[2026-11-13 09:33:14] mAP@0.1=12.43%
+[2026-11-13 09:33:14] mAP@0.2=9.71%
+[2026-11-13 09:33:14] mAP@0.3=4.72%
+[2026-11-13 09:33:14] mAP@0.4=4.06%
+[2026-11-13 09:33:14] mAP@0.5=2.91%
+[2026-11-13 09:33:14] average_mAP=6.77%
+[2026-11-13 09:33:45] epoch=2/10 batch=90/125 loss_c=0.129368 loss_a=1.044735 loss_text=0.012453 loss_smooth_a=0.003041 weighted_smooth_a=0.000152 loss_cnn_video=0.106896 weighted_cnn_video=0.106896 loss_cnn_l1=11.296430 weighted_cnn_l1=0.001130 cnn_video_accuracy=0.960938 loss_total=1.294734
+[2026-11-13 09:33:48] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:34:01] AUC1=0.863949 AP1=0.320929
+[2026-11-13 09:34:01] AUC2=0.850908 AP2=0.260704
+[2026-11-13 09:34:37] mAP@0.1=11.92%
+[2026-11-13 09:34:37] mAP@0.2=9.53%
+[2026-11-13 09:34:37] mAP@0.3=6.03%
+[2026-11-13 09:34:37] mAP@0.4=4.88%
+[2026-11-13 09:34:37] mAP@0.5=4.04%
+[2026-11-13 09:34:37] average_mAP=7.28%
+[2026-11-13 09:35:08] epoch=2/10 batch=100/125 loss_c=0.058152 loss_a=0.908855 loss_text=0.014047 loss_smooth_a=0.002794 weighted_smooth_a=0.000140 loss_cnn_video=0.038254 weighted_cnn_video=0.038254 loss_cnn_l1=11.298928 weighted_cnn_l1=0.001130 cnn_video_accuracy=0.992188 loss_total=1.020578
+[2026-11-13 09:35:11] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:35:24] AUC1=0.856180 AP1=0.309778
+[2026-11-13 09:35:24] AUC2=0.848120 AP2=0.253559
+[2026-11-13 09:36:02] mAP@0.1=10.80%
+[2026-11-13 09:36:02] mAP@0.2=8.98%
+[2026-11-13 09:36:02] mAP@0.3=6.50%
+[2026-11-13 09:36:02] mAP@0.4=5.44%
+[2026-11-13 09:36:02] mAP@0.5=4.23%
+[2026-11-13 09:36:02] average_mAP=7.19%
+[2026-11-13 09:36:33] epoch=2/10 batch=110/125 loss_c=0.088874 loss_a=0.889686 loss_text=0.018936 loss_smooth_a=0.003081 weighted_smooth_a=0.000154 loss_cnn_video=0.033660 weighted_cnn_video=0.033660 loss_cnn_l1=11.302660 weighted_cnn_l1=0.001130 cnn_video_accuracy=0.992188 loss_total=1.032441
+[2026-11-13 09:36:36] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:36:49] AUC1=0.865163 AP1=0.307017
+[2026-11-13 09:36:49] AUC2=0.852132 AP2=0.260519
+[2026-11-13 09:37:26] mAP@0.1=13.09%
+[2026-11-13 09:37:26] mAP@0.2=10.11%
+[2026-11-13 09:37:26] mAP@0.3=7.03%
+[2026-11-13 09:37:26] mAP@0.4=5.86%
+[2026-11-13 09:37:26] mAP@0.5=4.53%
+[2026-11-13 09:37:26] average_mAP=8.12%
+[2026-11-13 09:37:59] epoch=2/10 batch=120/125 loss_c=0.052231 loss_a=0.899517 loss_text=0.013880 loss_smooth_a=0.002213 weighted_smooth_a=0.000111 loss_cnn_video=0.026008 weighted_cnn_video=0.026008 loss_cnn_l1=11.306215 weighted_cnn_l1=0.001131 cnn_video_accuracy=0.992188 loss_total=0.992877
+[2026-11-13 09:38:03] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:38:16] AUC1=0.865790 AP1=0.309890
+[2026-11-13 09:38:16] AUC2=0.852081 AP2=0.269460
+[2026-11-13 09:38:52] mAP@0.1=13.67%
+[2026-11-13 09:38:52] mAP@0.2=10.32%
+[2026-11-13 09:38:52] mAP@0.3=6.50%
+[2026-11-13 09:38:52] mAP@0.4=5.83%
+[2026-11-13 09:38:52] mAP@0.5=4.52%
+[2026-11-13 09:38:52] average_mAP=8.17%
+[2026-11-13 09:39:07] epoch=2/10 batch=125/125 loss_c=0.081446 loss_a=0.926023 loss_text=0.013683 loss_smooth_a=0.002471 weighted_smooth_a=0.000124 loss_cnn_video=0.069817 weighted_cnn_video=0.069817 loss_cnn_l1=11.308315 weighted_cnn_l1=0.001131 cnn_video_accuracy=0.976562 loss_total=1.092223
+[2026-11-13 09:39:07] epoch_summary=2/10 avg_loss_c=0.091902 avg_loss_a=1.067748 avg_loss_text=0.018694 avg_loss_smooth_a=0.002971 avg_weighted_smooth_a=0.000149 avg_loss_cnn_video=0.067268 avg_weighted_cnn_video=0.067268 avg_loss_cnn_l1=11.287579 avg_weighted_cnn_l1=0.001129 avg_cnn_video_accuracy=0.976812 avg_loss_total=1.246889
+[2026-11-13 09:39:11] epoch=3/10 batch=1/125 loss_c=0.040270 loss_a=0.954904 loss_text=0.019867 loss_smooth_a=0.002552 weighted_smooth_a=0.000128 loss_cnn_video=0.032319 weighted_cnn_video=0.032319 loss_cnn_l1=11.291415 weighted_cnn_l1=0.001129 cnn_video_accuracy=0.992188 loss_total=1.048616
+[2026-11-13 09:39:28] epoch=3/10 batch=10/125 loss_c=0.041668 loss_a=1.008180 loss_text=0.019475 loss_smooth_a=0.003022 weighted_smooth_a=0.000151 loss_cnn_video=0.040071 weighted_cnn_video=0.040071 loss_cnn_l1=11.295074 weighted_cnn_l1=0.001130 cnn_video_accuracy=0.992188 loss_total=1.110673
+[2026-11-13 09:39:30] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:39:42] AUC1=0.861863 AP1=0.321097
+[2026-11-13 09:39:42] AUC2=0.848119 AP2=0.257875
+[2026-11-13 09:40:20] mAP@0.1=10.22%
+[2026-11-13 09:40:20] mAP@0.2=6.89%
+[2026-11-13 09:40:20] mAP@0.3=4.26%
+[2026-11-13 09:40:20] mAP@0.4=3.73%
+[2026-11-13 09:40:20] mAP@0.5=2.96%
+[2026-11-13 09:40:20] average_mAP=5.61%
+[2026-11-13 09:40:36] epoch=3/10 batch=20/125 loss_c=0.109185 loss_a=1.053919 loss_text=0.015363 loss_smooth_a=0.003069 weighted_smooth_a=0.000153 loss_cnn_video=0.049204 weighted_cnn_video=0.049204 loss_cnn_l1=11.299168 weighted_cnn_l1=0.001130 cnn_video_accuracy=1.000000 loss_total=1.228955
+[2026-11-13 09:40:37] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:40:50] AUC1=0.864587 AP1=0.308266
+[2026-11-13 09:40:50] AUC2=0.844834 AP2=0.251403
+[2026-11-13 09:41:27] mAP@0.1=12.06%
+[2026-11-13 09:41:27] mAP@0.2=9.17%
+[2026-11-13 09:41:27] mAP@0.3=5.82%
+[2026-11-13 09:41:27] mAP@0.4=5.08%
+[2026-11-13 09:41:27] mAP@0.5=4.01%
+[2026-11-13 09:41:27] average_mAP=7.23%
+[2026-11-13 09:41:43] epoch=3/10 batch=30/125 loss_c=0.095547 loss_a=1.161611 loss_text=0.014500 loss_smooth_a=0.002847 weighted_smooth_a=0.000142 loss_cnn_video=0.072783 weighted_cnn_video=0.072783 loss_cnn_l1=11.301809 weighted_cnn_l1=0.001130 cnn_video_accuracy=0.976562 loss_total=1.345713
+[2026-11-13 09:41:45] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:41:58] AUC1=0.864097 AP1=0.311333
+[2026-11-13 09:41:58] AUC2=0.850232 AP2=0.261174
+[2026-11-13 09:42:34] mAP@0.1=13.49%
+[2026-11-13 09:42:34] mAP@0.2=9.93%
+[2026-11-13 09:42:34] mAP@0.3=6.43%
+[2026-11-13 09:42:34] mAP@0.4=5.49%
+[2026-11-13 09:42:34] mAP@0.5=4.56%
+[2026-11-13 09:42:34] average_mAP=7.98%
+[2026-11-13 09:42:50] epoch=3/10 batch=40/125 loss_c=0.066008 loss_a=1.020489 loss_text=0.013303 loss_smooth_a=0.003354 weighted_smooth_a=0.000168 loss_cnn_video=0.059732 weighted_cnn_video=0.059732 loss_cnn_l1=11.305182 weighted_cnn_l1=0.001131 cnn_video_accuracy=0.984375 loss_total=1.160830
+[2026-11-13 09:42:52] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:43:05] AUC1=0.867412 AP1=0.315262
+[2026-11-13 09:43:05] AUC2=0.854822 AP2=0.269296
+[2026-11-13 09:43:43] mAP@0.1=13.69%
+[2026-11-13 09:43:43] mAP@0.2=9.45%
+[2026-11-13 09:43:43] mAP@0.3=6.02%
+[2026-11-13 09:43:43] mAP@0.4=4.68%
+[2026-11-13 09:43:43] mAP@0.5=3.22%
+[2026-11-13 09:43:43] average_mAP=7.41%
+[2026-11-13 09:43:44] best_test_auc1=0.867412 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:44:00] epoch=3/10 batch=50/125 loss_c=0.048096 loss_a=0.927082 loss_text=0.013176 loss_smooth_a=0.003238 weighted_smooth_a=0.000162 loss_cnn_video=0.032139 weighted_cnn_video=0.032139 loss_cnn_l1=11.308073 weighted_cnn_l1=0.001131 cnn_video_accuracy=0.984375 loss_total=1.021785
+[2026-11-13 09:44:02] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:44:15] AUC1=0.868935 AP1=0.305287
+[2026-11-13 09:44:15] AUC2=0.859309 AP2=0.275734
+[2026-11-13 09:44:52] mAP@0.1=13.48%
+[2026-11-13 09:44:52] mAP@0.2=9.87%
+[2026-11-13 09:44:52] mAP@0.3=5.55%
+[2026-11-13 09:44:52] mAP@0.4=4.20%
+[2026-11-13 09:44:52] mAP@0.5=3.16%
+[2026-11-13 09:44:52] average_mAP=7.25%
+[2026-11-13 09:44:53] best_test_auc1=0.868935 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:45:09] epoch=3/10 batch=60/125 loss_c=0.048363 loss_a=0.809095 loss_text=0.017926 loss_smooth_a=0.003102 weighted_smooth_a=0.000155 loss_cnn_video=0.041748 weighted_cnn_video=0.041748 loss_cnn_l1=11.311522 weighted_cnn_l1=0.001131 cnn_video_accuracy=0.984375 loss_total=0.918418
+[2026-11-13 09:45:11] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:45:24] AUC1=0.862143 AP1=0.302879
+[2026-11-13 09:45:24] AUC2=0.849700 AP2=0.263891
+[2026-11-13 09:46:02] mAP@0.1=13.23%
+[2026-11-13 09:46:02] mAP@0.2=10.42%
+[2026-11-13 09:46:02] mAP@0.3=6.11%
+[2026-11-13 09:46:02] mAP@0.4=5.33%
+[2026-11-13 09:46:02] mAP@0.5=4.24%
+[2026-11-13 09:46:02] average_mAP=7.87%
+[2026-11-13 09:46:18] epoch=3/10 batch=70/125 loss_c=0.053539 loss_a=0.830183 loss_text=0.017678 loss_smooth_a=0.003020 weighted_smooth_a=0.000151 loss_cnn_video=0.046136 weighted_cnn_video=0.046136 loss_cnn_l1=11.315384 weighted_cnn_l1=0.001132 cnn_video_accuracy=0.984375 loss_total=0.948818
+[2026-11-13 09:46:20] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:46:33] AUC1=0.858846 AP1=0.291058
+[2026-11-13 09:46:33] AUC2=0.855517 AP2=0.267241
+[2026-11-13 09:47:10] mAP@0.1=12.97%
+[2026-11-13 09:47:10] mAP@0.2=10.23%
+[2026-11-13 09:47:10] mAP@0.3=6.90%
+[2026-11-13 09:47:10] mAP@0.4=4.63%
+[2026-11-13 09:47:10] mAP@0.5=3.32%
+[2026-11-13 09:47:10] average_mAP=7.61%
+[2026-11-13 09:47:26] epoch=3/10 batch=80/125 loss_c=0.045353 loss_a=0.920260 loss_text=0.018360 loss_smooth_a=0.002718 weighted_smooth_a=0.000136 loss_cnn_video=0.031640 weighted_cnn_video=0.031640 loss_cnn_l1=11.318562 weighted_cnn_l1=0.001132 cnn_video_accuracy=0.992188 loss_total=1.016881
+[2026-11-13 09:47:28] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:47:41] AUC1=0.862539 AP1=0.306306
+[2026-11-13 09:47:41] AUC2=0.852399 AP2=0.262722
+[2026-11-13 09:48:18] mAP@0.1=13.58%
+[2026-11-13 09:48:18] mAP@0.2=10.12%
+[2026-11-13 09:48:18] mAP@0.3=7.02%
+[2026-11-13 09:48:18] mAP@0.4=4.38%
+[2026-11-13 09:48:18] mAP@0.5=3.14%
+[2026-11-13 09:48:18] average_mAP=7.65%
+[2026-11-13 09:48:34] epoch=3/10 batch=90/125 loss_c=0.052894 loss_a=0.846617 loss_text=0.015206 loss_smooth_a=0.002508 weighted_smooth_a=0.000125 loss_cnn_video=0.045223 weighted_cnn_video=0.045223 loss_cnn_l1=11.321994 weighted_cnn_l1=0.001132 cnn_video_accuracy=0.976562 loss_total=0.961198
+[2026-11-13 09:48:36] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:48:49] AUC1=0.863982 AP1=0.299879
+[2026-11-13 09:48:49] AUC2=0.850264 AP2=0.259655
+[2026-11-13 09:49:26] mAP@0.1=14.57%
+[2026-11-13 09:49:26] mAP@0.2=12.59%
+[2026-11-13 09:49:26] mAP@0.3=7.13%
+[2026-11-13 09:49:26] mAP@0.4=5.58%
+[2026-11-13 09:49:26] mAP@0.5=4.85%
+[2026-11-13 09:49:26] average_mAP=8.94%
+[2026-11-13 09:49:42] epoch=3/10 batch=100/125 loss_c=0.075762 loss_a=0.806479 loss_text=0.015151 loss_smooth_a=0.003033 weighted_smooth_a=0.000152 loss_cnn_video=0.041400 weighted_cnn_video=0.041400 loss_cnn_l1=11.325566 weighted_cnn_l1=0.001133 cnn_video_accuracy=0.984375 loss_total=0.940076
+[2026-11-13 09:49:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:49:56] AUC1=0.864207 AP1=0.297124
+[2026-11-13 09:49:56] AUC2=0.853315 AP2=0.266032
+[2026-11-13 09:50:34] mAP@0.1=15.08%
+[2026-11-13 09:50:34] mAP@0.2=10.66%
+[2026-11-13 09:50:34] mAP@0.3=7.02%
+[2026-11-13 09:50:34] mAP@0.4=6.00%
+[2026-11-13 09:50:34] mAP@0.5=4.88%
+[2026-11-13 09:50:34] average_mAP=8.73%
+[2026-11-13 09:50:50] epoch=3/10 batch=110/125 loss_c=0.038930 loss_a=0.741981 loss_text=0.018360 loss_smooth_a=0.003212 weighted_smooth_a=0.000161 loss_cnn_video=0.021180 weighted_cnn_video=0.021180 loss_cnn_l1=11.329054 weighted_cnn_l1=0.001133 cnn_video_accuracy=1.000000 loss_total=0.821743
+[2026-11-13 09:50:51] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:51:04] AUC1=0.854100 AP1=0.311026
+[2026-11-13 09:51:04] AUC2=0.847910 AP2=0.257621
+[2026-11-13 09:51:41] mAP@0.1=14.85%
+[2026-11-13 09:51:41] mAP@0.2=11.44%
+[2026-11-13 09:51:41] mAP@0.3=7.04%
+[2026-11-13 09:51:41] mAP@0.4=5.56%
+[2026-11-13 09:51:41] mAP@0.5=4.43%
+[2026-11-13 09:51:41] average_mAP=8.66%
+[2026-11-13 09:51:57] epoch=3/10 batch=120/125 loss_c=0.049640 loss_a=0.802267 loss_text=0.014884 loss_smooth_a=0.002713 weighted_smooth_a=0.000136 loss_cnn_video=0.032408 weighted_cnn_video=0.032408 loss_cnn_l1=11.332883 weighted_cnn_l1=0.001133 cnn_video_accuracy=0.984375 loss_total=0.900468
+[2026-11-13 09:51:59] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:52:12] AUC1=0.853692 AP1=0.301212
+[2026-11-13 09:52:12] AUC2=0.847002 AP2=0.260103
+[2026-11-13 09:52:49] mAP@0.1=13.49%
+[2026-11-13 09:52:49] mAP@0.2=9.93%
+[2026-11-13 09:52:49] mAP@0.3=6.70%
+[2026-11-13 09:52:49] mAP@0.4=5.13%
+[2026-11-13 09:52:49] mAP@0.5=4.32%
+[2026-11-13 09:52:49] average_mAP=7.91%
+[2026-11-13 09:52:56] epoch=3/10 batch=125/125 loss_c=0.057414 loss_a=0.768004 loss_text=0.017314 loss_smooth_a=0.002641 weighted_smooth_a=0.000132 loss_cnn_video=0.036365 weighted_cnn_video=0.036365 loss_cnn_l1=11.334661 weighted_cnn_l1=0.001133 cnn_video_accuracy=0.976562 loss_total=0.880363
+[2026-11-13 09:52:56] epoch_summary=3/10 avg_loss_c=0.063343 avg_loss_a=0.889836 avg_loss_text=0.015874 avg_loss_smooth_a=0.002732 avg_weighted_smooth_a=0.000137 avg_loss_cnn_video=0.040443 avg_weighted_cnn_video=0.040443 avg_loss_cnn_l1=11.313008 avg_weighted_cnn_l1=0.001131 avg_cnn_video_accuracy=0.987000 avg_loss_total=1.010763
+[2026-11-13 09:53:00] epoch=4/10 batch=1/125 loss_c=0.081947 loss_a=0.827720 loss_text=0.015134 loss_smooth_a=0.002386 weighted_smooth_a=0.000119 loss_cnn_video=0.049775 weighted_cnn_video=0.049775 loss_cnn_l1=11.308899 weighted_cnn_l1=0.001131 cnn_video_accuracy=0.976562 loss_total=0.975826
+[2026-11-13 09:53:16] epoch=4/10 batch=10/125 loss_c=0.029510 loss_a=0.969391 loss_text=0.017419 loss_smooth_a=0.002211 weighted_smooth_a=0.000111 loss_cnn_video=0.025716 weighted_cnn_video=0.025716 loss_cnn_l1=11.312645 weighted_cnn_l1=0.001131 cnn_video_accuracy=0.984375 loss_total=1.043278
+[2026-11-13 09:53:18] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:53:31] AUC1=0.868616 AP1=0.320587
+[2026-11-13 09:53:31] AUC2=0.856906 AP2=0.281699
+[2026-11-13 09:54:08] mAP@0.1=13.29%
+[2026-11-13 09:54:08] mAP@0.2=10.32%
+[2026-11-13 09:54:08] mAP@0.3=6.43%
+[2026-11-13 09:54:08] mAP@0.4=4.71%
+[2026-11-13 09:54:08] mAP@0.5=3.53%
+[2026-11-13 09:54:08] average_mAP=7.66%
+[2026-11-13 09:54:24] epoch=4/10 batch=20/125 loss_c=0.049393 loss_a=0.809884 loss_text=0.016161 loss_smooth_a=0.002052 weighted_smooth_a=0.000103 loss_cnn_video=0.017270 weighted_cnn_video=0.017270 loss_cnn_l1=11.316544 weighted_cnn_l1=0.001132 cnn_video_accuracy=0.992188 loss_total=0.893943
+[2026-11-13 09:54:25] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:54:38] AUC1=0.869197 AP1=0.324136
+[2026-11-13 09:54:38] AUC2=0.856429 AP2=0.281465
+[2026-11-13 09:55:16] mAP@0.1=14.06%
+[2026-11-13 09:55:16] mAP@0.2=10.46%
+[2026-11-13 09:55:16] mAP@0.3=5.34%
+[2026-11-13 09:55:16] mAP@0.4=4.43%
+[2026-11-13 09:55:16] mAP@0.5=3.03%
+[2026-11-13 09:55:16] average_mAP=7.46%
+[2026-11-13 09:55:16] best_test_auc1=0.869197 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 09:55:32] epoch=4/10 batch=30/125 loss_c=0.050472 loss_a=0.829385 loss_text=0.012951 loss_smooth_a=0.002498 weighted_smooth_a=0.000125 loss_cnn_video=0.027136 weighted_cnn_video=0.027136 loss_cnn_l1=11.320898 weighted_cnn_l1=0.001132 cnn_video_accuracy=0.992188 loss_total=0.921201
+[2026-11-13 09:55:34] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:55:47] AUC1=0.866682 AP1=0.325788
+[2026-11-13 09:55:47] AUC2=0.855424 AP2=0.283485
+[2026-11-13 09:56:25] mAP@0.1=13.28%
+[2026-11-13 09:56:25] mAP@0.2=9.96%
+[2026-11-13 09:56:25] mAP@0.3=6.17%
+[2026-11-13 09:56:25] mAP@0.4=5.14%
+[2026-11-13 09:56:25] mAP@0.5=4.02%
+[2026-11-13 09:56:25] average_mAP=7.71%
+[2026-11-13 09:56:40] epoch=4/10 batch=40/125 loss_c=0.056297 loss_a=0.782339 loss_text=0.012252 loss_smooth_a=0.002251 weighted_smooth_a=0.000113 loss_cnn_video=0.021820 weighted_cnn_video=0.021820 loss_cnn_l1=11.325639 weighted_cnn_l1=0.001133 cnn_video_accuracy=0.992188 loss_total=0.873954
+[2026-11-13 09:56:42] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:56:55] AUC1=0.865343 AP1=0.319907
+[2026-11-13 09:56:55] AUC2=0.856345 AP2=0.276653
+[2026-11-13 09:57:32] mAP@0.1=14.76%
+[2026-11-13 09:57:32] mAP@0.2=11.42%
+[2026-11-13 09:57:32] mAP@0.3=6.52%
+[2026-11-13 09:57:32] mAP@0.4=5.37%
+[2026-11-13 09:57:32] mAP@0.5=4.60%
+[2026-11-13 09:57:32] average_mAP=8.54%
+[2026-11-13 09:57:48] epoch=4/10 batch=50/125 loss_c=0.032895 loss_a=0.813384 loss_text=0.014788 loss_smooth_a=0.003013 weighted_smooth_a=0.000151 loss_cnn_video=0.012966 weighted_cnn_video=0.012966 loss_cnn_l1=11.330326 weighted_cnn_l1=0.001133 cnn_video_accuracy=1.000000 loss_total=0.875316
+[2026-11-13 09:57:50] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:58:03] AUC1=0.858570 AP1=0.295038
+[2026-11-13 09:58:03] AUC2=0.847541 AP2=0.258807
+[2026-11-13 09:58:40] mAP@0.1=14.55%
+[2026-11-13 09:58:40] mAP@0.2=11.21%
+[2026-11-13 09:58:40] mAP@0.3=6.40%
+[2026-11-13 09:58:40] mAP@0.4=4.79%
+[2026-11-13 09:58:40] mAP@0.5=4.07%
+[2026-11-13 09:58:40] average_mAP=8.20%
+[2026-11-13 09:58:56] epoch=4/10 batch=60/125 loss_c=0.084316 loss_a=0.858198 loss_text=0.017029 loss_smooth_a=0.002238 weighted_smooth_a=0.000112 loss_cnn_video=0.068473 weighted_cnn_video=0.068473 loss_cnn_l1=11.334547 weighted_cnn_l1=0.001133 cnn_video_accuracy=0.976562 loss_total=1.029261
+[2026-11-13 09:58:57] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 09:59:10] AUC1=0.863463 AP1=0.294508
+[2026-11-13 09:59:10] AUC2=0.845157 AP2=0.249513
+[2026-11-13 09:59:48] mAP@0.1=13.45%
+[2026-11-13 09:59:48] mAP@0.2=10.70%
+[2026-11-13 09:59:48] mAP@0.3=7.23%
+[2026-11-13 09:59:48] mAP@0.4=4.17%
+[2026-11-13 09:59:48] mAP@0.5=3.21%
+[2026-11-13 09:59:48] average_mAP=7.75%
+[2026-11-13 10:00:03] epoch=4/10 batch=70/125 loss_c=0.016608 loss_a=0.749876 loss_text=0.016965 loss_smooth_a=0.002129 weighted_smooth_a=0.000106 loss_cnn_video=0.014811 weighted_cnn_video=0.014811 loss_cnn_l1=11.338083 weighted_cnn_l1=0.001134 cnn_video_accuracy=0.992188 loss_total=0.799501
+[2026-11-13 10:00:05] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:00:18] AUC1=0.862259 AP1=0.298493
+[2026-11-13 10:00:18] AUC2=0.848198 AP2=0.252938
+[2026-11-13 10:00:56] mAP@0.1=13.97%
+[2026-11-13 10:00:56] mAP@0.2=11.41%
+[2026-11-13 10:00:56] mAP@0.3=5.09%
+[2026-11-13 10:00:56] mAP@0.4=3.77%
+[2026-11-13 10:00:56] mAP@0.5=2.58%
+[2026-11-13 10:00:56] average_mAP=7.36%
+[2026-11-13 10:01:12] epoch=4/10 batch=80/125 loss_c=0.051161 loss_a=0.681640 loss_text=0.012648 loss_smooth_a=0.002845 weighted_smooth_a=0.000142 loss_cnn_video=0.028525 weighted_cnn_video=0.028525 loss_cnn_l1=11.342199 weighted_cnn_l1=0.001134 cnn_video_accuracy=0.992188 loss_total=0.775250
+[2026-11-13 10:01:13] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:01:26] AUC1=0.867031 AP1=0.314298
+[2026-11-13 10:01:26] AUC2=0.854170 AP2=0.269377
+[2026-11-13 10:02:04] mAP@0.1=14.98%
+[2026-11-13 10:02:04] mAP@0.2=9.46%
+[2026-11-13 10:02:04] mAP@0.3=5.20%
+[2026-11-13 10:02:04] mAP@0.4=4.36%
+[2026-11-13 10:02:04] mAP@0.5=3.66%
+[2026-11-13 10:02:04] average_mAP=7.53%
+[2026-11-13 10:02:19] epoch=4/10 batch=90/125 loss_c=0.030217 loss_a=0.757567 loss_text=0.014570 loss_smooth_a=0.001730 weighted_smooth_a=0.000087 loss_cnn_video=0.014143 weighted_cnn_video=0.014143 loss_cnn_l1=11.346346 weighted_cnn_l1=0.001135 cnn_video_accuracy=1.000000 loss_total=0.817717
+[2026-11-13 10:02:21] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:02:34] AUC1=0.868777 AP1=0.332065
+[2026-11-13 10:02:34] AUC2=0.857578 AP2=0.272831
+[2026-11-13 10:03:12] mAP@0.1=14.99%
+[2026-11-13 10:03:12] mAP@0.2=9.56%
+[2026-11-13 10:03:12] mAP@0.3=6.16%
+[2026-11-13 10:03:12] mAP@0.4=3.99%
+[2026-11-13 10:03:12] mAP@0.5=3.24%
+[2026-11-13 10:03:12] average_mAP=7.59%
+[2026-11-13 10:03:27] epoch=4/10 batch=100/125 loss_c=0.027382 loss_a=0.677684 loss_text=0.015847 loss_smooth_a=0.002225 weighted_smooth_a=0.000111 loss_cnn_video=0.011434 weighted_cnn_video=0.011434 loss_cnn_l1=11.350140 weighted_cnn_l1=0.001135 cnn_video_accuracy=1.000000 loss_total=0.733593
+[2026-11-13 10:03:29] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:03:42] AUC1=0.869341 AP1=0.338533
+[2026-11-13 10:03:42] AUC2=0.853754 AP2=0.267278
+[2026-11-13 10:04:19] mAP@0.1=14.62%
+[2026-11-13 10:04:19] mAP@0.2=8.98%
+[2026-11-13 10:04:19] mAP@0.3=5.36%
+[2026-11-13 10:04:19] mAP@0.4=3.98%
+[2026-11-13 10:04:19] mAP@0.5=3.26%
+[2026-11-13 10:04:19] average_mAP=7.24%
+[2026-11-13 10:04:20] best_test_auc1=0.869341 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 10:04:36] epoch=4/10 batch=110/125 loss_c=0.057030 loss_a=0.703129 loss_text=0.015067 loss_smooth_a=0.002729 weighted_smooth_a=0.000136 loss_cnn_video=0.025009 weighted_cnn_video=0.025009 loss_cnn_l1=11.353431 weighted_cnn_l1=0.001135 cnn_video_accuracy=0.992188 loss_total=0.801508
+[2026-11-13 10:04:38] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:04:51] AUC1=0.867053 AP1=0.330211
+[2026-11-13 10:04:51] AUC2=0.852550 AP2=0.266372
+[2026-11-13 10:05:28] mAP@0.1=15.24%
+[2026-11-13 10:05:28] mAP@0.2=9.60%
+[2026-11-13 10:05:28] mAP@0.3=4.97%
+[2026-11-13 10:05:28] mAP@0.4=4.47%
+[2026-11-13 10:05:28] mAP@0.5=3.70%
+[2026-11-13 10:05:28] average_mAP=7.60%
+[2026-11-13 10:05:43] epoch=4/10 batch=120/125 loss_c=0.027726 loss_a=0.634055 loss_text=0.013871 loss_smooth_a=0.003165 weighted_smooth_a=0.000158 loss_cnn_video=0.014301 weighted_cnn_video=0.014301 loss_cnn_l1=11.357906 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.691247
+[2026-11-13 10:05:45] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:05:58] AUC1=0.872863 AP1=0.332751
+[2026-11-13 10:05:58] AUC2=0.856072 AP2=0.268825
+[2026-11-13 10:06:36] mAP@0.1=15.42%
+[2026-11-13 10:06:36] mAP@0.2=11.06%
+[2026-11-13 10:06:36] mAP@0.3=4.94%
+[2026-11-13 10:06:36] mAP@0.4=4.34%
+[2026-11-13 10:06:36] mAP@0.5=2.42%
+[2026-11-13 10:06:36] average_mAP=7.63%
+[2026-11-13 10:06:37] best_test_auc1=0.872863 checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt
+[2026-11-13 10:06:44] epoch=4/10 batch=125/125 loss_c=0.017821 loss_a=0.631972 loss_text=0.015077 loss_smooth_a=0.003150 weighted_smooth_a=0.000158 loss_cnn_video=0.013959 weighted_cnn_video=0.013959 loss_cnn_l1=11.359909 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.680122
+[2026-11-13 10:06:44] epoch_summary=4/10 avg_loss_c=0.044195 avg_loss_a=0.776897 avg_loss_text=0.014525 avg_loss_smooth_a=0.002536 avg_weighted_smooth_a=0.000127 avg_loss_cnn_video=0.025232 avg_weighted_cnn_video=0.025232 avg_loss_cnn_l1=11.334835 avg_weighted_cnn_l1=0.001133 avg_cnn_video_accuracy=0.993250 avg_loss_total=0.862109
+[2026-11-13 10:06:48] epoch=5/10 batch=1/125 loss_c=0.015346 loss_a=0.638570 loss_text=0.016662 loss_smooth_a=0.002379 weighted_smooth_a=0.000119 loss_cnn_video=0.009648 weighted_cnn_video=0.009648 loss_cnn_l1=11.358729 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.681481
+[2026-11-13 10:07:04] epoch=5/10 batch=10/125 loss_c=0.030783 loss_a=0.581149 loss_text=0.014209 loss_smooth_a=0.002569 weighted_smooth_a=0.000128 loss_cnn_video=0.018391 weighted_cnn_video=0.018391 loss_cnn_l1=11.359050 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.645797
+[2026-11-13 10:07:05] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:07:18] AUC1=0.872756 AP1=0.331107
+[2026-11-13 10:07:18] AUC2=0.854955 AP2=0.273051
+[2026-11-13 10:07:56] mAP@0.1=14.49%
+[2026-11-13 10:07:56] mAP@0.2=10.71%
+[2026-11-13 10:07:56] mAP@0.3=6.27%
+[2026-11-13 10:07:56] mAP@0.4=4.30%
+[2026-11-13 10:07:56] mAP@0.5=3.67%
+[2026-11-13 10:07:56] average_mAP=7.89%
+[2026-11-13 10:08:11] epoch=5/10 batch=20/125 loss_c=0.012819 loss_a=0.661804 loss_text=0.013320 loss_smooth_a=0.002728 weighted_smooth_a=0.000136 loss_cnn_video=0.004840 weighted_cnn_video=0.004840 loss_cnn_l1=11.359449 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.694055
+[2026-11-13 10:08:13] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:08:26] AUC1=0.872246 AP1=0.331846
+[2026-11-13 10:08:26] AUC2=0.853938 AP2=0.270673
+[2026-11-13 10:09:03] mAP@0.1=14.76%
+[2026-11-13 10:09:03] mAP@0.2=10.25%
+[2026-11-13 10:09:03] mAP@0.3=6.31%
+[2026-11-13 10:09:03] mAP@0.4=4.16%
+[2026-11-13 10:09:03] mAP@0.5=3.71%
+[2026-11-13 10:09:03] average_mAP=7.84%
+[2026-11-13 10:09:19] epoch=5/10 batch=30/125 loss_c=0.047801 loss_a=0.739948 loss_text=0.013967 loss_smooth_a=0.002485 weighted_smooth_a=0.000124 loss_cnn_video=0.023030 weighted_cnn_video=0.023030 loss_cnn_l1=11.359862 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.826006
+[2026-11-13 10:09:21] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:09:34] AUC1=0.871908 AP1=0.332581
+[2026-11-13 10:09:34] AUC2=0.854917 AP2=0.269600
+[2026-11-13 10:10:12] mAP@0.1=15.16%
+[2026-11-13 10:10:12] mAP@0.2=10.15%
+[2026-11-13 10:10:12] mAP@0.3=6.02%
+[2026-11-13 10:10:12] mAP@0.4=4.20%
+[2026-11-13 10:10:12] mAP@0.5=3.75%
+[2026-11-13 10:10:12] average_mAP=7.86%
+[2026-11-13 10:10:27] epoch=5/10 batch=40/125 loss_c=0.020515 loss_a=0.633602 loss_text=0.014450 loss_smooth_a=0.001723 weighted_smooth_a=0.000086 loss_cnn_video=0.003759 weighted_cnn_video=0.003759 loss_cnn_l1=11.360215 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.673548
+[2026-11-13 10:10:29] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:10:42] AUC1=0.871801 AP1=0.333234
+[2026-11-13 10:10:42] AUC2=0.854105 AP2=0.268916
+[2026-11-13 10:11:20] mAP@0.1=15.46%
+[2026-11-13 10:11:20] mAP@0.2=10.50%
+[2026-11-13 10:11:20] mAP@0.3=6.16%
+[2026-11-13 10:11:20] mAP@0.4=3.91%
+[2026-11-13 10:11:20] mAP@0.5=2.63%
+[2026-11-13 10:11:20] average_mAP=7.73%
+[2026-11-13 10:11:36] epoch=5/10 batch=50/125 loss_c=0.019153 loss_a=0.648929 loss_text=0.014693 loss_smooth_a=0.002923 weighted_smooth_a=0.000146 loss_cnn_video=0.006685 weighted_cnn_video=0.006685 loss_cnn_l1=11.360553 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.690744
+[2026-11-13 10:11:38] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:11:51] AUC1=0.871465 AP1=0.333574
+[2026-11-13 10:11:51] AUC2=0.853898 AP2=0.270538
+[2026-11-13 10:12:29] mAP@0.1=15.26%
+[2026-11-13 10:12:29] mAP@0.2=10.31%
+[2026-11-13 10:12:29] mAP@0.3=5.98%
+[2026-11-13 10:12:29] mAP@0.4=3.94%
+[2026-11-13 10:12:29] mAP@0.5=3.47%
+[2026-11-13 10:12:29] average_mAP=7.79%
+[2026-11-13 10:12:44] epoch=5/10 batch=60/125 loss_c=0.036392 loss_a=0.700460 loss_text=0.013993 loss_smooth_a=0.002844 weighted_smooth_a=0.000142 loss_cnn_video=0.008149 weighted_cnn_video=0.008149 loss_cnn_l1=11.360911 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.760272
+[2026-11-13 10:12:46] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:12:59] AUC1=0.870807 AP1=0.334653
+[2026-11-13 10:12:59] AUC2=0.854028 AP2=0.272657
+[2026-11-13 10:13:37] mAP@0.1=15.11%
+[2026-11-13 10:13:37] mAP@0.2=10.25%
+[2026-11-13 10:13:37] mAP@0.3=6.13%
+[2026-11-13 10:13:37] mAP@0.4=4.22%
+[2026-11-13 10:13:37] mAP@0.5=3.67%
+[2026-11-13 10:13:37] average_mAP=7.88%
+[2026-11-13 10:13:53] epoch=5/10 batch=70/125 loss_c=0.022544 loss_a=0.665760 loss_text=0.014748 loss_smooth_a=0.002040 weighted_smooth_a=0.000102 loss_cnn_video=0.011683 weighted_cnn_video=0.011683 loss_cnn_l1=11.361260 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.715974
+[2026-11-13 10:13:55] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:14:08] AUC1=0.870834 AP1=0.336105
+[2026-11-13 10:14:08] AUC2=0.853834 AP2=0.272626
+[2026-11-13 10:14:46] mAP@0.1=15.10%
+[2026-11-13 10:14:46] mAP@0.2=10.20%
+[2026-11-13 10:14:46] mAP@0.3=5.93%
+[2026-11-13 10:14:46] mAP@0.4=3.94%
+[2026-11-13 10:14:46] mAP@0.5=3.39%
+[2026-11-13 10:14:46] average_mAP=7.71%
+[2026-11-13 10:15:01] epoch=5/10 batch=80/125 loss_c=0.017130 loss_a=0.631178 loss_text=0.014356 loss_smooth_a=0.002321 weighted_smooth_a=0.000116 loss_cnn_video=0.009370 weighted_cnn_video=0.009370 loss_cnn_l1=11.361621 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.673285
+[2026-11-13 10:15:03] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:15:16] AUC1=0.870810 AP1=0.336691
+[2026-11-13 10:15:16] AUC2=0.854391 AP2=0.274533
+[2026-11-13 10:15:54] mAP@0.1=15.27%
+[2026-11-13 10:15:54] mAP@0.2=10.21%
+[2026-11-13 10:15:54] mAP@0.3=5.80%
+[2026-11-13 10:15:54] mAP@0.4=3.74%
+[2026-11-13 10:15:54] mAP@0.5=3.40%
+[2026-11-13 10:15:54] average_mAP=7.68%
+[2026-11-13 10:16:10] epoch=5/10 batch=90/125 loss_c=0.015799 loss_a=0.603741 loss_text=0.013315 loss_smooth_a=0.001801 weighted_smooth_a=0.000090 loss_cnn_video=0.007804 weighted_cnn_video=0.007804 loss_cnn_l1=11.361940 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.641885
+[2026-11-13 10:16:12] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:16:25] AUC1=0.870672 AP1=0.336662
+[2026-11-13 10:16:25] AUC2=0.854413 AP2=0.275201
+[2026-11-13 10:17:03] mAP@0.1=15.04%
+[2026-11-13 10:17:03] mAP@0.2=10.14%
+[2026-11-13 10:17:03] mAP@0.3=5.91%
+[2026-11-13 10:17:03] mAP@0.4=3.86%
+[2026-11-13 10:17:03] mAP@0.5=3.34%
+[2026-11-13 10:17:03] average_mAP=7.66%
+[2026-11-13 10:17:19] epoch=5/10 batch=100/125 loss_c=0.010825 loss_a=0.635332 loss_text=0.013965 loss_smooth_a=0.002783 weighted_smooth_a=0.000139 loss_cnn_video=0.004660 weighted_cnn_video=0.004660 loss_cnn_l1=11.362301 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.666057
+[2026-11-13 10:17:21] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:17:33] AUC1=0.870284 AP1=0.336404
+[2026-11-13 10:17:33] AUC2=0.853926 AP2=0.273358
+[2026-11-13 10:18:11] mAP@0.1=15.24%
+[2026-11-13 10:18:11] mAP@0.2=10.53%
+[2026-11-13 10:18:11] mAP@0.3=5.82%
+[2026-11-13 10:18:11] mAP@0.4=3.80%
+[2026-11-13 10:18:11] mAP@0.5=3.31%
+[2026-11-13 10:18:11] average_mAP=7.74%
+[2026-11-13 10:18:27] epoch=5/10 batch=110/125 loss_c=0.039678 loss_a=0.634064 loss_text=0.013887 loss_smooth_a=0.002879 weighted_smooth_a=0.000144 loss_cnn_video=0.025451 weighted_cnn_video=0.025451 loss_cnn_l1=11.362735 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.714359
+[2026-11-13 10:18:29] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:18:42] AUC1=0.870073 AP1=0.336414
+[2026-11-13 10:18:42] AUC2=0.853816 AP2=0.274613
+[2026-11-13 10:19:20] mAP@0.1=15.38%
+[2026-11-13 10:19:20] mAP@0.2=10.45%
+[2026-11-13 10:19:20] mAP@0.3=6.30%
+[2026-11-13 10:19:20] mAP@0.4=4.03%
+[2026-11-13 10:19:20] mAP@0.5=3.40%
+[2026-11-13 10:19:20] average_mAP=7.91%
+[2026-11-13 10:19:36] epoch=5/10 batch=120/125 loss_c=0.012200 loss_a=0.692167 loss_text=0.014129 loss_smooth_a=0.002808 weighted_smooth_a=0.000140 loss_cnn_video=0.006890 weighted_cnn_video=0.006890 loss_cnn_l1=11.363153 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.726662
+[2026-11-13 10:19:37] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:19:50] AUC1=0.870052 AP1=0.336179
+[2026-11-13 10:19:50] AUC2=0.854277 AP2=0.275441
+[2026-11-13 10:20:28] mAP@0.1=15.75%
+[2026-11-13 10:20:28] mAP@0.2=9.81%
+[2026-11-13 10:20:28] mAP@0.3=5.74%
+[2026-11-13 10:20:28] mAP@0.4=3.98%
+[2026-11-13 10:20:28] mAP@0.5=3.42%
+[2026-11-13 10:20:28] average_mAP=7.74%
+[2026-11-13 10:20:35] epoch=5/10 batch=125/125 loss_c=0.021228 loss_a=0.694924 loss_text=0.014479 loss_smooth_a=0.002090 weighted_smooth_a=0.000104 loss_cnn_video=0.007329 weighted_cnn_video=0.007329 loss_cnn_l1=11.363342 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.739201
+[2026-11-13 10:20:35] epoch_summary=5/10 avg_loss_c=0.021803 avg_loss_a=0.610122 avg_loss_text=0.014165 avg_loss_smooth_a=0.002350 avg_weighted_smooth_a=0.000117 avg_loss_cnn_video=0.009118 avg_weighted_cnn_video=0.009118 avg_loss_cnn_l1=11.361015 avg_weighted_cnn_l1=0.001136 avg_cnn_video_accuracy=0.999125 avg_loss_total=0.656462
+[2026-11-13 10:20:39] epoch=6/10 batch=1/125 loss_c=0.048001 loss_a=0.720803 loss_text=0.016662 loss_smooth_a=0.002906 weighted_smooth_a=0.000145 loss_cnn_video=0.045340 weighted_cnn_video=0.045340 loss_cnn_l1=11.358729 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.984375 loss_total=0.832087
+[2026-11-13 10:20:55] epoch=6/10 batch=10/125 loss_c=0.018490 loss_a=0.685642 loss_text=0.014402 loss_smooth_a=0.001925 weighted_smooth_a=0.000096 loss_cnn_video=0.007315 weighted_cnn_video=0.007315 loss_cnn_l1=11.358984 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.727081
+[2026-11-13 10:20:57] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:21:10] AUC1=0.872192 AP1=0.330600
+[2026-11-13 10:21:10] AUC2=0.854886 AP2=0.273422
+[2026-11-13 10:21:48] mAP@0.1=14.59%
+[2026-11-13 10:21:48] mAP@0.2=10.78%
+[2026-11-13 10:21:48] mAP@0.3=6.35%
+[2026-11-13 10:21:48] mAP@0.4=4.40%
+[2026-11-13 10:21:48] mAP@0.5=3.87%
+[2026-11-13 10:21:48] average_mAP=8.00%
+[2026-11-13 10:22:03] epoch=6/10 batch=20/125 loss_c=0.037930 loss_a=0.759063 loss_text=0.013670 loss_smooth_a=0.003030 weighted_smooth_a=0.000152 loss_cnn_video=0.025592 weighted_cnn_video=0.025592 loss_cnn_l1=11.359355 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.837543
+[2026-11-13 10:22:05] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:22:18] AUC1=0.871986 AP1=0.331848
+[2026-11-13 10:22:18] AUC2=0.853709 AP2=0.271141
+[2026-11-13 10:22:55] mAP@0.1=14.98%
+[2026-11-13 10:22:55] mAP@0.2=9.76%
+[2026-11-13 10:22:55] mAP@0.3=5.82%
+[2026-11-13 10:22:55] mAP@0.4=4.16%
+[2026-11-13 10:22:55] mAP@0.5=3.64%
+[2026-11-13 10:22:55] average_mAP=7.67%
+[2026-11-13 10:23:11] epoch=6/10 batch=30/125 loss_c=0.021940 loss_a=0.740548 loss_text=0.014331 loss_smooth_a=0.001625 weighted_smooth_a=0.000081 loss_cnn_video=0.007005 weighted_cnn_video=0.007005 loss_cnn_l1=11.359743 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.785040
+[2026-11-13 10:23:13] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:23:26] AUC1=0.871673 AP1=0.333724
+[2026-11-13 10:23:26] AUC2=0.853361 AP2=0.269888
+[2026-11-13 10:24:03] mAP@0.1=14.97%
+[2026-11-13 10:24:03] mAP@0.2=10.10%
+[2026-11-13 10:24:03] mAP@0.3=5.95%
+[2026-11-13 10:24:03] mAP@0.4=3.57%
+[2026-11-13 10:24:03] mAP@0.5=2.51%
+[2026-11-13 10:24:03] average_mAP=7.42%
+[2026-11-13 10:24:19] epoch=6/10 batch=40/125 loss_c=0.024014 loss_a=0.649202 loss_text=0.014196 loss_smooth_a=0.002954 weighted_smooth_a=0.000148 loss_cnn_video=0.007752 weighted_cnn_video=0.007752 loss_cnn_l1=11.360140 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.696447
+[2026-11-13 10:24:21] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:24:33] AUC1=0.871289 AP1=0.335604
+[2026-11-13 10:24:33] AUC2=0.853464 AP2=0.271286
+[2026-11-13 10:25:11] mAP@0.1=15.01%
+[2026-11-13 10:25:11] mAP@0.2=10.08%
+[2026-11-13 10:25:11] mAP@0.3=6.02%
+[2026-11-13 10:25:11] mAP@0.4=4.13%
+[2026-11-13 10:25:11] mAP@0.5=3.57%
+[2026-11-13 10:25:11] average_mAP=7.76%
+[2026-11-13 10:25:26] epoch=6/10 batch=50/125 loss_c=0.024665 loss_a=0.476291 loss_text=0.014135 loss_smooth_a=0.002866 weighted_smooth_a=0.000143 loss_cnn_video=0.007388 weighted_cnn_video=0.007388 loss_cnn_l1=11.360529 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.523757
+[2026-11-13 10:25:28] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:25:41] AUC1=0.870717 AP1=0.336513
+[2026-11-13 10:25:41] AUC2=0.853508 AP2=0.273222
+[2026-11-13 10:26:18] mAP@0.1=15.06%
+[2026-11-13 10:26:18] mAP@0.2=10.17%
+[2026-11-13 10:26:18] mAP@0.3=6.12%
+[2026-11-13 10:26:18] mAP@0.4=4.29%
+[2026-11-13 10:26:18] mAP@0.5=3.66%
+[2026-11-13 10:26:18] average_mAP=7.86%
+[2026-11-13 10:26:33] epoch=6/10 batch=60/125 loss_c=0.015308 loss_a=0.510728 loss_text=0.013993 loss_smooth_a=0.002782 weighted_smooth_a=0.000139 loss_cnn_video=0.005209 weighted_cnn_video=0.005209 loss_cnn_l1=11.360943 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.546513
+[2026-11-13 10:26:35] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:26:48] AUC1=0.870695 AP1=0.335666
+[2026-11-13 10:26:48] AUC2=0.853723 AP2=0.274545
+[2026-11-13 10:27:25] mAP@0.1=14.86%
+[2026-11-13 10:27:25] mAP@0.2=10.23%
+[2026-11-13 10:27:25] mAP@0.3=6.02%
+[2026-11-13 10:27:25] mAP@0.4=4.20%
+[2026-11-13 10:27:25] mAP@0.5=3.59%
+[2026-11-13 10:27:26] average_mAP=7.78%
+[2026-11-13 10:27:41] epoch=6/10 batch=70/125 loss_c=0.016419 loss_a=0.618853 loss_text=0.014488 loss_smooth_a=0.001868 weighted_smooth_a=0.000093 loss_cnn_video=0.005445 weighted_cnn_video=0.005445 loss_cnn_l1=11.361399 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.656435
+[2026-11-13 10:27:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:27:56] AUC1=0.870707 AP1=0.334833
+[2026-11-13 10:27:56] AUC2=0.853262 AP2=0.272851
+[2026-11-13 10:28:33] mAP@0.1=15.21%
+[2026-11-13 10:28:33] mAP@0.2=10.58%
+[2026-11-13 10:28:33] mAP@0.3=5.94%
+[2026-11-13 10:28:33] mAP@0.4=4.92%
+[2026-11-13 10:28:33] mAP@0.5=3.51%
+[2026-11-13 10:28:33] average_mAP=8.03%
+[2026-11-13 10:28:49] epoch=6/10 batch=80/125 loss_c=0.020133 loss_a=0.584050 loss_text=0.014783 loss_smooth_a=0.002497 weighted_smooth_a=0.000125 loss_cnn_video=0.005025 weighted_cnn_video=0.005025 loss_cnn_l1=11.361862 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.625252
+[2026-11-13 10:28:50] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:29:03] AUC1=0.870591 AP1=0.333614
+[2026-11-13 10:29:03] AUC2=0.853511 AP2=0.273903
+[2026-11-13 10:29:40] mAP@0.1=15.07%
+[2026-11-13 10:29:40] mAP@0.2=10.45%
+[2026-11-13 10:29:40] mAP@0.3=5.94%
+[2026-11-13 10:29:40] mAP@0.4=4.85%
+[2026-11-13 10:29:40] mAP@0.5=3.52%
+[2026-11-13 10:29:40] average_mAP=7.97%
+[2026-11-13 10:29:56] epoch=6/10 batch=90/125 loss_c=0.023240 loss_a=0.675679 loss_text=0.014121 loss_smooth_a=0.001999 weighted_smooth_a=0.000100 loss_cnn_video=0.006971 weighted_cnn_video=0.006971 loss_cnn_l1=11.362326 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.721248
+[2026-11-13 10:29:57] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:30:10] AUC1=0.870473 AP1=0.333003
+[2026-11-13 10:30:10] AUC2=0.853616 AP2=0.273292
+[2026-11-13 10:30:47] mAP@0.1=15.13%
+[2026-11-13 10:30:47] mAP@0.2=10.18%
+[2026-11-13 10:30:47] mAP@0.3=6.00%
+[2026-11-13 10:30:47] mAP@0.4=4.03%
+[2026-11-13 10:30:47] mAP@0.5=3.54%
+[2026-11-13 10:30:47] average_mAP=7.77%
+[2026-11-13 10:31:03] epoch=6/10 batch=100/125 loss_c=0.020431 loss_a=0.520918 loss_text=0.013812 loss_smooth_a=0.002385 weighted_smooth_a=0.000119 loss_cnn_video=0.009039 weighted_cnn_video=0.009039 loss_cnn_l1=11.362788 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.565456
+[2026-11-13 10:31:05] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:31:17] AUC1=0.870578 AP1=0.334146
+[2026-11-13 10:31:17] AUC2=0.853615 AP2=0.272524
+[2026-11-13 10:31:55] mAP@0.1=15.32%
+[2026-11-13 10:31:55] mAP@0.2=10.35%
+[2026-11-13 10:31:55] mAP@0.3=5.76%
+[2026-11-13 10:31:55] mAP@0.4=3.99%
+[2026-11-13 10:31:55] mAP@0.5=3.40%
+[2026-11-13 10:31:55] average_mAP=7.77%
+[2026-11-13 10:32:10] epoch=6/10 batch=110/125 loss_c=0.025030 loss_a=0.629194 loss_text=0.013950 loss_smooth_a=0.002107 weighted_smooth_a=0.000105 loss_cnn_video=0.011348 weighted_cnn_video=0.011348 loss_cnn_l1=11.363266 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.680764
+[2026-11-13 10:32:12] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:32:25] AUC1=0.870267 AP1=0.335005
+[2026-11-13 10:32:25] AUC2=0.853302 AP2=0.271519
+[2026-11-13 10:33:02] mAP@0.1=15.55%
+[2026-11-13 10:33:02] mAP@0.2=9.98%
+[2026-11-13 10:33:02] mAP@0.3=5.78%
+[2026-11-13 10:33:02] mAP@0.4=4.06%
+[2026-11-13 10:33:02] mAP@0.5=3.45%
+[2026-11-13 10:33:02] average_mAP=7.76%
+[2026-11-13 10:33:17] epoch=6/10 batch=120/125 loss_c=0.023186 loss_a=0.623347 loss_text=0.013819 loss_smooth_a=0.002804 weighted_smooth_a=0.000140 loss_cnn_video=0.012043 weighted_cnn_video=0.012043 loss_cnn_l1=11.363693 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.673671
+[2026-11-13 10:33:19] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:33:32] AUC1=0.870300 AP1=0.335562
+[2026-11-13 10:33:32] AUC2=0.853350 AP2=0.273004
+[2026-11-13 10:34:09] mAP@0.1=15.51%
+[2026-11-13 10:34:09] mAP@0.2=10.07%
+[2026-11-13 10:34:09] mAP@0.3=5.95%
+[2026-11-13 10:34:09] mAP@0.4=3.99%
+[2026-11-13 10:34:09] mAP@0.5=3.48%
+[2026-11-13 10:34:09] average_mAP=7.80%
+[2026-11-13 10:34:16] epoch=6/10 batch=125/125 loss_c=0.010020 loss_a=0.645896 loss_text=0.013876 loss_smooth_a=0.002087 weighted_smooth_a=0.000104 loss_cnn_video=0.004155 weighted_cnn_video=0.004155 loss_cnn_l1=11.363914 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.675188
+[2026-11-13 10:34:16] epoch_summary=6/10 avg_loss_c=0.021896 avg_loss_a=0.612105 avg_loss_text=0.014238 avg_loss_smooth_a=0.002365 avg_weighted_smooth_a=0.000118 avg_loss_cnn_video=0.009352 avg_weighted_cnn_video=0.009352 avg_loss_cnn_l1=11.361173 avg_weighted_cnn_l1=0.001136 avg_cnn_video_accuracy=0.999125 avg_loss_total=0.658845
+[2026-11-13 10:34:20] epoch=7/10 batch=1/125 loss_c=0.039250 loss_a=0.568142 loss_text=0.016662 loss_smooth_a=0.002432 weighted_smooth_a=0.000122 loss_cnn_video=0.011201 weighted_cnn_video=0.011201 loss_cnn_l1=11.358729 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.636513
+[2026-11-13 10:34:36] epoch=7/10 batch=10/125 loss_c=0.019032 loss_a=0.621171 loss_text=0.014251 loss_smooth_a=0.002572 weighted_smooth_a=0.000129 loss_cnn_video=0.009764 weighted_cnn_video=0.009764 loss_cnn_l1=11.359069 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.665482
+[2026-11-13 10:34:38] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:34:51] AUC1=0.872819 AP1=0.331373
+[2026-11-13 10:34:51] AUC2=0.855927 AP2=0.275977
+[2026-11-13 10:35:29] mAP@0.1=14.37%
+[2026-11-13 10:35:29] mAP@0.2=10.81%
+[2026-11-13 10:35:29] mAP@0.3=6.49%
+[2026-11-13 10:35:29] mAP@0.4=4.25%
+[2026-11-13 10:35:29] mAP@0.5=3.65%
+[2026-11-13 10:35:29] average_mAP=7.91%
+[2026-11-13 10:35:44] epoch=7/10 batch=20/125 loss_c=0.026523 loss_a=0.615924 loss_text=0.013786 loss_smooth_a=0.002413 weighted_smooth_a=0.000121 loss_cnn_video=0.008047 weighted_cnn_video=0.008047 loss_cnn_l1=11.359512 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.665536
+[2026-11-13 10:35:46] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:35:59] AUC1=0.872308 AP1=0.331185
+[2026-11-13 10:35:59] AUC2=0.854184 AP2=0.272536
+[2026-11-13 10:36:36] mAP@0.1=14.66%
+[2026-11-13 10:36:36] mAP@0.2=9.90%
+[2026-11-13 10:36:36] mAP@0.3=6.10%
+[2026-11-13 10:36:36] mAP@0.4=3.99%
+[2026-11-13 10:36:36] mAP@0.5=3.45%
+[2026-11-13 10:36:36] average_mAP=7.62%
+[2026-11-13 10:36:52] epoch=7/10 batch=30/125 loss_c=0.024639 loss_a=0.661567 loss_text=0.014267 loss_smooth_a=0.002276 weighted_smooth_a=0.000114 loss_cnn_video=0.011003 weighted_cnn_video=0.011003 loss_cnn_l1=11.360022 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.712726
+[2026-11-13 10:36:54] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:37:07] AUC1=0.871641 AP1=0.330395
+[2026-11-13 10:37:07] AUC2=0.853749 AP2=0.270820
+[2026-11-13 10:37:45] mAP@0.1=15.30%
+[2026-11-13 10:37:45] mAP@0.2=10.55%
+[2026-11-13 10:37:45] mAP@0.3=6.21%
+[2026-11-13 10:37:45] mAP@0.4=4.06%
+[2026-11-13 10:37:45] mAP@0.5=3.41%
+[2026-11-13 10:37:45] average_mAP=7.91%
+[2026-11-13 10:38:00] epoch=7/10 batch=40/125 loss_c=0.019356 loss_a=0.698272 loss_text=0.014160 loss_smooth_a=0.002678 weighted_smooth_a=0.000134 loss_cnn_video=0.008341 weighted_cnn_video=0.008341 loss_cnn_l1=11.360525 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.741399
+[2026-11-13 10:38:02] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:38:15] AUC1=0.871257 AP1=0.330270
+[2026-11-13 10:38:15] AUC2=0.853549 AP2=0.269572
+[2026-11-13 10:38:52] mAP@0.1=15.74%
+[2026-11-13 10:38:52] mAP@0.2=10.28%
+[2026-11-13 10:38:52] mAP@0.3=5.87%
+[2026-11-13 10:38:52] mAP@0.4=4.03%
+[2026-11-13 10:38:52] mAP@0.5=3.36%
+[2026-11-13 10:38:52] average_mAP=7.86%
+[2026-11-13 10:39:08] epoch=7/10 batch=50/125 loss_c=0.025397 loss_a=0.638518 loss_text=0.014073 loss_smooth_a=0.001837 weighted_smooth_a=0.000092 loss_cnn_video=0.007805 weighted_cnn_video=0.007805 loss_cnn_l1=11.360981 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.687021
+[2026-11-13 10:39:10] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:39:22] AUC1=0.871044 AP1=0.331543
+[2026-11-13 10:39:22] AUC2=0.854096 AP2=0.272277
+[2026-11-13 10:40:00] mAP@0.1=15.42%
+[2026-11-13 10:40:00] mAP@0.2=10.41%
+[2026-11-13 10:40:00] mAP@0.3=6.26%
+[2026-11-13 10:40:00] mAP@0.4=3.91%
+[2026-11-13 10:40:00] mAP@0.5=3.50%
+[2026-11-13 10:40:00] average_mAP=7.90%
+[2026-11-13 10:40:16] epoch=7/10 batch=60/125 loss_c=0.028858 loss_a=0.564211 loss_text=0.014282 loss_smooth_a=0.002949 weighted_smooth_a=0.000147 loss_cnn_video=0.016156 weighted_cnn_video=0.016156 loss_cnn_l1=11.361449 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.624790
+[2026-11-13 10:40:17] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:40:30] AUC1=0.870876 AP1=0.332716
+[2026-11-13 10:40:30] AUC2=0.854477 AP2=0.273063
+[2026-11-13 10:41:08] mAP@0.1=15.44%
+[2026-11-13 10:41:08] mAP@0.2=10.36%
+[2026-11-13 10:41:08] mAP@0.3=6.03%
+[2026-11-13 10:41:08] mAP@0.4=3.84%
+[2026-11-13 10:41:08] mAP@0.5=3.41%
+[2026-11-13 10:41:08] average_mAP=7.82%
+[2026-11-13 10:41:24] epoch=7/10 batch=70/125 loss_c=0.017554 loss_a=0.620093 loss_text=0.014692 loss_smooth_a=0.002327 weighted_smooth_a=0.000116 loss_cnn_video=0.004625 weighted_cnn_video=0.004625 loss_cnn_l1=11.361940 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.658216
+[2026-11-13 10:41:25] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:41:38] AUC1=0.870381 AP1=0.334185
+[2026-11-13 10:41:38] AUC2=0.854115 AP2=0.272404
+[2026-11-13 10:42:16] mAP@0.1=15.35%
+[2026-11-13 10:42:16] mAP@0.2=10.05%
+[2026-11-13 10:42:16] mAP@0.3=5.63%
+[2026-11-13 10:42:16] mAP@0.4=3.65%
+[2026-11-13 10:42:16] mAP@0.5=3.22%
+[2026-11-13 10:42:16] average_mAP=7.58%
+[2026-11-13 10:42:32] epoch=7/10 batch=80/125 loss_c=0.045723 loss_a=0.524810 loss_text=0.013533 loss_smooth_a=0.002457 weighted_smooth_a=0.000123 loss_cnn_video=0.024526 weighted_cnn_video=0.024526 loss_cnn_l1=11.362370 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.609852
+[2026-11-13 10:42:33] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:42:46] AUC1=0.870020 AP1=0.335285
+[2026-11-13 10:42:46] AUC2=0.853650 AP2=0.273314
+[2026-11-13 10:43:24] mAP@0.1=15.01%
+[2026-11-13 10:43:24] mAP@0.2=10.29%
+[2026-11-13 10:43:24] mAP@0.3=6.13%
+[2026-11-13 10:43:24] mAP@0.4=4.31%
+[2026-11-13 10:43:24] mAP@0.5=3.58%
+[2026-11-13 10:43:24] average_mAP=7.86%
+[2026-11-13 10:43:40] epoch=7/10 batch=90/125 loss_c=0.014517 loss_a=0.571174 loss_text=0.012827 loss_smooth_a=0.002361 weighted_smooth_a=0.000118 loss_cnn_video=0.007852 weighted_cnn_video=0.007852 loss_cnn_l1=11.362799 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.607623
+[2026-11-13 10:43:42] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:43:55] AUC1=0.870155 AP1=0.336011
+[2026-11-13 10:43:55] AUC2=0.853642 AP2=0.274626
+[2026-11-13 10:44:32] mAP@0.1=14.98%
+[2026-11-13 10:44:32] mAP@0.2=10.34%
+[2026-11-13 10:44:32] mAP@0.3=5.41%
+[2026-11-13 10:44:32] mAP@0.4=4.40%
+[2026-11-13 10:44:32] mAP@0.5=3.59%
+[2026-11-13 10:44:32] average_mAP=7.74%
+[2026-11-13 10:44:48] epoch=7/10 batch=100/125 loss_c=0.009926 loss_a=0.588286 loss_text=0.014261 loss_smooth_a=0.002048 weighted_smooth_a=0.000102 loss_cnn_video=0.002435 weighted_cnn_video=0.002435 loss_cnn_l1=11.363203 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.616147
+[2026-11-13 10:44:50] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:45:03] AUC1=0.870313 AP1=0.335373
+[2026-11-13 10:45:03] AUC2=0.853476 AP2=0.275323
+[2026-11-13 10:45:40] mAP@0.1=15.37%
+[2026-11-13 10:45:40] mAP@0.2=10.15%
+[2026-11-13 10:45:40] mAP@0.3=5.47%
+[2026-11-13 10:45:40] mAP@0.4=3.81%
+[2026-11-13 10:45:40] mAP@0.5=3.38%
+[2026-11-13 10:45:40] average_mAP=7.63%
+[2026-11-13 10:45:56] epoch=7/10 batch=110/125 loss_c=0.016404 loss_a=0.577042 loss_text=0.014989 loss_smooth_a=0.002580 weighted_smooth_a=0.000129 loss_cnn_video=0.004066 weighted_cnn_video=0.004066 loss_cnn_l1=11.363606 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.613768
+[2026-11-13 10:45:58] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:46:11] AUC1=0.870529 AP1=0.332971
+[2026-11-13 10:46:11] AUC2=0.853689 AP2=0.275735
+[2026-11-13 10:46:48] mAP@0.1=15.40%
+[2026-11-13 10:46:48] mAP@0.2=10.03%
+[2026-11-13 10:46:48] mAP@0.3=5.57%
+[2026-11-13 10:46:48] mAP@0.4=3.71%
+[2026-11-13 10:46:48] mAP@0.5=3.44%
+[2026-11-13 10:46:48] average_mAP=7.63%
+[2026-11-13 10:47:04] epoch=7/10 batch=120/125 loss_c=0.031404 loss_a=0.610997 loss_text=0.014273 loss_smooth_a=0.002615 weighted_smooth_a=0.000131 loss_cnn_video=0.011064 weighted_cnn_video=0.011064 loss_cnn_l1=11.364130 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.669006
+[2026-11-13 10:47:06] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:47:19] AUC1=0.870671 AP1=0.333405
+[2026-11-13 10:47:19] AUC2=0.853574 AP2=0.274892
+[2026-11-13 10:47:56] mAP@0.1=15.08%
+[2026-11-13 10:47:56] mAP@0.2=9.86%
+[2026-11-13 10:47:56] mAP@0.3=5.75%
+[2026-11-13 10:47:56] mAP@0.4=4.00%
+[2026-11-13 10:47:56] mAP@0.5=3.42%
+[2026-11-13 10:47:56] average_mAP=7.63%
+[2026-11-13 10:48:03] epoch=7/10 batch=125/125 loss_c=0.021638 loss_a=0.643143 loss_text=0.014171 loss_smooth_a=0.002862 weighted_smooth_a=0.000143 loss_cnn_video=0.006732 weighted_cnn_video=0.006732 loss_cnn_l1=11.364406 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.686963
+[2026-11-13 10:48:03] epoch_summary=7/10 avg_loss_c=0.021811 avg_loss_a=0.611375 avg_loss_text=0.014216 avg_loss_smooth_a=0.002363 avg_weighted_smooth_a=0.000118 avg_loss_cnn_video=0.009153 avg_weighted_cnn_video=0.009153 avg_loss_cnn_l1=11.361544 avg_weighted_cnn_l1=0.001136 avg_cnn_video_accuracy=0.999062 avg_loss_total=0.657809
+[2026-11-13 10:48:07] epoch=8/10 batch=1/125 loss_c=0.028984 loss_a=0.778706 loss_text=0.016662 loss_smooth_a=0.002325 weighted_smooth_a=0.000116 loss_cnn_video=0.011242 weighted_cnn_video=0.011242 loss_cnn_l1=11.358729 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.836848
+[2026-11-13 10:48:23] epoch=8/10 batch=10/125 loss_c=0.014706 loss_a=0.590640 loss_text=0.014734 loss_smooth_a=0.001930 weighted_smooth_a=0.000096 loss_cnn_video=0.014601 weighted_cnn_video=0.014601 loss_cnn_l1=11.359104 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.635912
+[2026-11-13 10:48:24] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:48:37] AUC1=0.872632 AP1=0.328913
+[2026-11-13 10:48:37] AUC2=0.855210 AP2=0.272952
+[2026-11-13 10:49:14] mAP@0.1=14.50%
+[2026-11-13 10:49:14] mAP@0.2=10.90%
+[2026-11-13 10:49:14] mAP@0.3=6.16%
+[2026-11-13 10:49:14] mAP@0.4=5.19%
+[2026-11-13 10:49:14] mAP@0.5=3.59%
+[2026-11-13 10:49:14] average_mAP=8.07%
+[2026-11-13 10:49:30] epoch=8/10 batch=20/125 loss_c=0.027127 loss_a=0.544331 loss_text=0.014154 loss_smooth_a=0.002648 weighted_smooth_a=0.000132 loss_cnn_video=0.008156 weighted_cnn_video=0.008156 loss_cnn_l1=11.359631 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.595037
+[2026-11-13 10:49:32] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:49:44] AUC1=0.872172 AP1=0.330249
+[2026-11-13 10:49:44] AUC2=0.854631 AP2=0.271312
+[2026-11-13 10:50:22] mAP@0.1=15.25%
+[2026-11-13 10:50:22] mAP@0.2=9.93%
+[2026-11-13 10:50:22] mAP@0.3=5.99%
+[2026-11-13 10:50:22] mAP@0.4=4.12%
+[2026-11-13 10:50:22] mAP@0.5=3.57%
+[2026-11-13 10:50:22] average_mAP=7.77%
+[2026-11-13 10:50:37] epoch=8/10 batch=30/125 loss_c=0.013008 loss_a=0.586054 loss_text=0.013884 loss_smooth_a=0.002433 weighted_smooth_a=0.000122 loss_cnn_video=0.008581 weighted_cnn_video=0.008581 loss_cnn_l1=11.360189 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.622784
+[2026-11-13 10:50:39] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:50:52] AUC1=0.871462 AP1=0.330692
+[2026-11-13 10:50:52] AUC2=0.854082 AP2=0.272257
+[2026-11-13 10:51:29] mAP@0.1=15.07%
+[2026-11-13 10:51:29] mAP@0.2=9.83%
+[2026-11-13 10:51:29] mAP@0.3=6.05%
+[2026-11-13 10:51:29] mAP@0.4=4.38%
+[2026-11-13 10:51:29] mAP@0.5=3.74%
+[2026-11-13 10:51:29] average_mAP=7.81%
+[2026-11-13 10:51:45] epoch=8/10 batch=40/125 loss_c=0.020338 loss_a=0.650855 loss_text=0.013922 loss_smooth_a=0.002396 weighted_smooth_a=0.000120 loss_cnn_video=0.005825 weighted_cnn_video=0.005825 loss_cnn_l1=11.360729 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.692196
+[2026-11-13 10:51:47] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:51:59] AUC1=0.871193 AP1=0.330292
+[2026-11-13 10:51:59] AUC2=0.854234 AP2=0.273101
+[2026-11-13 10:52:37] mAP@0.1=14.97%
+[2026-11-13 10:52:37] mAP@0.2=10.05%
+[2026-11-13 10:52:37] mAP@0.3=5.94%
+[2026-11-13 10:52:37] mAP@0.4=4.18%
+[2026-11-13 10:52:37] mAP@0.5=3.66%
+[2026-11-13 10:52:37] average_mAP=7.76%
+[2026-11-13 10:52:53] epoch=8/10 batch=50/125 loss_c=0.013078 loss_a=0.532096 loss_text=0.014934 loss_smooth_a=0.001198 weighted_smooth_a=0.000060 loss_cnn_video=0.005979 weighted_cnn_video=0.005979 loss_cnn_l1=11.361301 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.567283
+[2026-11-13 10:52:54] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:53:07] AUC1=0.871075 AP1=0.331317
+[2026-11-13 10:53:07] AUC2=0.853655 AP2=0.270348
+[2026-11-13 10:53:45] mAP@0.1=15.61%
+[2026-11-13 10:53:45] mAP@0.2=10.36%
+[2026-11-13 10:53:45] mAP@0.3=6.08%
+[2026-11-13 10:53:45] mAP@0.4=5.34%
+[2026-11-13 10:53:45] mAP@0.5=3.56%
+[2026-11-13 10:53:45] average_mAP=8.19%
+[2026-11-13 10:54:00] epoch=8/10 batch=60/125 loss_c=0.018891 loss_a=0.557285 loss_text=0.013942 loss_smooth_a=0.002473 weighted_smooth_a=0.000124 loss_cnn_video=0.006559 weighted_cnn_video=0.006559 loss_cnn_l1=11.361828 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.597937
+[2026-11-13 10:54:02] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:54:15] AUC1=0.870751 AP1=0.330490
+[2026-11-13 10:54:15] AUC2=0.853694 AP2=0.272081
+[2026-11-13 10:54:52] mAP@0.1=15.17%
+[2026-11-13 10:54:52] mAP@0.2=10.22%
+[2026-11-13 10:54:52] mAP@0.3=6.27%
+[2026-11-13 10:54:52] mAP@0.4=4.11%
+[2026-11-13 10:54:52] mAP@0.5=3.60%
+[2026-11-13 10:54:52] average_mAP=7.88%
+[2026-11-13 10:55:08] epoch=8/10 batch=70/125 loss_c=0.032789 loss_a=0.613351 loss_text=0.013648 loss_smooth_a=0.002189 weighted_smooth_a=0.000109 loss_cnn_video=0.024390 weighted_cnn_video=0.024390 loss_cnn_l1=11.362383 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.685423
+[2026-11-13 10:55:09] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:55:22] AUC1=0.870574 AP1=0.331067
+[2026-11-13 10:55:22] AUC2=0.853648 AP2=0.272383
+[2026-11-13 10:56:00] mAP@0.1=15.09%
+[2026-11-13 10:56:00] mAP@0.2=10.14%
+[2026-11-13 10:56:00] mAP@0.3=6.10%
+[2026-11-13 10:56:00] mAP@0.4=4.03%
+[2026-11-13 10:56:00] mAP@0.5=3.48%
+[2026-11-13 10:56:00] average_mAP=7.77%
+[2026-11-13 10:56:15] epoch=8/10 batch=80/125 loss_c=0.018501 loss_a=0.565522 loss_text=0.014214 loss_smooth_a=0.002437 weighted_smooth_a=0.000122 loss_cnn_video=0.005136 weighted_cnn_video=0.005136 loss_cnn_l1=11.362964 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.604630
+[2026-11-13 10:56:17] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:56:30] AUC1=0.870443 AP1=0.333845
+[2026-11-13 10:56:30] AUC2=0.854192 AP2=0.272072
+[2026-11-13 10:57:07] mAP@0.1=14.86%
+[2026-11-13 10:57:07] mAP@0.2=10.07%
+[2026-11-13 10:57:07] mAP@0.3=5.65%
+[2026-11-13 10:57:07] mAP@0.4=3.56%
+[2026-11-13 10:57:07] mAP@0.5=3.31%
+[2026-11-13 10:57:07] average_mAP=7.49%
+[2026-11-13 10:57:23] epoch=8/10 batch=90/125 loss_c=0.031652 loss_a=0.709374 loss_text=0.014335 loss_smooth_a=0.002368 weighted_smooth_a=0.000118 loss_cnn_video=0.009720 weighted_cnn_video=0.009720 loss_cnn_l1=11.363421 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.766335
+[2026-11-13 10:57:25] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:57:37] AUC1=0.870426 AP1=0.334159
+[2026-11-13 10:57:37] AUC2=0.853990 AP2=0.274527
+[2026-11-13 10:58:15] mAP@0.1=15.20%
+[2026-11-13 10:58:15] mAP@0.2=10.21%
+[2026-11-13 10:58:15] mAP@0.3=5.94%
+[2026-11-13 10:58:15] mAP@0.4=3.90%
+[2026-11-13 10:58:15] mAP@0.5=3.32%
+[2026-11-13 10:58:15] average_mAP=7.71%
+[2026-11-13 10:58:30] epoch=8/10 batch=100/125 loss_c=0.017731 loss_a=0.614384 loss_text=0.014676 loss_smooth_a=0.002456 weighted_smooth_a=0.000123 loss_cnn_video=0.007015 weighted_cnn_video=0.007015 loss_cnn_l1=11.363928 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.655065
+[2026-11-13 10:58:32] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:58:45] AUC1=0.870381 AP1=0.333929
+[2026-11-13 10:58:45] AUC2=0.853569 AP2=0.274159
+[2026-11-13 10:59:22] mAP@0.1=15.11%
+[2026-11-13 10:59:22] mAP@0.2=10.16%
+[2026-11-13 10:59:22] mAP@0.3=5.82%
+[2026-11-13 10:59:22] mAP@0.4=4.04%
+[2026-11-13 10:59:22] mAP@0.5=3.42%
+[2026-11-13 10:59:22] average_mAP=7.71%
+[2026-11-13 10:59:38] epoch=8/10 batch=110/125 loss_c=0.011729 loss_a=0.632007 loss_text=0.013940 loss_smooth_a=0.001436 weighted_smooth_a=0.000072 loss_cnn_video=0.005293 weighted_cnn_video=0.005293 loss_cnn_l1=11.364435 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.664178
+[2026-11-13 10:59:40] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 10:59:53] AUC1=0.870435 AP1=0.333764
+[2026-11-13 10:59:53] AUC2=0.853409 AP2=0.273984
+[2026-11-13 11:00:30] mAP@0.1=15.08%
+[2026-11-13 11:00:30] mAP@0.2=10.30%
+[2026-11-13 11:00:30] mAP@0.3=5.90%
+[2026-11-13 11:00:30] mAP@0.4=4.18%
+[2026-11-13 11:00:30] mAP@0.5=3.51%
+[2026-11-13 11:00:30] average_mAP=7.79%
+[2026-11-13 11:00:46] epoch=8/10 batch=120/125 loss_c=0.017944 loss_a=0.591649 loss_text=0.014305 loss_smooth_a=0.003024 weighted_smooth_a=0.000151 loss_cnn_video=0.009836 weighted_cnn_video=0.009836 loss_cnn_l1=11.364910 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.635022
+[2026-11-13 11:00:48] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:01:00] AUC1=0.870413 AP1=0.333394
+[2026-11-13 11:01:00] AUC2=0.852995 AP2=0.272644
+[2026-11-13 11:01:38] mAP@0.1=15.26%
+[2026-11-13 11:01:38] mAP@0.2=10.63%
+[2026-11-13 11:01:38] mAP@0.3=5.80%
+[2026-11-13 11:01:38] mAP@0.4=4.84%
+[2026-11-13 11:01:38] mAP@0.5=3.45%
+[2026-11-13 11:01:38] average_mAP=8.00%
+[2026-11-13 11:01:44] epoch=8/10 batch=125/125 loss_c=0.019231 loss_a=0.599629 loss_text=0.013967 loss_smooth_a=0.002441 weighted_smooth_a=0.000122 loss_cnn_video=0.008146 weighted_cnn_video=0.008146 loss_cnn_l1=11.365173 weighted_cnn_l1=0.001137 cnn_video_accuracy=1.000000 loss_total=0.642231
+[2026-11-13 11:01:44] epoch_summary=8/10 avg_loss_c=0.021644 avg_loss_a=0.610845 avg_loss_text=0.014298 avg_loss_smooth_a=0.002362 avg_weighted_smooth_a=0.000118 avg_loss_cnn_video=0.009189 avg_weighted_cnn_video=0.009189 avg_loss_cnn_l1=11.361963 avg_weighted_cnn_l1=0.001136 avg_cnn_video_accuracy=0.999125 avg_loss_total=0.657230
+[2026-11-13 11:01:48] epoch=9/10 batch=1/125 loss_c=0.031894 loss_a=0.599250 loss_text=0.016662 loss_smooth_a=0.002659 weighted_smooth_a=0.000133 loss_cnn_video=0.011112 weighted_cnn_video=0.011112 loss_cnn_l1=11.358729 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.660188
+[2026-11-13 11:02:04] epoch=9/10 batch=10/125 loss_c=0.030664 loss_a=0.617145 loss_text=0.016238 loss_smooth_a=0.002716 weighted_smooth_a=0.000136 loss_cnn_video=0.009946 weighted_cnn_video=0.009946 loss_cnn_l1=11.358774 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.675265
+[2026-11-13 11:02:06] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:02:19] AUC1=0.872799 AP1=0.332728
+[2026-11-13 11:02:19] AUC2=0.855990 AP2=0.269943
+[2026-11-13 11:02:57] mAP@0.1=15.66%
+[2026-11-13 11:02:57] mAP@0.2=11.55%
+[2026-11-13 11:02:57] mAP@0.3=6.34%
+[2026-11-13 11:02:57] mAP@0.4=5.08%
+[2026-11-13 11:02:57] mAP@0.5=2.50%
+[2026-11-13 11:02:57] average_mAP=8.23%
+[2026-11-13 11:03:12] epoch=9/10 batch=20/125 loss_c=0.020654 loss_a=0.653065 loss_text=0.015647 loss_smooth_a=0.001812 weighted_smooth_a=0.000091 loss_cnn_video=0.017239 weighted_cnn_video=0.017239 loss_cnn_l1=11.358814 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.707832
+[2026-11-13 11:03:14] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:03:27] AUC1=0.872726 AP1=0.332363
+[2026-11-13 11:03:27] AUC2=0.855926 AP2=0.271343
+[2026-11-13 11:04:04] mAP@0.1=15.52%
+[2026-11-13 11:04:04] mAP@0.2=11.19%
+[2026-11-13 11:04:04] mAP@0.3=6.50%
+[2026-11-13 11:04:04] mAP@0.4=5.94%
+[2026-11-13 11:04:04] mAP@0.5=3.66%
+[2026-11-13 11:04:04] average_mAP=8.56%
+[2026-11-13 11:04:20] epoch=9/10 batch=30/125 loss_c=0.017161 loss_a=0.613460 loss_text=0.015132 loss_smooth_a=0.002199 weighted_smooth_a=0.000110 loss_cnn_video=0.005577 weighted_cnn_video=0.005577 loss_cnn_l1=11.358849 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.652576
+[2026-11-13 11:04:22] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:04:35] AUC1=0.872625 AP1=0.332001
+[2026-11-13 11:04:35] AUC2=0.855002 AP2=0.271796
+[2026-11-13 11:05:12] mAP@0.1=15.12%
+[2026-11-13 11:05:12] mAP@0.2=11.34%
+[2026-11-13 11:05:12] mAP@0.3=6.79%
+[2026-11-13 11:05:12] mAP@0.4=5.66%
+[2026-11-13 11:05:12] mAP@0.5=3.71%
+[2026-11-13 11:05:12] average_mAP=8.52%
+[2026-11-13 11:05:27] epoch=9/10 batch=40/125 loss_c=0.027360 loss_a=0.723165 loss_text=0.014780 loss_smooth_a=0.003321 weighted_smooth_a=0.000166 loss_cnn_video=0.007466 weighted_cnn_video=0.007466 loss_cnn_l1=11.358894 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.774074
+[2026-11-13 11:05:29] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:05:42] AUC1=0.872550 AP1=0.331724
+[2026-11-13 11:05:42] AUC2=0.854748 AP2=0.272166
+[2026-11-13 11:06:19] mAP@0.1=14.40%
+[2026-11-13 11:06:19] mAP@0.2=10.79%
+[2026-11-13 11:06:19] mAP@0.3=6.59%
+[2026-11-13 11:06:19] mAP@0.4=5.31%
+[2026-11-13 11:06:19] mAP@0.5=3.35%
+[2026-11-13 11:06:19] average_mAP=8.09%
+[2026-11-13 11:06:35] epoch=9/10 batch=50/125 loss_c=0.016447 loss_a=0.721356 loss_text=0.014506 loss_smooth_a=0.003010 weighted_smooth_a=0.000150 loss_cnn_video=0.007260 weighted_cnn_video=0.007260 loss_cnn_l1=11.358946 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.760855
+[2026-11-13 11:06:37] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:06:50] AUC1=0.872512 AP1=0.331830
+[2026-11-13 11:06:50] AUC2=0.854724 AP2=0.272375
+[2026-11-13 11:07:27] mAP@0.1=14.31%
+[2026-11-13 11:07:27] mAP@0.2=10.76%
+[2026-11-13 11:07:27] mAP@0.3=6.50%
+[2026-11-13 11:07:27] mAP@0.4=5.31%
+[2026-11-13 11:07:27] mAP@0.5=3.77%
+[2026-11-13 11:07:27] average_mAP=8.13%
+[2026-11-13 11:07:43] epoch=9/10 batch=60/125 loss_c=0.029821 loss_a=0.532505 loss_text=0.014423 loss_smooth_a=0.002808 weighted_smooth_a=0.000140 loss_cnn_video=0.011439 weighted_cnn_video=0.011439 loss_cnn_l1=11.359005 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.589465
+[2026-11-13 11:07:45] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:07:57] AUC1=0.872554 AP1=0.332008
+[2026-11-13 11:07:57] AUC2=0.854694 AP2=0.272201
+[2026-11-13 11:08:35] mAP@0.1=14.35%
+[2026-11-13 11:08:35] mAP@0.2=10.63%
+[2026-11-13 11:08:35] mAP@0.3=6.51%
+[2026-11-13 11:08:35] mAP@0.4=5.35%
+[2026-11-13 11:08:35] mAP@0.5=3.79%
+[2026-11-13 11:08:35] average_mAP=8.13%
+[2026-11-13 11:08:51] epoch=9/10 batch=70/125 loss_c=0.015205 loss_a=0.607085 loss_text=0.014422 loss_smooth_a=0.002337 weighted_smooth_a=0.000117 loss_cnn_video=0.004643 weighted_cnn_video=0.004643 loss_cnn_l1=11.359062 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.642608
+[2026-11-13 11:08:53] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:09:05] AUC1=0.872525 AP1=0.332109
+[2026-11-13 11:09:05] AUC2=0.854543 AP2=0.272098
+[2026-11-13 11:09:43] mAP@0.1=14.87%
+[2026-11-13 11:09:43] mAP@0.2=10.17%
+[2026-11-13 11:09:43] mAP@0.3=6.42%
+[2026-11-13 11:09:43] mAP@0.4=5.12%
+[2026-11-13 11:09:43] mAP@0.5=3.79%
+[2026-11-13 11:09:43] average_mAP=8.07%
+[2026-11-13 11:09:59] epoch=9/10 batch=80/125 loss_c=0.013833 loss_a=0.599843 loss_text=0.014398 loss_smooth_a=0.001696 weighted_smooth_a=0.000085 loss_cnn_video=0.004863 weighted_cnn_video=0.004863 loss_cnn_l1=11.359119 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.634158
+[2026-11-13 11:10:01] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:10:14] AUC1=0.872416 AP1=0.332283
+[2026-11-13 11:10:14] AUC2=0.854501 AP2=0.272057
+[2026-11-13 11:10:52] mAP@0.1=14.85%
+[2026-11-13 11:10:52] mAP@0.2=10.15%
+[2026-11-13 11:10:52] mAP@0.3=6.44%
+[2026-11-13 11:10:52] mAP@0.4=4.18%
+[2026-11-13 11:10:52] mAP@0.5=3.77%
+[2026-11-13 11:10:52] average_mAP=7.88%
+[2026-11-13 11:11:08] epoch=9/10 batch=90/125 loss_c=0.026906 loss_a=0.594086 loss_text=0.014315 loss_smooth_a=0.002605 weighted_smooth_a=0.000130 loss_cnn_video=0.010525 weighted_cnn_video=0.010525 loss_cnn_l1=11.359171 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.647099
+[2026-11-13 11:11:09] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:11:22] AUC1=0.872311 AP1=0.332436
+[2026-11-13 11:11:22] AUC2=0.854470 AP2=0.272052
+[2026-11-13 11:12:00] mAP@0.1=14.56%
+[2026-11-13 11:12:00] mAP@0.2=9.92%
+[2026-11-13 11:12:00] mAP@0.3=6.08%
+[2026-11-13 11:12:00] mAP@0.4=4.02%
+[2026-11-13 11:12:00] mAP@0.5=3.55%
+[2026-11-13 11:12:00] average_mAP=7.63%
+[2026-11-13 11:12:16] epoch=9/10 batch=100/125 loss_c=0.029689 loss_a=0.600324 loss_text=0.014257 loss_smooth_a=0.002077 weighted_smooth_a=0.000104 loss_cnn_video=0.013067 weighted_cnn_video=0.013067 loss_cnn_l1=11.359228 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.658577
+[2026-11-13 11:12:18] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:12:30] AUC1=0.872237 AP1=0.332405
+[2026-11-13 11:12:30] AUC2=0.854368 AP2=0.271977
+[2026-11-13 11:13:09] mAP@0.1=14.50%
+[2026-11-13 11:13:09] mAP@0.2=9.90%
+[2026-11-13 11:13:09] mAP@0.3=6.06%
+[2026-11-13 11:13:09] mAP@0.4=4.01%
+[2026-11-13 11:13:09] mAP@0.5=3.55%
+[2026-11-13 11:13:09] average_mAP=7.60%
+[2026-11-13 11:13:24] epoch=9/10 batch=110/125 loss_c=0.029263 loss_a=0.672532 loss_text=0.014326 loss_smooth_a=0.002315 weighted_smooth_a=0.000116 loss_cnn_video=0.004330 weighted_cnn_video=0.004330 loss_cnn_l1=11.359288 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.721703
+[2026-11-13 11:13:26] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:13:39] AUC1=0.872187 AP1=0.332265
+[2026-11-13 11:13:39] AUC2=0.854159 AP2=0.271719
+[2026-11-13 11:14:17] mAP@0.1=14.56%
+[2026-11-13 11:14:17] mAP@0.2=9.88%
+[2026-11-13 11:14:17] mAP@0.3=6.22%
+[2026-11-13 11:14:17] mAP@0.4=4.01%
+[2026-11-13 11:14:17] mAP@0.5=3.55%
+[2026-11-13 11:14:17] average_mAP=7.65%
+[2026-11-13 11:14:33] epoch=9/10 batch=120/125 loss_c=0.010654 loss_a=0.625241 loss_text=0.014346 loss_smooth_a=0.002305 weighted_smooth_a=0.000115 loss_cnn_video=0.002534 weighted_cnn_video=0.002534 loss_cnn_l1=11.359346 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.654026
+[2026-11-13 11:14:34] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:14:47] AUC1=0.872175 AP1=0.332132
+[2026-11-13 11:14:47] AUC2=0.854061 AP2=0.271539
+[2026-11-13 11:15:25] mAP@0.1=14.51%
+[2026-11-13 11:15:25] mAP@0.2=9.85%
+[2026-11-13 11:15:25] mAP@0.3=6.17%
+[2026-11-13 11:15:25] mAP@0.4=3.97%
+[2026-11-13 11:15:25] mAP@0.5=3.50%
+[2026-11-13 11:15:25] average_mAP=7.60%
+[2026-11-13 11:15:32] epoch=9/10 batch=125/125 loss_c=0.031042 loss_a=0.589867 loss_text=0.014330 loss_smooth_a=0.002002 weighted_smooth_a=0.000100 loss_cnn_video=0.008810 weighted_cnn_video=0.008810 loss_cnn_l1=11.359377 weighted_cnn_l1=0.001136 cnn_video_accuracy=0.992188 loss_total=0.645285
+[2026-11-13 11:15:32] epoch_summary=9/10 avg_loss_c=0.024830 avg_loss_a=0.626998 avg_loss_text=0.014800 avg_loss_smooth_a=0.002483 avg_weighted_smooth_a=0.000124 avg_loss_cnn_video=0.010533 avg_weighted_cnn_video=0.010533 avg_loss_cnn_l1=11.359032 avg_weighted_cnn_l1=0.001136 avg_cnn_video_accuracy=0.999000 avg_loss_total=0.678421
+[2026-11-13 11:15:36] epoch=10/10 batch=1/125 loss_c=0.023273 loss_a=0.723698 loss_text=0.016662 loss_smooth_a=0.002657 weighted_smooth_a=0.000133 loss_cnn_video=0.008794 weighted_cnn_video=0.008794 loss_cnn_l1=11.358729 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.773696
+[2026-11-13 11:15:52] epoch=10/10 batch=10/125 loss_c=0.018923 loss_a=0.563121 loss_text=0.016133 loss_smooth_a=0.002482 weighted_smooth_a=0.000124 loss_cnn_video=0.004888 weighted_cnn_video=0.004888 loss_cnn_l1=11.358772 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.604325
+[2026-11-13 11:15:54] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:16:07] AUC1=0.872840 AP1=0.332413
+[2026-11-13 11:16:07] AUC2=0.856062 AP2=0.270204
+[2026-11-13 11:16:45] mAP@0.1=15.62%
+[2026-11-13 11:16:45] mAP@0.2=11.30%
+[2026-11-13 11:16:45] mAP@0.3=6.37%
+[2026-11-13 11:16:45] mAP@0.4=5.16%
+[2026-11-13 11:16:45] mAP@0.5=2.51%
+[2026-11-13 11:16:45] average_mAP=8.19%
+[2026-11-13 11:17:00] epoch=10/10 batch=20/125 loss_c=0.021693 loss_a=0.645117 loss_text=0.015480 loss_smooth_a=0.002496 weighted_smooth_a=0.000125 loss_cnn_video=0.007427 weighted_cnn_video=0.007427 loss_cnn_l1=11.358814 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.690978
+[2026-11-13 11:17:02] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:17:15] AUC1=0.872716 AP1=0.332138
+[2026-11-13 11:17:15] AUC2=0.855882 AP2=0.271655
+[2026-11-13 11:17:53] mAP@0.1=15.52%
+[2026-11-13 11:17:53] mAP@0.2=11.23%
+[2026-11-13 11:17:53] mAP@0.3=6.53%
+[2026-11-13 11:17:53] mAP@0.4=5.97%
+[2026-11-13 11:17:53] mAP@0.5=3.67%
+[2026-11-13 11:17:53] average_mAP=8.58%
+[2026-11-13 11:18:08] epoch=10/10 batch=30/125 loss_c=0.030788 loss_a=0.624058 loss_text=0.014971 loss_smooth_a=0.003045 weighted_smooth_a=0.000152 loss_cnn_video=0.016713 weighted_cnn_video=0.016713 loss_cnn_l1=11.358860 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.687817
+[2026-11-13 11:18:10] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:18:23] AUC1=0.872576 AP1=0.331989
+[2026-11-13 11:18:23] AUC2=0.854902 AP2=0.271925
+[2026-11-13 11:19:01] mAP@0.1=14.50%
+[2026-11-13 11:19:01] mAP@0.2=10.86%
+[2026-11-13 11:19:01] mAP@0.3=6.56%
+[2026-11-13 11:19:01] mAP@0.4=5.30%
+[2026-11-13 11:19:01] mAP@0.5=3.30%
+[2026-11-13 11:19:01] average_mAP=8.11%
+[2026-11-13 11:19:17] epoch=10/10 batch=40/125 loss_c=0.017071 loss_a=0.619085 loss_text=0.014694 loss_smooth_a=0.001784 weighted_smooth_a=0.000089 loss_cnn_video=0.004604 weighted_cnn_video=0.004604 loss_cnn_l1=11.358916 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.656679
+[2026-11-13 11:19:19] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:19:31] AUC1=0.872463 AP1=0.331837
+[2026-11-13 11:19:31] AUC2=0.854564 AP2=0.272002
+[2026-11-13 11:20:09] mAP@0.1=14.32%
+[2026-11-13 11:20:09] mAP@0.2=10.87%
+[2026-11-13 11:20:09] mAP@0.3=6.46%
+[2026-11-13 11:20:09] mAP@0.4=5.25%
+[2026-11-13 11:20:09] mAP@0.5=3.29%
+[2026-11-13 11:20:09] average_mAP=8.04%
+[2026-11-13 11:20:25] epoch=10/10 batch=50/125 loss_c=0.038875 loss_a=0.699839 loss_text=0.014532 loss_smooth_a=0.002398 weighted_smooth_a=0.000120 loss_cnn_video=0.014416 weighted_cnn_video=0.014416 loss_cnn_l1=11.358972 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.768917
+[2026-11-13 11:20:27] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:20:40] AUC1=0.872397 AP1=0.331812
+[2026-11-13 11:20:40] AUC2=0.854273 AP2=0.271839
+[2026-11-13 11:21:18] mAP@0.1=14.33%
+[2026-11-13 11:21:18] mAP@0.2=10.62%
+[2026-11-13 11:21:18] mAP@0.3=6.53%
+[2026-11-13 11:21:18] mAP@0.4=5.32%
+[2026-11-13 11:21:18] mAP@0.5=3.77%
+[2026-11-13 11:21:18] average_mAP=8.12%
+[2026-11-13 11:21:33] epoch=10/10 batch=60/125 loss_c=0.018022 loss_a=0.599103 loss_text=0.014402 loss_smooth_a=0.001599 weighted_smooth_a=0.000080 loss_cnn_video=0.008262 weighted_cnn_video=0.008262 loss_cnn_l1=11.359030 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.641006
+[2026-11-13 11:21:35] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:21:48] AUC1=0.872379 AP1=0.331709
+[2026-11-13 11:21:48] AUC2=0.854223 AP2=0.271911
+[2026-11-13 11:22:26] mAP@0.1=14.35%
+[2026-11-13 11:22:26] mAP@0.2=10.68%
+[2026-11-13 11:22:26] mAP@0.3=6.55%
+[2026-11-13 11:22:26] mAP@0.4=4.53%
+[2026-11-13 11:22:26] mAP@0.5=3.80%
+[2026-11-13 11:22:26] average_mAP=7.98%
+[2026-11-13 11:22:41] epoch=10/10 batch=70/125 loss_c=0.018444 loss_a=0.572312 loss_text=0.014388 loss_smooth_a=0.002371 weighted_smooth_a=0.000119 loss_cnn_video=0.009046 weighted_cnn_video=0.009046 loss_cnn_l1=11.359095 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.615444
+[2026-11-13 11:22:43] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:22:56] AUC1=0.872363 AP1=0.331754
+[2026-11-13 11:22:56] AUC2=0.854176 AP2=0.271551
+[2026-11-13 11:23:34] mAP@0.1=14.85%
+[2026-11-13 11:23:34] mAP@0.2=10.17%
+[2026-11-13 11:23:34] mAP@0.3=6.27%
+[2026-11-13 11:23:34] mAP@0.4=4.25%
+[2026-11-13 11:23:34] mAP@0.5=3.79%
+[2026-11-13 11:23:34] average_mAP=7.87%
+[2026-11-13 11:23:50] epoch=10/10 batch=80/125 loss_c=0.020940 loss_a=0.607631 loss_text=0.014437 loss_smooth_a=0.002196 weighted_smooth_a=0.000110 loss_cnn_video=0.008858 weighted_cnn_video=0.008858 loss_cnn_l1=11.359159 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.653111
+[2026-11-13 11:23:52] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:24:04] AUC1=0.872319 AP1=0.331685
+[2026-11-13 11:24:04] AUC2=0.854060 AP2=0.271369
+[2026-11-13 11:24:42] mAP@0.1=14.81%
+[2026-11-13 11:24:42] mAP@0.2=10.21%
+[2026-11-13 11:24:42] mAP@0.3=6.29%
+[2026-11-13 11:24:42] mAP@0.4=4.24%
+[2026-11-13 11:24:42] mAP@0.5=3.78%
+[2026-11-13 11:24:42] average_mAP=7.87%
+[2026-11-13 11:24:58] epoch=10/10 batch=90/125 loss_c=0.028337 loss_a=0.601899 loss_text=0.014378 loss_smooth_a=0.002697 weighted_smooth_a=0.000135 loss_cnn_video=0.013437 weighted_cnn_video=0.013437 loss_cnn_l1=11.359222 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.659322
+[2026-11-13 11:24:59] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:25:12] AUC1=0.872259 AP1=0.331434
+[2026-11-13 11:25:12] AUC2=0.854027 AP2=0.271427
+[2026-11-13 11:25:50] mAP@0.1=14.67%
+[2026-11-13 11:25:50] mAP@0.2=10.06%
+[2026-11-13 11:25:50] mAP@0.3=6.14%
+[2026-11-13 11:25:50] mAP@0.4=4.08%
+[2026-11-13 11:25:50] mAP@0.5=3.59%
+[2026-11-13 11:25:50] average_mAP=7.71%
+[2026-11-13 11:26:05] epoch=10/10 batch=100/125 loss_c=0.019288 loss_a=0.564520 loss_text=0.014352 loss_smooth_a=0.002427 weighted_smooth_a=0.000121 loss_cnn_video=0.004756 weighted_cnn_video=0.004756 loss_cnn_l1=11.359287 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.604173
+[2026-11-13 11:26:07] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:26:20] AUC1=0.872217 AP1=0.331402
+[2026-11-13 11:26:20] AUC2=0.854017 AP2=0.271449
+[2026-11-13 11:26:58] mAP@0.1=14.66%
+[2026-11-13 11:26:58] mAP@0.2=10.01%
+[2026-11-13 11:26:58] mAP@0.3=6.15%
+[2026-11-13 11:26:58] mAP@0.4=3.97%
+[2026-11-13 11:26:58] mAP@0.5=3.46%
+[2026-11-13 11:26:58] average_mAP=7.65%
+[2026-11-13 11:27:13] epoch=10/10 batch=110/125 loss_c=0.011067 loss_a=0.638762 loss_text=0.014369 loss_smooth_a=0.002164 weighted_smooth_a=0.000108 loss_cnn_video=0.006262 weighted_cnn_video=0.006262 loss_cnn_l1=11.359353 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.671704
+[2026-11-13 11:27:15] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:27:28] AUC1=0.872146 AP1=0.331359
+[2026-11-13 11:27:28] AUC2=0.853967 AP2=0.271463
+[2026-11-13 11:28:05] mAP@0.1=14.67%
+[2026-11-13 11:28:05] mAP@0.2=9.92%
+[2026-11-13 11:28:05] mAP@0.3=6.14%
+[2026-11-13 11:28:05] mAP@0.4=3.96%
+[2026-11-13 11:28:05] mAP@0.5=3.46%
+[2026-11-13 11:28:05] average_mAP=7.63%
+[2026-11-13 11:28:21] epoch=10/10 batch=120/125 loss_c=0.027009 loss_a=0.548889 loss_text=0.014352 loss_smooth_a=0.002226 weighted_smooth_a=0.000111 loss_cnn_video=0.007985 weighted_cnn_video=0.007985 loss_cnn_l1=11.359417 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.599482
+[2026-11-13 11:28:23] temporal_eval_active=False evaluation_mode=original
+[2026-11-13 11:28:36] AUC1=0.872102 AP1=0.331419
+[2026-11-13 11:28:36] AUC2=0.853919 AP2=0.271353
+[2026-11-13 11:29:14] mAP@0.1=14.55%
+[2026-11-13 11:29:14] mAP@0.2=9.83%
+[2026-11-13 11:29:14] mAP@0.3=6.16%
+[2026-11-13 11:29:14] mAP@0.4=3.95%
+[2026-11-13 11:29:14] mAP@0.5=3.46%
+[2026-11-13 11:29:14] average_mAP=7.59%
+[2026-11-13 11:29:21] epoch=10/10 batch=125/125 loss_c=0.023462 loss_a=0.610691 loss_text=0.014361 loss_smooth_a=0.003058 weighted_smooth_a=0.000153 loss_cnn_video=0.012776 weighted_cnn_video=0.012776 loss_cnn_l1=11.359447 weighted_cnn_l1=0.001136 cnn_video_accuracy=1.000000 loss_total=0.662578
+[2026-11-13 11:29:21] epoch_summary=10/10 avg_loss_c=0.024465 avg_loss_a=0.626726 avg_loss_text=0.014777 avg_loss_smooth_a=0.002484 avg_weighted_smooth_a=0.000124 avg_loss_cnn_video=0.010542 avg_weighted_cnn_video=0.010542 avg_loss_cnn_l1=11.359064 avg_weighted_cnn_l1=0.001136 avg_cnn_video_accuracy=0.999000 avg_loss_total=0.677771
+[2026-11-13 11:29:23] training_complete selected_checkpoint=outputs/cnn_l1_branch/temporal_a_cnn_delta_l1e4_s234_r1/best.pt

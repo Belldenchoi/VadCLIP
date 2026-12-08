@@ -1,0 +1,259 @@
+{
+  "experiment": "frozen_cnn_selected_feature_classifier_probe",
+  "training_reference": "original",
+  "train_videos": 240,
+  "test_videos": 80,
+  "overlapping_video_ids": 0,
+  "checkpoint_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "feature_source": "cnn_per_channel_temporal_max_before_fc",
+  "selection": "one global set of channel IDs ranked by abs(delta_FC) from the saved CNN",
+  "classifier": "NEW StandardScaler + balanced L2 LogisticRegression; fitted only on train vectors",
+  "regularization_c": 1.0,
+  "seed": 234,
+  "random_repeats": 2,
+  "frozen_cnn_old_fc": {
+    "accuracy_percent": 100.0,
+    "balanced_accuracy_percent": 100.0,
+    "roc_auc_percent": 100.0,
+    "average_precision_percent": 100.0,
+    "ce_mean": 0.07166925732044019
+  },
+  "all_features_refit": {
+    "accuracy_percent": 97.5,
+    "balanced_accuracy_percent": 97.39583333333333,
+    "roc_auc_percent": 99.93489583333334,
+    "average_precision_percent": 99.95748299319726,
+    "ce_mean": 0.13711371789266433,
+    "f1_percent": 97.91666666666667,
+    "confusion_matrix": [
+      [
+        31,
+        1
+      ],
+      [
+        1,
+        47
+      ]
+    ]
+  },
+  "channel_counts": [
+    {
+      "channels": 1,
+      "selected_refit": {
+        "accuracy_percent": 100.0,
+        "balanced_accuracy_percent": 100.0,
+        "roc_auc_percent": 100.0,
+        "average_precision_percent": 100.0,
+        "ce_mean": 0.13772386432377412,
+        "f1_percent": 100.0,
+        "confusion_matrix": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      "random_refit": {
+        "accuracy_percent": {
+          "mean": 51.25,
+          "std": 1.25
+        },
+        "balanced_accuracy_percent": {
+          "mean": 52.60416666666667,
+          "std": 1.0416666666666679
+        },
+        "roc_auc_percent": {
+          "mean": 50.1953125,
+          "std": 1.8229166666666679
+        },
+        "average_precision_percent": {
+          "mean": 60.555007906006985,
+          "std": 1.3556999350820007
+        },
+        "f1_percent": {
+          "mean": 52.990708478513355,
+          "std": 1.7711962833914043
+        },
+        "ce_mean": {
+          "mean": 0.6954515243715389,
+          "std": 0.00229170780483684
+        }
+      }
+    },
+    {
+      "channels": 2,
+      "selected_refit": {
+        "accuracy_percent": 100.0,
+        "balanced_accuracy_percent": 100.0,
+        "roc_auc_percent": 100.0,
+        "average_precision_percent": 100.0,
+        "ce_mean": 0.13303861338114825,
+        "f1_percent": 100.0,
+        "confusion_matrix": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      "random_refit": {
+        "accuracy_percent": {
+          "mean": 46.875,
+          "std": 5.625
+        },
+        "balanced_accuracy_percent": {
+          "mean": 47.395833333333336,
+          "std": 5.208333333333336
+        },
+        "roc_auc_percent": {
+          "mean": 42.96875,
+          "std": 5.729166666666671
+        },
+        "average_precision_percent": {
+          "mean": 57.711001157527654,
+          "std": 0.9788958369030496
+        },
+        "f1_percent": {
+          "mean": 50.09583789704271,
+          "std": 6.722343921139103
+        },
+        "ce_mean": {
+          "mean": 0.6986935008701778,
+          "std": 0.0015717554266674316
+        }
+      }
+    },
+    {
+      "channels": 4,
+      "selected_refit": {
+        "accuracy_percent": 98.75,
+        "balanced_accuracy_percent": 98.95833333333333,
+        "roc_auc_percent": 100.0,
+        "average_precision_percent": 100.0,
+        "ce_mean": 0.1358665719061032,
+        "f1_percent": 98.94736842105263,
+        "confusion_matrix": [
+          [
+            32,
+            0
+          ],
+          [
+            1,
+            47
+          ]
+        ]
+      },
+      "random_refit": {
+        "accuracy_percent": {
+          "mean": 72.5,
+          "std": 26.25
+        },
+        "balanced_accuracy_percent": {
+          "mean": 72.65625,
+          "std": 25.78125
+        },
+        "roc_auc_percent": {
+          "mean": 75.35807291666667,
+          "std": 24.57682291666667
+        },
+        "average_precision_percent": {
+          "mean": 80.88960538287591,
+          "std": 19.06787761032134
+        },
+        "f1_percent": {
+          "mean": 74.19041843541541,
+          "std": 24.77865372953305
+        },
+        "ce_mean": {
+          "mean": 0.42016324854109455,
+          "std": 0.2779109722047115
+        }
+      }
+    },
+    {
+      "channels": 8,
+      "selected_refit": {
+        "accuracy_percent": 97.5,
+        "balanced_accuracy_percent": 97.39583333333333,
+        "roc_auc_percent": 99.93489583333334,
+        "average_precision_percent": 99.95748299319726,
+        "ce_mean": 0.13711371789266433,
+        "f1_percent": 97.91666666666667,
+        "confusion_matrix": [
+          [
+            31,
+            1
+          ],
+          [
+            1,
+            47
+          ]
+        ]
+      },
+      "random_refit": {
+        "accuracy_percent": {
+          "mean": 97.5,
+          "std": 0.0
+        },
+        "balanced_accuracy_percent": {
+          "mean": 97.39583333333333,
+          "std": 0.0
+        },
+        "roc_auc_percent": {
+          "mean": 99.93489583333334,
+          "std": 0.0
+        },
+        "average_precision_percent": {
+          "mean": 99.95748299319726,
+          "std": 0.0
+        },
+        "f1_percent": {
+          "mean": 97.91666666666667,
+          "std": 0.0
+        },
+        "ce_mean": {
+          "mean": 0.13711371789266433,
+          "std": 0.0
+        }
+      }
+    }
+  ],
+  "train_feature_metadata": {
+    "format_version": 1,
+    "split": "train",
+    "checkpoint_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "sample_unit": "one_view_per_video",
+    "feature_source": "cnn_per_channel_temporal_max_before_fc",
+    "preprocessing": "training_process_feat",
+    "visual_length": 256,
+    "crop_index": 5,
+    "training_reference": "original"
+  },
+  "test_feature_metadata": {
+    "format_version": 1,
+    "split": "test",
+    "checkpoint_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "sample_unit": "one_view_per_video",
+    "feature_source": "cnn_per_channel_temporal_max_before_fc",
+    "preprocessing": "training_process_feat",
+    "visual_length": 256,
+    "crop_index": 5,
+    "training_reference": "original"
+  },
+  "limitations": [
+    "This compares representations conditional on an already-trained CNN checkpoint.",
+    "A checkpoint trained on all training videos does not provide a fresh end-to-end validation split.",
+    "Existing CNN checkpoints may have used test C-AUC for checkpoint selection.",
+    "K and classifier settings are reported as fixed probes; no best-test configuration is selected.",
+    "To claim independent generalization, split by video before training CNN/selector; tune only on validation.",
+    "This does not isolate the benefit of L1: compare matched CNN checkpoints trained with and without L1."
+  ]
+}
