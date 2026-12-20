@@ -19,8 +19,16 @@ PHAN_TICH*.md
 PHAT_TRIEN*.md
 THIET_KE*.md
 LENH_KAGGLE*.md
-/tools/report_helpers/
-/tools/topk_report_*/
+/tools/
+
+# Local notebooks and their checkpoints
+*.ipynb
+.ipynb_checkpoints/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
 
 # Runtime and training logs
 /*.txt
@@ -31,4 +39,5 @@ logs/
 runs/
 wandb/
 events.out.tfevents*
+/output/
 outputs/
