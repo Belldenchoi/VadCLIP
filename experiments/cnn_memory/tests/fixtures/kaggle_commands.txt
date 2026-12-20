@@ -1,0 +1,37 @@
+!cd /kaggle/working/VadCLIP && \
+git pull --ff-only origin main && \
+python -u experiments/cnn_memory/train.py \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --gt-path list/gt_ucf.npy \
+  --gt-segment-path list/gt_segment_ucf.npy \
+  --gt-label-path list/gt_label_ucf.npy \
+  --input-features clip \
+  --aux-branch c \
+  --cnn-kernel 3 --cnn-channels 128 \
+  --cnn-start-epoch 1 \
+  --lr 2e-5 --seed 234 --batch-size 64 --max-epoch 10 \
+  --output-dir outputs/cnn_grf_clip_c_k3_ch128_s234_20261102_r3
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_memory/train.py \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --gt-path list/gt_ucf.npy \
+  --gt-segment-path list/gt_segment_ucf.npy \
+  --gt-label-path list/gt_label_ucf.npy \
+  --input-features clip \
+  --aux-branch none \
+  --cnn-kernel 3 --cnn-channels 128 \
+  --cnn-start-epoch 1 \
+  --lr 2e-5 --seed 234 --batch-size 64 --max-epoch 10 \
+  --output-dir outputs/cnn_grf_clip_e0_s234_20261102_r3
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_memory/evaluate.py \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --gt-path list/gt_ucf.npy \
+  --gt-segment-path list/gt_segment_ucf.npy \
+  --gt-label-path list/gt_label_ucf.npy \
+  --checkpoint outputs/cnn_grf_clip_c_k3_ch128_s234_20261102_r3/best.pt \
+  --log-path outputs/cnn_grf_clip_c_k3_ch128_s234_20261102_r3/evaluate.log

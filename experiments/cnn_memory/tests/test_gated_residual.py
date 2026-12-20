@@ -214,9 +214,9 @@ class FusionEntrypointTests(unittest.TestCase):
         self.assertEqual(constructor.call_args.kwargs["cnn_channels"], 128)
 
     def test_kaggle_cells_run_the_agreed_grf_and_matched_baseline(self):
-        text = (REPO / "experiments/cnn_memory/GATED_RESIDUAL.md").read_text(encoding="utf-8")
+        path = Path(__file__).parent / "fixtures" / "kaggle_commands.txt"
         runs, evaluation = [], None
-        for block in re.findall(r"```python\n(.*?)\n```", text, re.S):
+        for block in path.read_text(encoding="utf-8").strip().split("\n\n"):
             self.assertEqual(block.count("!"), 1)
             parts = re.split(r"\s+&&\s+", " ".join(line.removesuffix("\\") for line in block.splitlines())[1:])
             self.assertEqual(shlex.split(parts.pop(0)), ["cd", "/kaggle/working/VadCLIP"])

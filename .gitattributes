@@ -1,0 +1,7 @@
+# Keep local notebooks and generated artifacts out of GitHub language statistics.
+*.ipynb linguist-detectable=false
+/tools/** linguist-detectable=false
+/logs/** linguist-detectable=false
+/output/** linguist-detectable=false
+/outputs/** linguist-detectable=false
+/reports/** linguist-detectable=false

@@ -249,7 +249,7 @@ class EngineTests(unittest.TestCase):
             for key, value in best['model_state_dict'].items():
                 torch.testing.assert_close(value, last['model_state_dict'][key], rtol=0, atol=0)
 
-    def test_cli_help_is_independent_and_documented_commands_parse(self):
+    def test_cli_help_is_independent_and_kaggle_commands_parse(self):
         parser = training_parser()
         for script in ('train.py', 'evaluate.py', 'evaluate_train.py', 'evaluate_selection.py',
                        'export_video_features.py', 'probe_selected_features.py'):
@@ -265,9 +265,11 @@ class EngineTests(unittest.TestCase):
         parsers = {'train.py': parser, 'evaluate.py': build_parser(), 'evaluate_train.py': training_eval_parser(),
                    'evaluate_selection.py': selection_parser(),
                    'export_video_features.py': export_parser(), 'probe_selected_features.py': probe_parser()}
-        doc = (ROOT / 'experiments/cnn_l1_branch/README.md').read_text(encoding='utf-8')
-        for block in doc.split('```python')[1:]:
-            command = shlex.split(block.split('```', 1)[0].replace('\\\n', ' ').split('&&', 1)[1])
+        path = Path(__file__).parent / 'fixtures' / 'kaggle_commands.txt'
+        blocks = path.read_text(encoding='utf-8').strip().split('\n\n')
+        self.assertEqual(len(blocks), 9)
+        for block in blocks:
+            command = shlex.split(block.replace('\\\n', ' ').split('&&', 1)[1])
             target = parsers[Path(command[2]).name]
             target.parse_args(command[3:])
 

@@ -1,0 +1,50 @@
+!cd /kaggle/working/VadCLIP && \
+git pull --ff-only origin main && \
+python -u experiments/topk_variants/train_ucf.py \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --seed 234 --batch-size 64 --max-epoch 10 --lr 2e-5 \
+  --topk-pooling mean \
+  --temporal-segment-topk --temporal-segment-start-epoch 1 \
+  --c-temporal-smoothing-kernel 1 --temporal-smoothing-kernel 3 \
+  --temporal-smoothness-branch a --temporal-smoothness-start-epoch 1 \
+  --a-temporal-smoothness-weight 0.05 \
+  --model-path outputs/temporal_a_finetune_margin_20261106_r1/R_seed234/model.pth \
+  --checkpoint-path outputs/temporal_a_finetune_margin_20261106_r1/R_seed234/checkpoint.pth \
+  --log-path outputs/temporal_a_finetune_margin_20261106_r1/R_seed234/train.log
+
+!cd /kaggle/working/VadCLIP && \
+git pull --ff-only origin main && \
+python -u experiments/topk_variants/train_ucf.py \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --seed 234 --batch-size 64 --max-epoch 10 --lr 2e-5 \
+  --topk-pooling mean \
+  --temporal-segment-topk --temporal-segment-start-epoch 1 \
+  --c-temporal-smoothing-kernel 1 --temporal-smoothing-kernel 3 \
+  --temporal-smoothness-branch a --temporal-smoothness-start-epoch 1 \
+  --a-temporal-smoothness-weight 0.05 \
+  --finetune-margin ranking \
+  --regularize-score-branch both --regularize-top-k-ratio 0.15 \
+  --lambda-ranking-margin 0.05 --ranking-margin 0.20 --ranking-warmup-epochs 1 \
+  --model-path outputs/temporal_a_finetune_margin_20261106_r1/R1_ranking_seed234/model.pth \
+  --checkpoint-path outputs/temporal_a_finetune_margin_20261106_r1/R1_ranking_seed234/checkpoint.pth \
+  --log-path outputs/temporal_a_finetune_margin_20261106_r1/R1_ranking_seed234/train.log
+
+!cd /kaggle/working/VadCLIP && \
+git pull --ff-only origin main && \
+python -u experiments/topk_variants/train_ucf.py \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --seed 234 --batch-size 64 --max-epoch 10 --lr 2e-5 \
+  --topk-pooling mean \
+  --temporal-segment-topk --temporal-segment-start-epoch 1 \
+  --c-temporal-smoothing-kernel 1 --temporal-smoothing-kernel 3 \
+  --temporal-smoothness-branch a --temporal-smoothness-start-epoch 1 \
+  --a-temporal-smoothness-weight 0.05 \
+  --finetune-margin background \
+  --regularize-score-branch both --regularize-top-k-ratio 0.15 \
+  --lambda-abnormal-bg 0.05 --abnormal-bg-margin 0.15 --abnormal-bg-warmup-epochs 1 \
+  --model-path outputs/temporal_a_finetune_margin_20261106_r1/R2_background_seed234/model.pth \
+  --checkpoint-path outputs/temporal_a_finetune_margin_20261106_r1/R2_background_seed234/checkpoint.pth \
+  --log-path outputs/temporal_a_finetune_margin_20261106_r1/R2_background_seed234/train.log

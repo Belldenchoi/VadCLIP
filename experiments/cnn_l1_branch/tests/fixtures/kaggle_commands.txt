@@ -1,0 +1,69 @@
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/train.py \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --output-dir outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1 \
+  --reference original --seed 234 --batch-size 64 --max-epoch 10 --lr 2e-5 \
+  --cnn-mode multiscale --cnn-loss-weight 1.0 \
+  --cnn-kernel-sizes 2 3 4 5 6 7 8 9 \
+  --cnn-channels-per-branch 32 --cnn-activation none \
+  --cnn-l1-weight 1e-4 --cnn-l1-target delta
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/evaluate.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/best.pt \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/evaluate_train.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/current.pt \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --batch-size 64
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/evaluate_selection.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/current.pt \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --gt-path list/gt_ucf.npy \
+  --output-dir outputs/cnn_l1_branch/selection_original_r1 \
+  --keep-channels 32 64 128 --random-repeats 20 --seed 234
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/export_video_features.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/current.pt \
+  --list /kaggle/working/ucf_CLIP_rgb_kaggle.csv --split train \
+  --crop-index 5 --batch-size 64 \
+  --output /kaggle/working/cnn_video_probe_r1/train_features.npz
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/export_video_features.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_delta_l1e4_s234_r1/current.pt \
+  --list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv --split test \
+  --crop-index 5 --batch-size 64 \
+  --output /kaggle/working/cnn_video_probe_r1/test_features.npz
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/probe_selected_features.py \
+  --train-features /kaggle/working/cnn_video_probe_r1/train_features.npz \
+  --test-features /kaggle/working/cnn_video_probe_r1/test_features.npz \
+  --output-dir /kaggle/working/cnn_video_probe_r1/classifiers \
+  --keep-channels 32 64 128 --regularization-c 1.0 --random-repeats 20 --seed 234
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/train.py \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --output-dir outputs/cnn_l1_branch/original_cnn_temporal_area_s234_r1 \
+  --reference original --seed 234 --batch-size 64 --max-epoch 10 --lr 2e-5 \
+  --cnn-mode multiscale --cnn-loss-weight 1.0 \
+  --cnn-l1-weight 1e-4 --cnn-l1-target delta \
+  --cnn-temporal-weight 0.1 --cnn-area-weight 0.1
+
+!cd /kaggle/working/VadCLIP && \
+python -u experiments/cnn_l1_branch/evaluate_selection.py \
+  --checkpoint outputs/cnn_l1_branch/original_cnn_temporal_area_s234_r1/current.pt \
+  --train-list /kaggle/working/ucf_CLIP_rgb_kaggle.csv \
+  --test-list /kaggle/working/ucf_CLIP_rgbtest_kaggle.csv \
+  --gt-path list/gt_ucf.npy \
+  --output-dir /kaggle/working/cnn_temporal_area_eval_r1

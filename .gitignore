@@ -7,19 +7,15 @@ reports/
 *.xlsx
 *.ppt
 *.pptx
-DESIGN.md
-*_DESIGN.md
-RESULTS.md
-TEMPORAL_SEGMENT_TOPK.md
-dual_k_vadclip_*.md
-BAO_CAO*.md
-BANG_*.md
-KET_QUA*.md
-PHAN_TICH*.md
-PHAT_TRIEN*.md
-THIET_KE*.md
-LENH_KAGGLE*.md
 /tools/
+
+# Keep Markdown documentation local, including READMEs
+*.md
+*.markdown
+*.mdown
+*.mkd
+*.mkdn
+*.mdx
 
 # Local notebooks and their checkpoints
 *.ipynb

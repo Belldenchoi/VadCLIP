@@ -4,7 +4,6 @@ import contextlib
 import copy
 import io
 from pathlib import Path
-import re
 import shlex
 import sys
 import tempfile
@@ -331,10 +330,10 @@ class TrainerTests(unittest.TestCase):
 
 
 class CommandTests(unittest.TestCase):
-    def test_documented_training_cells_parse_and_select_only_one_loss(self):
-        text = (ROOT / 'FINETUNE_MARGINS.md').read_text(encoding='utf-8')
+    def test_kaggle_training_cells_parse_and_select_only_one_loss(self):
+        path = Path(__file__).parent / 'fixtures' / 'kaggle_commands.txt'
         modes, outputs = [], set()
-        for cell in re.findall(r'```python\n(.*?)\n```', text, re.S):
+        for cell in path.read_text(encoding='utf-8').strip().split('\n\n'):
             self.assertEqual(cell.count('!'), 1)
             command = cell.replace('\\\n', ' ').split('python -u experiments/topk_variants/train_ucf.py ', 1)[1]
             args = parser.parse_args(shlex.split(command))
