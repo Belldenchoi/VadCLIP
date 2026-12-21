@@ -9,13 +9,14 @@ reports/
 *.pptx
 /tools/
 
-# Keep Markdown documentation local, including READMEs
+# Publish the repository overview and keep other Markdown files local
 *.md
 *.markdown
 *.mdown
 *.mkd
 *.mkdn
 *.mdx
+!/README.md
 
 # Local notebooks and their checkpoints
 *.ipynb
